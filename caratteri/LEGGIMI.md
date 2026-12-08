@@ -6,8 +6,11 @@ non venderli da soli e mantenere la licenza.
 
 | File | Uso | Peso |
 |---|---|---|
-| `ZillaSlab-Bold.woff2` | Il nome "datigrezzi" | 700 |
-| `IBMPlexMono-Bold.woff2` | Sottotitolo del marchio | 700 |
+| `Poppins-Bold.woff2` | Marchio: DATI | 700 |
+| `Poppins-Medium.woff2` | Marchio: GREZZI | 500 |
+| `Poppins-Italic.woff2` | Marchio: sottotitolo | 400 corsivo |
+| `ZillaSlab-Bold.woff2` | Titoli e frasi del sito, loghi degli strumenti | 700 |
+| `IBMPlexMono-Bold.woff2` | Etichette e testi in maiuscoletto | 700 |
 | `IBMPlexMono-Medium.woff2` | Testo di servizio | 500 |
 
 Sono **ridotti al solo insieme di caratteri utilizzato** (lettere, cifre,

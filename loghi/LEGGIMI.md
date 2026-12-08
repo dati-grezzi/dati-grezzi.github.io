@@ -40,7 +40,8 @@ Gli stessi dell'identità di datigrezzi, per far sembrare gli strumenti una fami
 
 ## Il carattere
 
-Zilla Slab Bold, lo stesso del marchio datigrezzi. Nell'originale i quattro loghi
+Zilla Slab Bold, il carattere del primo marchio datigrezzi (dal dicembre 2026 il
+marchio usa Poppins; i loghi degli strumenti restano in Zilla Slab). Nell'originale i quattro loghi
 usavano caratteri diversi fra loro: unificarli è ciò che li fa leggere come una
 collezione invece che come quattro progetti separati.
 

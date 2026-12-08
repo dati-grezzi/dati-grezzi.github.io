@@ -52,9 +52,15 @@
 </script>
 <style>
 /* Caratteri ospitati qui, non su server esterni: resa identica ovunque
-   e nessuna richiesta verso terzi. Zilla Slab e IBM Plex Mono, SIL OFL 1.1. */
+   e nessuna richiesta verso terzi. Poppins, Zilla Slab e IBM Plex Mono, SIL OFL 1.1. */
 @font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:block;
   src:url('caratteri/ZillaSlab-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:block;
+  src:url('caratteri/Poppins-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:block;
+  src:url('caratteri/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:block;
+  src:url('caratteri/Poppins-Italic.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:block;
   src:url('caratteri/IBMPlexMono-Bold.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:block;
@@ -72,28 +78,24 @@ body{margin:0;min-height:100%;background:var(--avorio);color:var(--inchiostro);
 main{max-width:100%;width:min(46rem,100%)}
 
 /* ---------------- marchio ---------------- */
-.dg{display:inline-flex;align-items:center;line-height:1;max-width:100%;
-  font-size:clamp(2rem,13vw,4rem)}
-.dg__segno{display:block;flex:0 0 auto;margin-right:.035em}
-.dg__testo{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.dg__nome{font-family:'Zilla Slab',"Roboto Slab","Noto Serif",Georgia,serif;
-  font-weight:700;font-size:1em;line-height:.98;letter-spacing:-.015em;
-  white-space:nowrap;color:var(--inchiostro)}
-.dg__nome b{color:var(--rosso)}
-
-/* il puntino della i: rettangolo di 129x134 millesimi di em, bordo superiore a
-   665 millesimi sopra la linea di base. Numeri presi dal file del carattere.
-   La quota si calcola a video, così vale su qualunque sistema. */
-.dg__i{position:relative;display:inline-block}
-.dg__base{display:inline-block;width:0;height:0;vertical-align:baseline}
-.dg__punto{position:absolute;background:var(--petrolio);width:.129em;height:.134em;
-  left:50.7%;transform:translateX(-50%);top:0;pointer-events:none}
-
-.dg__sotto{display:flex;justify-content:space-between;
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700;
-  font-size:.158em;line-height:1;text-transform:uppercase;
-  color:var(--petrolio);margin-top:.6em}
-.dg__sotto .sp{width:.55em;flex:0 0 auto}
+.dg{
+  --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
+  --dg-dati:var(--dg-inchiostro); --dg-grezzi:var(--dg-petrolio); --dg-sotto:var(--dg-rosso);
+  --dg-quadrati:var(--dg-inchiostro);
+  position:relative;display:inline-block;vertical-align:middle;text-align:left;
+  font-size:clamp(1.3rem,11.4vw,3.5rem);                 /* unica misura da cambiare */
+  width:7.3570em;height:1.3802em;
+  font-family:'Poppins',sans-serif;line-height:1;white-space:nowrap;max-width:100%;
+}
+.dg__segno{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dg__segno .q{fill:var(--dg-quadrati)}
+.dg__nome{position:absolute;left:1.2837em;top:-0.0184em;margin:0;
+  font-size:1em;font-weight:700;letter-spacing:.04em;color:var(--dg-dati)}
+.dg__nome b{font-weight:500;color:var(--dg-grezzi)}
+.dg__sotto{position:absolute;left:4.9500em;top:3.5300em;margin:0;
+  font-size:.27em;font-style:italic;font-weight:400;letter-spacing:0.2938em;color:var(--dg-sotto)}
+/* su fondo scuro: class="dg dg--negativo" */
+.dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
 
 .dg__segno .g{opacity:0;transform:translateY(var(--sposta,0));
   transition:opacity .5s ease-out, transform .9s cubic-bezier(.3,1.1,.4,1)}
@@ -138,7 +140,7 @@ main{max-width:100%;width:min(46rem,100%)}
 </head>
 <body>
 <main>
-  <div class="dg" id="marchio"></div>
+  <div class="dg" id="marchio" role="img" aria-label="datigrezzi — acquisisci, elabora, decidi"></div>
 
   <p class="frase">Strumenti <em>open source</em> per la scuola e anche per il resto&hellip;</p>
 
@@ -156,21 +158,20 @@ main{max-width:100%;width:min(46rem,100%)}
 </main>
 
 <script>
+/* simbolo: [x, y, raggio o semilato, forma, colore, spostamento iniziale] */
 const SEGNO=[
-  [21,16,7.6,'c','#B93A28',-26],[21,69,6,'c','#B93A28',18],[21,104,7.1,'c','#B93A28',30],
-  [47,25,6.4,'c','#B93A28',-18],[47,65,7.1,'c','#B93A28',12],[47,95,6.2,'c','#B93A28',20],
-  [73,28,6.5,'r5','#17605C',-8],[73,62,6.5,'r5','#17605C',5],[73,89,6.5,'r5','#17605C',8],
+  [21,35.1,7.6,'c','#B93A28',-26],[21,85,6,'c','#B93A28',18],[21,117.9,7.1,'c','#B93A28',30],
+  [47,33.9,6.4,'c','#B93A28',-18],[47,74.1,7.1,'c','#B93A28',12],[47,104.3,6.2,'c','#B93A28',20],
+  [73,34,6.5,'r5','#17605C',-8],[73,67.2,6.5,'r5','#17605C',5],[73,93.6,6.5,'r5','#17605C',8],
   [99,34,6.5,'r2','#16303B',0],[99,60,6.5,'r2','#16303B',0],[99,86,6.5,'r2','#16303B',0]
 ];
-const SOTTOTITOLO="acquisisci · elabora · decidi";
-const PUNTO_SOPRA_BASE = 0.665;
 
 (function(){
   const dg=document.getElementById('marchio');
   const NS='http://www.w3.org/2000/svg';
 
   const svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('viewBox','0 0 120 120');
+  svg.setAttribute('viewBox','1.4 15.5 681.2 127.8');
   svg.setAttribute('class','dg__segno');
   svg.setAttribute('aria-hidden','true');
   SEGNO.forEach(([x,y,r,forma,col,sposta],i)=>{
@@ -190,48 +191,12 @@ const PUNTO_SOPRA_BASE = 0.665;
     svg.appendChild(e);
   });
 
-  const testo=document.createElement('div');testo.className='dg__testo';
-  const nome=document.createElement('div');nome.className='dg__nome';
-  nome.innerHTML='dati<b>grezz<span class="dg__i">i'
-    +'<i class="dg__base"></i><i class="dg__punto"></i></span></b>';
-  const sotto=document.createElement('div');sotto.className='dg__sotto';
-  // le lettere sono elementi separati per la giustificazione: per chi usa
-  // un lettore di schermo conta solo l'etichetta, non le singole lettere
-  sotto.setAttribute('aria-label', SOTTOTITOLO.replace(/ · /g, ', '));
-  sotto.setAttribute('role','text');
-  for(const ch of SOTTOTITOLO){
-    const s=document.createElement('span');
-    s.setAttribute('aria-hidden','true');
-    if(ch===' ') s.className='sp'; else s.textContent=ch;
-    sotto.appendChild(s);
-  }
-  testo.append(nome,sotto);
-  dg.append(svg,testo);
-
-  const spanI=nome.querySelector('.dg__i');
-  const base =nome.querySelector('.dg__base');
-  const punto=nome.querySelector('.dg__punto');
-
-  function misura(){
-    const h=testo.getBoundingClientRect().height;
-    svg.style.width=h+'px'; svg.style.height=h+'px';
-    sotto.style.width=nome.getBoundingClientRect().width+'px';
-    const corpo=parseFloat(getComputedStyle(nome).fontSize);
-    const yBase=base.getBoundingClientRect().top - spanI.getBoundingClientRect().top;
-    punto.style.top=(yBase - PUNTO_SOPRA_BASE*corpo)+'px';
-  }
-  function avvia(){misura();requestAnimationFrame(()=>dg.classList.add('vai'));}
-
-  avvia();
-  if(document.fonts){
-    document.fonts.ready.then(misura);
-    Promise.all([
-      document.fonts.load('700 1em "Zilla Slab"'),
-      document.fonts.load('700 1em "IBM Plex Mono"')
-    ]).then(misura).catch(()=>{});
-  }
-  setTimeout(misura,1200); setTimeout(misura,3000);
-  window.addEventListener('resize',misura);
+  const nome=document.createElement('span');nome.className='dg__nome';
+  nome.setAttribute('aria-hidden','true');nome.innerHTML='DATI<b>GREZZI</b>';
+  const sotto=document.createElement('span');sotto.className='dg__sotto';
+  sotto.setAttribute('aria-hidden','true');sotto.textContent='acquisisci · elabora · decidi';
+  dg.append(svg,nome,sotto);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>dg.classList.add('vai')));
 })();
 </script>
 </body>
