@@ -3,80 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>datigrezzi — strumenti open source per la scuola</title>
-<meta name="description" content="Applicazioni libere e gratuite per la scuola: sostituzioni dei docenti, correzione delle verifiche, gestione della classe. Codice aperto con licenza GPL-3.0.">
+<title>datigrezzi — software, didattica, geologia</title>
+<meta name="description" content="Software libero per la scuola e non solo, materiali per la didattica, geologia. Le cose di un insegnante con un passato da geologo, in un posto solo.">
 <link rel="canonical" href="https://datigrezzi.it/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="datigrezzi">
 <meta name="theme-color" content="#F4F0E6">
-
-<link rel="icon" href="marchio/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="marchio/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="marchio/icona-180.png">
-
-<!-- anteprima nelle condivisioni: WhatsApp, Facebook, LinkedIn, Telegram -->
+<link rel="icon" href="/marchio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marchio/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/marchio/icona-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="datigrezzi">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://datigrezzi.it/">
-<meta property="og:title" content="datigrezzi — strumenti open source per la scuola">
-<meta property="og:description" content="Applicazioni libere e gratuite per la scuola: sostituzioni dei docenti, correzione delle verifiche, gestione della classe. Codice aperto con licenza GPL-3.0.">
+<meta property="og:title" content="datigrezzi — software, didattica, geologia">
+<meta property="og:description" content="Software libero per la scuola e non solo, materiali per la didattica, geologia. Le cose di un insegnante con un passato da geologo, in un posto solo.">
 <meta property="og:image" content="https://datigrezzi.it/marchio/anteprima.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marchio datigrezzi: acquisisci, elabora, decidi">
-
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="datigrezzi — strumenti open source per la scuola">
-<meta name="twitter:description" content="Applicazioni libere e gratuite per la scuola. Codice aperto, licenza GPL-3.0.">
-<meta name="twitter:image" content="https://datigrezzi.it/marchio/anteprima.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "datigrezzi",
-  "alternateName": "dati grezzi",
-  "url": "https://datigrezzi.it/",
-  "inLanguage": "it-IT",
-  "description": "Strumenti open source per la scuola e non solo.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "datigrezzi",
-    "url": "https://datigrezzi.it/",
-    "logo": "https://datigrezzi.it/marchio/marchio-1024.png",
-    "email": "info@datigrezzi.it",
-    "sameAs": ["https://github.com/dati-grezzi"]
-  }
-}
-</script>
+<link rel="preload" href="/caratteri/ZillaSlab-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stile/comune.css">
 <style>
-/* Caratteri ospitati qui, non su server esterni: resa identica ovunque
-   e nessuna richiesta verso terzi. Poppins, Zilla Slab e IBM Plex Mono, SIL OFL 1.1. */
-@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:block;
-  src:url('caratteri/ZillaSlab-Bold.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:block;
-  src:url('caratteri/Poppins-Bold.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:block;
-  src:url('caratteri/Poppins-Medium.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:block;
-  src:url('caratteri/Poppins-Italic.woff2') format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:block;
-  src:url('caratteri/IBMPlexMono-Bold.woff2') format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:block;
-  src:url('caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
-</style>
-<style>
-:root{--avorio:#F4F0E6;--inchiostro:#16303B;--petrolio:#17605C;--rosso:#B93A28;
-  --grafite:#5E6D72;--bordo:#E3DCCB}
-*{box-sizing:border-box}
-html{overflow-x:hidden}
-body{margin:0;min-height:100%;background:var(--avorio);color:var(--inchiostro);
-  font-family:'IBM Plex Mono',ui-monospace,monospace;
-  display:flex;align-items:center;justify-content:center;
-  padding:2.5rem 1.25rem;text-align:center}
-main{max-width:100%;width:min(46rem,100%)}
-
 /* ---------------- marchio ---------------- */
 .dg{
   --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
@@ -96,69 +43,139 @@ main{max-width:100%;width:min(46rem,100%)}
   font-size:.27em;font-style:italic;font-weight:400;letter-spacing:0.2938em;color:var(--dg-sotto)}
 /* su fondo scuro: class="dg dg--negativo" */
 .dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
-
 .dg__segno .g{opacity:0;transform:translateY(var(--sposta,0));
   transition:opacity .5s ease-out, transform .9s cubic-bezier(.3,1.1,.4,1)}
 .dg.vai .dg__segno .g{opacity:1;transform:translateY(0)}
 
-/* ---------------- frase ---------------- */
-.frase{font-family:'Zilla Slab',"Roboto Slab",Georgia,serif;font-weight:700;
-  font-size:clamp(1.05rem,3.4vw,1.5rem);line-height:1.35;
-  max-width:28rem;margin:3rem auto 0;color:var(--inchiostro)}
+.eroe{text-align:center;padding:4rem 0 3.4rem}
+.frase{font-weight:700;font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.35;
+  max-width:34rem;margin:2.6rem auto 0}
 .frase em{font-style:normal;color:var(--petrolio)}
-
-/* ---------------- loghi ---------------- */
-.loghi{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:clamp(1.6rem,5vw,3rem) clamp(2rem,6vw,3.6rem);
-  margin:3.4rem 0 0;padding:0;list-style:none}
-.loghi li{display:flex}
-.loghi img{display:block;height:clamp(26px,6.4vw,40px);width:auto;max-width:100%}
-/* i marchi con una pagina dietro si comportano da collegamento; gli altri no */
-.loghi a{display:block;border-radius:6px;transition:opacity .2s ease}
-.loghi a:hover img{opacity:.72}
-.loghi a:focus-visible{outline:2px solid var(--rosso);outline-offset:6px}
-@media(prefers-reduced-motion:reduce){.loghi a{transition:none}}
-
-/* ---------------- avviso e contatto ---------------- */
-.avviso{margin:3.4rem 0 0;font-size:clamp(.62rem,2.6vw,.78rem);font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--grafite)}
-.avviso::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:var(--rosso);margin-right:.7rem;vertical-align:middle;
-  animation:respiro 2.4s ease-in-out infinite}
-@keyframes respiro{0%,100%{opacity:1}50%{opacity:.25}}
-
-.riga{margin:.9rem 0 0;font-size:clamp(.7rem,3vw,.82rem);color:var(--grafite);
-  word-break:break-word}
-.riga a{color:var(--petrolio)}
-.riga a:focus-visible{outline:2px solid var(--rosso);outline-offset:3px}
-
-@media(prefers-reduced-motion:reduce){
-  .dg__segno .g{opacity:1;transform:none;transition:none}
-  .avviso::before{animation:none}
-}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.dg__segno .g{opacity:1;transform:none;transition:none}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"datigrezzi","alternateName":"dati grezzi",
+ "url":"https://datigrezzi.it/","inLanguage":"it-IT",
+ "description":"Software libero, materiali per la didattica e geologia: le cose di Alfio Aldo Petralia.",
+ "publisher":{"@type":"Person","name":"Alfio Aldo Petralia","url":"https://datigrezzi.it/chi-sono/",
+   "email":"info@datigrezzi.it","sameAs":["https://github.com/dati-grezzi"]}}
+</script>
 </head>
 <body>
-<main>
-  <div class="dg" id="marchio" role="img" aria-label="datigrezzi — acquisisci, elabora, decidi"></div>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/marchio/datigrezzi-marchio.svg" width="682" height="128" alt="datigrezzi, torna alla pagina iniziale"></a>
+    <nav aria-label="Sezioni del sito">
+    <ul class="menu">
+      <li><a href="/software/">Software</a></li>
+      <li><a href="/didattica/">Didattica</a></li>
+      <li><a href="/geologia/">Geologia</a></li>
+      <li><a href="/chi-sono/">Chi sono</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
 
-  <p class="frase">Strumenti <em>open source</em> per la scuola e anche per il resto&hellip;</p>
+<main id="contenuto">
+<section class="eroe">
+  <div class="wrap">
+    <div class="dg" id="marchio" role="img" aria-label="datigrezzi — acquisisci, elabora, decidi"></div>
+    <p class="frase">Le cose che costruisco, in un posto solo: <em>software</em> libero, materiali per la <em>didattica</em>, <em>geologia</em>.</p>
+  </div>
+</section>
 
-  <ul class="loghi">
-    <li><img src="loghi/sostituto.svg" alt="SOStituto"></li>
-    <li><img src="loghi/corez.svg" alt="COREZ 4.10"></li>
-    <li><a href="https://geclass.datigrezzi.it/">
-      <img src="loghi/geclass.svg" alt="GEclass"></a></li>
-    <li><img src="loghi/resplesso.svg" alt="RESplesso"></li>
-    <li><a href="fantalitico/">
-      <img src="loghi/fantalitico.png" width="1200" height="244" alt="Fantalitico"></a></li>
+<section class="sezione" aria-labelledby="t-software">
+  <div class="wrap">
+    <div class="sezione__capo">
+      <div>
+        <p class="etichetta">01 · Software</p>
+        <h2 id="t-software">Strumenti open source</h2>
+        <p class="testo">Nati quasi tutti allo stesso modo: un pomeriggio passato a fare a mano una cosa che un computer avrebbe sbrigato in un secondo. Gratuiti, con il codice aperto.</p>
+      </div>
+      <a class="tutto" href="/software/">Tutto il software →</a>
+    </div>
+  <ul class="schede">
+    <li class="scheda">
+      <div class="scheda__logo"><img src="/loghi/sostituto.svg" alt="" aria-hidden="true"></div>
+      <h3 class="vh">SOStituto</h3>
+      <p>Gestione delle sostituzioni dei docenti assenti, con registro dei recuperi e prospetti stampabili.</p>
+      <div class="scheda__piede"><span>app web</span><a class="scheda__link" href="https://aapetralia.github.io/SOStituto" rel="noopener">Apri<span class="vh"> SOStituto</span> ↗</a></div>
+    </li>
+    <li class="scheda">
+      <div class="scheda__logo"><img src="/loghi/corez.svg" alt="" aria-hidden="true"></div>
+      <h3 class="vh">COREZ 4.10</h3>
+      <p>Correzione delle verifiche.</p>
+      <div class="scheda__piede"><span>app web</span><a class="scheda__link" href="https://aapetralia.github.io/COREZ410" rel="noopener">Apri<span class="vh"> COREZ 4.10</span> ↗</a></div>
+    </li>
+    <li class="scheda">
+      <div class="scheda__logo"><img src="/loghi/geclass.svg" alt="" aria-hidden="true"></div>
+      <h3 class="vh">GEclass</h3>
+      <p>Strumento per la gestione delle classi.</p>
+      <div class="scheda__piede"><span>geclass.datigrezzi.it</span><a class="scheda__link" href="https://geclass.datigrezzi.it/" rel="noopener">Apri<span class="vh"> GEclass</span> ↗</a></div>
+    </li>
   </ul>
+  </div>
+</section>
 
-  <p class="avviso">Sito in costruzione</p>
-  <p class="riga"><a href="chi-sono/">Chi sono</a> &nbsp;·&nbsp;
-    <a href="mailto:info@datigrezzi.it">info@datigrezzi.it</a></p>
+<section class="sezione" aria-labelledby="t-didattica">
+  <div class="wrap">
+    <div class="sezione__capo">
+      <div>
+        <p class="etichetta">02 · Didattica</p>
+        <h2 id="t-didattica">Per la classe</h2>
+        <p class="testo">Materiali di matematica e scienze per la secondaria di primo grado, fatti per essere usati in aula.</p>
+      </div>
+      <a class="tutto" href="/didattica/">Tutta la didattica →</a>
+    </div>
+  <ul class="schede">
+    <li class="scheda">
+      <h3>Terremoti nelle Marche</h3>
+      <p>Mappa interattiva per la scuola: terremoti, faglie e rischio sismico nelle Marche. Con le fonti citate, pensata per la scuola.</p>
+      <div class="scheda__piede"><span>mappa · GeoDAM</span><a class="scheda__link" href="/didattica/terremoti-marche/">Apri<span class="vh"> Terremoti nelle Marche</span> →</a></div>
+    </li>
+  </ul>
+  </div>
+</section>
+
+<section class="sezione" aria-labelledby="t-geologia">
+  <div class="wrap">
+    <div class="sezione__capo">
+      <div>
+        <p class="etichetta">03 · Geologia</p>
+        <h2 id="t-geologia">Il mestiere di prima</h2>
+        <p class="testo">Otto anni di dati di perforazione in quindici paesi, e una laurea che rifarei mille volte. Qui la geologia torna utile.</p>
+      </div>
+      <a class="tutto" href="/geologia/">Tutta la geologia →</a>
+    </div>
+  <ul class="schede">
+    <li class="scheda">
+      <h3>Terremoti nelle Marche</h3>
+      <p>I terremoti storici e strumentali, le sorgenti sismogenetiche e la pericolosità della regione, su una mappa sola.</p>
+      <div class="scheda__piede"><span>mappa · GeoDAM</span><a class="scheda__link" href="/didattica/terremoti-marche/">Apri<span class="vh"> Terremoti nelle Marche</span> →</a></div>
+    </li>
+  </ul>
+  </div>
+</section>
 </main>
 
+<footer class="piede">
+  <div class="wrap">
+    <div>
+      <img src="/marchio/datigrezzi-marchio-negativo.svg" width="682" height="128" alt="datigrezzi">
+      <p>Codice aperto, licenza GPL-3.0.</p>
+    </div>
+    <ul>
+      <li><a href="/software/">Software</a></li>
+      <li><a href="/didattica/">Didattica</a></li>
+      <li><a href="/geologia/">Geologia</a></li>
+      <li><a href="/chi-sono/">Chi sono</a></li>
+      <li><a href="mailto:info@datigrezzi.it">info@datigrezzi.it</a></li>
+      <li><a href="https://github.com/dati-grezzi">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
 <script>
 /* simbolo: [x, y, raggio o semilato, forma, colore, spostamento iniziale] */
 const SEGNO=[
