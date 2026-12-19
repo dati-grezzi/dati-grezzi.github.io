@@ -3,220 +3,539 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>datigrezzi — software, didattica, geologia</title>
-<meta name="description" content="Software libero per la scuola e non solo, materiali per la didattica, geologia. Le cose di un insegnante con un passato da geologo, in un posto solo.">
+<title>datigrezzi — geologia, didattica, software</title>
+<meta name="description" content="Software libero per la scuola, materiali per la classe, geologia: le cose che costruisce un insegnante di matematica e scienze con un passato da geologo. Codice aperto, licenza GPL-3.0.">
 <link rel="canonical" href="https://datigrezzi.it/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#F4F0E6">
-<link rel="icon" href="/marchio/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/marchio/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/marchio/icona-180.png">
+<meta name="author" content="Alfio Aldo Petralia">
+<meta name="theme-color" content="#0F232C">
+
+<link rel="icon" href="marchio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="marchio/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="marchio/icona-180.png">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="datigrezzi">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://datigrezzi.it/">
-<meta property="og:title" content="datigrezzi — software, didattica, geologia">
-<meta property="og:description" content="Software libero per la scuola e non solo, materiali per la didattica, geologia. Le cose di un insegnante con un passato da geologo, in un posto solo.">
+<meta property="og:title" content="datigrezzi — geologia, didattica, software">
+<meta property="og:description" content="Software libero per la scuola, materiali per la classe, geologia. Codice aperto, licenza GPL-3.0.">
 <meta property="og:image" content="https://datigrezzi.it/marchio/anteprima.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marchio datigrezzi: acquisisci, elabora, decidi">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/caratteri/ZillaSlab-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stile/comune.css">
-<style>
-/* ---------------- marchio ---------------- */
-.dg{
-  --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
-  --dg-dati:var(--dg-inchiostro); --dg-grezzi:var(--dg-petrolio); --dg-sotto:var(--dg-rosso);
-  --dg-quadrati:var(--dg-inchiostro);
-  position:relative;display:inline-block;vertical-align:middle;text-align:left;
-  font-size:clamp(1.3rem,11.4vw,3.5rem);                 /* unica misura da cambiare */
-  width:7.3570em;height:1.3802em;
-  font-family:'Poppins',sans-serif;line-height:1;white-space:nowrap;max-width:100%;
-}
-.dg__segno{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dg__segno .q{fill:var(--dg-quadrati)}
-.dg__nome{position:absolute;left:1.2837em;top:-0.0184em;margin:0;
-  font-size:1em;font-weight:700;letter-spacing:.04em;color:var(--dg-dati)}
-.dg__nome b{font-weight:500;color:var(--dg-grezzi)}
-.dg__sotto{position:absolute;left:4.9500em;top:3.5300em;margin:0;
-  font-size:.27em;font-style:italic;font-weight:400;letter-spacing:0.2938em;color:var(--dg-sotto)}
-/* su fondo scuro: class="dg dg--negativo" */
-.dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
-.dg__segno .g{opacity:0;transform:translateY(var(--sposta,0));
-  transition:opacity .5s ease-out, transform .9s cubic-bezier(.3,1.1,.4,1)}
-.dg.vai .dg__segno .g{opacity:1;transform:translateY(0)}
 
-.eroe{text-align:center;padding:4rem 0 3.4rem}
-.frase{font-weight:700;font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.35;
-  max-width:34rem;margin:2.6rem auto 0}
-.frase em{font-style:normal;color:var(--petrolio)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.dg__segno .g{opacity:1;transform:none;transition:none}}
-</style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"datigrezzi","alternateName":"dati grezzi",
- "url":"https://datigrezzi.it/","inLanguage":"it-IT",
- "description":"Software libero, materiali per la didattica e geologia: le cose di Alfio Aldo Petralia.",
- "publisher":{"@type":"Person","name":"Alfio Aldo Petralia","url":"https://datigrezzi.it/chi-sono/",
-   "email":"info@datigrezzi.it","sameAs":["https://github.com/dati-grezzi"]}}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "datigrezzi",
+  "alternateName": "dati grezzi",
+  "url": "https://datigrezzi.it/",
+  "inLanguage": "it-IT",
+  "description": "Software libero per la scuola, materiali per la classe, geologia.",
+  "publisher": {
+    "@type": "Person",
+    "name": "Alfio Aldo Petralia",
+    "url": "https://datigrezzi.it/chi-sono/",
+    "email": "info@datigrezzi.it",
+    "sameAs": ["https://github.com/dati-grezzi"]
+  }
+}
 </script>
+
+<style>
+/* Caratteri ospitati qui, non su server esterni: nessuna richiesta verso terzi.
+   Poppins (titoli, come il marchio), Zilla Slab (voce), IBM Plex Mono (dati). SIL OFL 1.1. */
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;
+  src:url('caratteri/Poppins-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;
+  src:url('caratteri/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:400;font-display:swap;
+  src:url('caratteri/ZillaSlab-Regular.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;
+  src:url('caratteri/ZillaSlab-Bold.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;
+  src:url('caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;
+  src:url('caratteri/IBMPlexMono-Bold.woff2') format('woff2')}
+</style>
+
+<style>
+/* La struttura è quella della pagina di Fantalitico; la tavolozza è quella di
+   datigrezzi portata su fondo scuro: l'inchiostro fa da notte, l'avorio da
+   gesso, il rosso e il petrolio del marchio schiariti quanto basta per leggersi.
+   L'ordine della pagina: che cos'è e da dove nasce, chi c'è dietro, i contenuti. */
+:root{
+  --bg:#0F232C; --bg2:#132B36; --card:#18343F; --line:#2A4A57;
+  --chalk:#F4F0E6; --dim:#A9BBBF;
+  --accento:#F08A6E;      /* rosso del marchio, schiarito per il fondo scuro */
+  --acqua:#6CC5B6;        /* petrolio del marchio, schiarito */
+  --bgL:#F4F0E6; --cardL:#FBF9F3; --lineL:#E3DCCB; --chalkL:#16303B; --dimL:#5E6D72;
+  --rosso:#B93A28; --petrolio:#17605C;
+  --titoli:'Poppins',system-ui,sans-serif;
+  --voce:'Zilla Slab',Georgia,serif;
+  --dati:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--voce);font-size:17px;background:var(--bg);color:var(--chalk);line-height:1.6}
+h1,h2,h3{font-family:var(--titoli);font-weight:700;letter-spacing:-.005em}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--acqua)}
+
+/* ---------------- menu ---------------- */
+.menu{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  gap:12px 28px;flex-wrap:wrap;padding-top:22px}
+.menu img{height:34px;width:auto}
+.menu ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;
+  font-family:var(--dati);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.menu ul a{color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.menu ul a:hover{color:var(--chalk);border-bottom-color:var(--accento)}
+
+/* ---------------- apertura ---------------- */
+.hero{background:radial-gradient(ellipse 900px 520px at 12% -10%,rgba(240,138,110,.13),transparent),
+    radial-gradient(ellipse 700px 420px at 95% 10%,rgba(108,197,182,.08),transparent),
+    linear-gradient(180deg,var(--bg) 0%,#0C1D25 100%);
+  position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding-bottom:76px}
+/* la quadrettatura del quaderno, che sfuma verso il basso */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(244,240,230,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(244,240,230,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(ellipse 760px 460px at 20% 10%,black,transparent 72%);
+          mask-image:radial-gradient(ellipse 760px 460px at 20% 10%,black,transparent 72%)}
+.hero-inner{position:relative;z-index:1;padding-top:64px}
+.kicker{display:inline-block;background:var(--accento);color:var(--bg);font-family:var(--dati);font-weight:700;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(31px,5.4vw,52px);line-height:1.1;max-width:720px}
+.hero h1 span{color:var(--accento)}
+.lead{font-size:19px;color:var(--dim);max-width:620px;margin-top:18px}
+.ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--titoli);font-weight:700;font-size:15px;padding:13px 26px;
+  border-radius:11px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accento);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--chalk);border-color:var(--line)}
+.chiara .btn-primary{background:var(--petrolio);color:var(--bgL)}
+.chiara .btn-ghost{color:var(--chalkL);border-color:var(--lineL)}
+.stats{display:flex;gap:16px 36px;margin-top:48px;flex-wrap:wrap}
+.stat b{font-family:var(--titoli);font-size:30px;line-height:1.2;color:var(--accento);display:block}
+.stat span{font-family:var(--dati);font-size:12.5px;color:var(--dim)}
+
+/* ---------------- sezioni ---------------- */
+section{padding:72px 0}
+section.alt{background:var(--bg2)}
+.eyebrow{font-family:var(--dati);color:var(--accento);font-weight:700;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(25px,3.6vw,34px);line-height:1.2;margin-bottom:14px}
+p.sub{color:var(--dim);font-size:17px;max-width:660px;margin-bottom:38px}
+p.sub + p.sub{margin-top:-24px}
+
+/* schede */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.feat{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:22px;transition:border-color .2s ease,transform .2s ease}
+.feat:has(a:hover){border-color:var(--accento);transform:translateY(-2px)}
+.feat .ic{width:46px;height:46px;border-radius:12px;background:var(--chalk);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
+.feat .ic img,.feat .ic svg{width:34px;height:34px}
+.feat .ic.scura{background:var(--bg2);border:1px solid var(--line)}
+.feat .ic.scura svg{width:26px;height:26px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{color:var(--dim);font-size:15.5px;line-height:1.5;margin-bottom:18px}
+.feat p:last-child{margin-bottom:0}
+.feat .vai{margin-top:auto;font-family:var(--dati);font-weight:700;font-size:13px;color:var(--acqua);text-decoration:none}
+.feat .vai::after{content:"";position:absolute;inset:0;border-radius:16px}
+.feat .presto{margin-top:auto;font-family:var(--dati);font-weight:700;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim)}
+.feat.attesa{background:transparent;border-style:dashed}
+
+/* le quattro regole: una riga di dati */
+.regole{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line);list-style:none}
+.regole li{padding:20px 18px 0 0}
+.regole b{display:block;font-family:var(--dati);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--acqua);margin-bottom:6px}
+.regole span{color:var(--dim);font-size:15px;line-height:1.5;display:block}
+
+/* chi c'è dietro: sezione chiara, come "Come iniziare" in Fantalitico */
+.chiara{background:var(--bgL);color:var(--chalkL)}
+.chiara .eyebrow{color:var(--rosso)}
+.chiara p.sub{color:var(--dimL)}
+.chiara a{color:var(--petrolio)}
+.persona{display:grid;grid-template-columns:200px 1fr;gap:20px 44px;align-items:start}
+.persona figure img{width:200px;height:200px;border-radius:16px;object-fit:cover}
+.persona figcaption{font-family:var(--dati);font-size:12px;color:var(--dimL);margin-top:10px;line-height:1.5}
+.steps{list-style:none;margin-top:6px}
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--lineL)}
+.step:last-child{border-bottom:none}
+.step .num{flex-shrink:0;width:96px;font-family:var(--dati);font-weight:700;font-size:13px;color:var(--petrolio);padding-top:3px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{color:var(--dimL);font-size:16px}
+/* la discordanza del 2016, disegnata come sulle colonne stratigrafiche */
+.step.discordanza{border-bottom:none;position:relative;padding-bottom:30px}
+.step.discordanza::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23B93A28' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x}
+.step.discordanza .num{color:var(--rosso)}
+
+/* separatore dei contenuti */
+.contenuti{padding:64px 0 0;text-align:left}
+.contenuti h2{font-size:clamp(28px,4.4vw,42px)}
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}
+.indice a{display:inline-block;font-family:var(--dati);font-weight:700;font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--chalk);text-decoration:none;border:1px solid var(--line);
+  border-radius:99px;padding:8px 16px}
+.indice a:hover{border-color:var(--accento);color:var(--accento)}
+.indice span{color:var(--accento);margin-right:8px}
+
+/* didattica: un lavoro in evidenza */
+.vetrina{display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;overflow:hidden}
+.vetrina .testo{padding:32px}
+.vetrina h3{font-size:24px;margin-bottom:10px}
+.vetrina p{color:var(--dim);margin-bottom:22px}
+.vetrina .etichette{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;list-style:none}
+.vetrina .etichette li{font-family:var(--dati);font-size:12px;color:var(--chalk);border:1px solid var(--line);
+  border-radius:99px;padding:4px 11px}
+.vetrina .carta{position:relative;background:#0B1B22;border-left:1px solid var(--line);min-height:260px}
+.vetrina .carta svg{position:absolute;inset:0;width:100%;height:100%}
+.nota{color:var(--dim);font-size:15px;margin-top:22px}
+
+/* geologia: i riquadri */
+.strato{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:14px;
+  display:grid;grid-template-columns:150px 1fr;gap:6px 24px}
+.strato .anni{font-family:var(--dati);font-weight:700;font-size:13px;color:var(--acqua);padding-top:3px}
+.strato h3{font-size:17px;color:var(--accento);margin-bottom:6px}
+.strato p{color:var(--dim);font-size:15.5px}
+.paesi{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;list-style:none}
+.paesi li{font-family:var(--dati);font-size:12px;color:var(--dim);background:var(--bg2);border:1px solid var(--line);
+  border-radius:99px;padding:4px 11px}
+
+/* ---------------- piè di pagina ---------------- */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:46px 0 32px}
+footer img{width:190px;height:auto;margin-bottom:18px}
+footer p{color:var(--dim);font-size:14px;max-width:540px}
+.foot-links{display:flex;gap:10px 22px;margin-top:20px;flex-wrap:wrap}
+.foot-links a{color:var(--chalk);font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--line)}
+.foot-links a:hover{color:var(--accento);border-bottom-color:var(--accento)}
+
+/* accessibilità */
+a:focus-visible{outline:2px solid var(--accento);outline-offset:3px;border-radius:4px}
+.feat a:focus-visible{outline:none}
+.feat:has(a:focus-visible){outline:2px solid var(--accento);outline-offset:3px}
+.salta{position:absolute;left:-9999px}
+.salta:focus{position:fixed;left:12px;top:12px;z-index:9;background:var(--accento);color:var(--bg);
+  padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.btn:hover,.feat,.feat:has(a:hover){transition:none;transform:none}
+}
+@media(max-width:820px){
+  .regole{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .menu{justify-content:center}
+  .menu ul{justify-content:center;gap:6px 16px;font-size:11.5px}
+  .hero-inner{padding-top:44px}
+  .hero{padding-bottom:56px}
+  section{padding:50px 0}
+  .persona{grid-template-columns:1fr}
+  .persona figure{display:flex;gap:16px;align-items:center}
+  .persona figure img{width:96px;height:96px;flex-shrink:0}
+  .persona figcaption{margin-top:0}
+  .step{flex-direction:column;gap:4px}
+  .step .num{width:auto}
+  .vetrina{grid-template-columns:1fr}
+  .vetrina .carta{border-left:none;border-top:1px solid var(--line);min-height:200px;order:-1}
+  .strato{grid-template-columns:1fr}
+}
+@media(max-width:460px){
+  .regole{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata">
+
+<!-- ================= 1. CHE COS'È ================= -->
+<header class="hero">
   <div class="wrap">
-    <a class="logo" href="/"><img src="/marchio/datigrezzi-marchio.svg" width="682" height="128" alt="datigrezzi, torna alla pagina iniziale"></a>
-    <nav aria-label="Sezioni del sito">
-    <ul class="menu">
-      <li><a href="/software/">Software</a></li>
-      <li><a href="/didattica/">Didattica</a></li>
-      <li><a href="/geologia/">Geologia</a></li>
-      <li><a href="/chi-sono/">Chi sono</a></li>
-    </ul>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="./"><img src="marchio/datigrezzi-marchio-negativo.svg" width="682" height="128" alt="datigrezzi"></a>
+      <ul>
+        <li><a href="#chi-sono">Chi sono</a></li>
+        <li><a href="#geologia">Geologia</a></li>
+        <li><a href="#didattica">Didattica</a></li>
+        <li><a href="#software">Software</a></li>
+      </ul>
     </nav>
+
+    <div class="hero-inner">
+      <span class="kicker">Open source · gratuito</span>
+      <h1>La scuola è piena di <span>dati grezzi</span>.<br>Qui diventano <span>strumenti</span>.</h1>
+      <p class="lead">datigrezzi è il posto di un geologo che insegna matematica e scienze e che, da perito
+        informatico, si scrive da solo gli strumenti che gli servono. Qui li metto insieme: geologia,
+        materiali per la classe, software libero. Non è un'azienda e non vende niente.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#origine">Da dove nasce</a>
+        <a class="btn btn-ghost" href="#contenuti">Vai ai contenuti</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Geologo</b><span>prima di tutto</span></div>
+        <div class="stat"><b>Professore</b><span>di matematica e scienze</span></div>
+        <div class="stat"><b>Perito informatico</b><span>per gli strumenti</span></div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main id="contenuto">
-<section class="eroe">
-  <div class="wrap">
-    <div class="dg" id="marchio" role="img" aria-label="datigrezzi — acquisisci, elabora, decidi"></div>
-    <p class="frase">Le cose che costruisco, in un posto solo: <em>software</em> libero, materiali per la <em>didattica</em>, <em>geologia</em>.</p>
-  </div>
-</section>
 
-<section class="sezione" aria-labelledby="t-software">
+<!-- ================= DA DOVE NASCE ================= -->
+<section id="origine">
   <div class="wrap">
-    <div class="sezione__capo">
-      <div>
-        <p class="etichetta">01 · Software</p>
-        <h2 id="t-software">Strumenti open source</h2>
-        <p class="testo">Nati quasi tutti allo stesso modo: un pomeriggio passato a fare a mano una cosa che un computer avrebbe sbrigato in un secondo. Gratuiti, con il codice aperto.</p>
-      </div>
-      <a class="tutto" href="/software/">Tutto il software →</a>
-    </div>
-  <ul class="schede">
-    <li class="scheda">
-      <div class="scheda__logo"><img src="/loghi/sostituto.svg" alt="" aria-hidden="true"></div>
-      <h3 class="vh">SOStituto</h3>
-      <p>Gestione delle sostituzioni dei docenti assenti, con registro dei recuperi e prospetti stampabili.</p>
-      <div class="scheda__piede"><span>app web</span><a class="scheda__link" href="https://aapetralia.github.io/SOStituto" rel="noopener">Apri<span class="vh"> SOStituto</span> ↗</a></div>
-    </li>
-    <li class="scheda">
-      <div class="scheda__logo"><img src="/loghi/corez.svg" alt="" aria-hidden="true"></div>
-      <h3 class="vh">COREZ 4.10</h3>
-      <p>Correzione delle verifiche.</p>
-      <div class="scheda__piede"><span>app web</span><a class="scheda__link" href="https://aapetralia.github.io/COREZ410" rel="noopener">Apri<span class="vh"> COREZ 4.10</span> ↗</a></div>
-    </li>
-    <li class="scheda">
-      <div class="scheda__logo"><img src="/loghi/geclass.svg" alt="" aria-hidden="true"></div>
-      <h3 class="vh">GEclass</h3>
-      <p>Strumento per la gestione delle classi.</p>
-      <div class="scheda__piede"><span>geclass.datigrezzi.it</span><a class="scheda__link" href="https://geclass.datigrezzi.it/" rel="noopener">Apri<span class="vh"> GEclass</span> ↗</a></div>
-    </li>
-  </ul>
-  </div>
-</section>
+    <p class="eyebrow">Da dove nasce</p>
+    <h2>Un pomeriggio perso, e la decisione di non rifarlo mai più</h2>
+    <p class="sub">A scuola ci sono sostituzioni da coprire, orari da incastrare, laboratori da assegnare,
+      moduli che nessuno ha mai progettato per essere veloci. Gli strumenti di datigrezzi sono nati quasi
+      tutti allo stesso modo: un pomeriggio passato a fare a mano una cosa che un computer avrebbe sbrigato
+      in un secondo. Prima un foglio di calcolo, poi un'applicazione vera quando il foglio non bastava.</p>
+    <p class="sub">Il metodo è quello del marchio, in tre parole.</p>
 
-<section class="sezione" aria-labelledby="t-didattica">
-  <div class="wrap">
-    <div class="sezione__capo">
-      <div>
-        <p class="etichetta">02 · Didattica</p>
-        <h2 id="t-didattica">Per la classe</h2>
-        <p class="testo">Materiali di matematica e scienze per la secondaria di primo grado, fatti per essere usati in aula.</p>
-      </div>
-      <a class="tutto" href="/didattica/">Tutta la didattica →</a>
+    <div class="grid">
+      <article class="feat">
+        <div class="ic scura"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#F08A6E"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="16" r="1.6"/><circle cx="18" cy="8" r="1.8"/><circle cx="7" cy="19" r="1.7"/><circle cx="17" cy="19" r="1.4"/></g></svg></div>
+        <h3>Acquisisci</h3>
+        <p>I dati come arrivano: assenze, orari, verifiche, epicentri. Sparsi, incompleti, grezzi.</p>
+      </article>
+      <article class="feat">
+        <div class="ic scura"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#6CC5B6"><rect x="3" y="4" width="5" height="5" rx="2"/><rect x="10" y="9" width="5" height="5" rx="2"/><rect x="16" y="5" width="5" height="5" rx="2"/><rect x="5" y="15" width="5" height="5" rx="2"/><rect x="14" y="15" width="5" height="5" rx="2"/></g></svg></div>
+        <h3>Elabora</h3>
+        <p>Un programma li mette in ordine e fa i conti: quelli noiosi, quelli lunghi, quelli in cui è facile sbagliare.</p>
+      </article>
+      <article class="feat">
+        <div class="ic scura"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#F4F0E6"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="3" y="17" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/></g></svg></div>
+        <h3>Decidi</h3>
+        <p>La decisione resta alla persona. Ogni ora che un programma fa risparmiare sulle scartoffie è un'ora che torna in classe.</p>
+      </article>
     </div>
-  <ul class="schede">
-    <li class="scheda">
-      <h3>Terremoti nelle Marche</h3>
-      <p>Mappa interattiva per la scuola: terremoti, faglie e rischio sismico nelle Marche. Con le fonti citate, pensata per la scuola.</p>
-      <div class="scheda__piede"><span>mappa · GeoDAM</span><a class="scheda__link" href="/didattica/terremoti-marche/">Apri<span class="vh"> Terremoti nelle Marche</span> →</a></div>
-    </li>
-  </ul>
-  </div>
-</section>
 
-<section class="sezione" aria-labelledby="t-geologia">
-  <div class="wrap">
-    <div class="sezione__capo">
-      <div>
-        <p class="etichetta">03 · Geologia</p>
-        <h2 id="t-geologia">Il mestiere di prima</h2>
-        <p class="testo">Otto anni di dati di perforazione in quindici paesi, e una laurea che rifarei mille volte. Qui la geologia torna utile.</p>
-      </div>
-      <a class="tutto" href="/geologia/">Tutta la geologia →</a>
-    </div>
-  <ul class="schede">
-    <li class="scheda">
-      <h3>Terremoti nelle Marche</h3>
-      <p>I terremoti storici e strumentali, le sorgenti sismogenetiche e la pericolosità della regione, su una mappa sola.</p>
-      <div class="scheda__piede"><span>mappa · GeoDAM</span><a class="scheda__link" href="/didattica/terremoti-marche/">Apri<span class="vh"> Terremoti nelle Marche</span> →</a></div>
-    </li>
-  </ul>
-  </div>
-</section>
-</main>
-
-<footer class="piede">
-  <div class="wrap">
-    <div>
-      <img src="/marchio/datigrezzi-marchio-negativo.svg" width="682" height="128" alt="datigrezzi">
-      <p>Codice aperto, licenza GPL-3.0.</p>
-    </div>
-    <ul>
-      <li><a href="/software/">Software</a></li>
-      <li><a href="/didattica/">Didattica</a></li>
-      <li><a href="/geologia/">Geologia</a></li>
-      <li><a href="/chi-sono/">Chi sono</a></li>
-      <li><a href="mailto:info@datigrezzi.it">info@datigrezzi.it</a></li>
-      <li><a href="https://github.com/dati-grezzi">GitHub</a></li>
+    <ul class="regole" aria-label="Le quattro regole degli strumenti">
+      <li><b>Gratuiti</b><span>Nessun abbonamento, nessuna versione a pagamento.</span></li>
+      <li><b>Aperti</b><span>Codice pubblico con licenza GPL-3.0.</span></li>
+      <li><b>Tuoi</b><span>I dati restano sul tuo dispositivo.</span></li>
+      <li><b>Silenziosi</b><span>Nessun account, nessun tracciamento. Nemmeno su questo sito.</span></li>
     </ul>
   </div>
+</section>
+
+<!-- ================= 2. CHI SONO ================= -->
+<section id="chi-sono" class="chiara">
+  <div class="wrap">
+    <p class="eyebrow">Chi c'è dietro</p>
+    <h2>Un geologo finito in cattedra</h2>
+    <p class="sub">Mi chiamo Alfio Aldo Petralia. Sono un geologo, prima di tutto: otto anni sui pozzi di
+      perforazione, ed è da lì che viene il nome di questo sito. Oggi insegno matematica e scienze alla
+      secondaria di primo grado. E sono perito informatico, che è il motivo per cui gli strumenti li scrivo da me.</p>
+
+    <div class="persona">
+      <figure>
+        <img src="chi-sono/alfio-campo.jpg" width="351" height="351" loading="lazy" decoding="async"
+             alt="Ritratto in tuta e casco da cantiere davanti alla lavagna di un impianto di perforazione.">
+        <figcaption>Alle spalle la lavagna del turno. Dati grezzi, letteralmente.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li class="step"><span class="num">2006 – 2009</span><div><h3>Geologia a Catania</h3>
+          <p>Laurea in Geologia applicata, poi specialistica in Scienze geologiche e abilitazione alla professione.
+            Un percorso che rifarei mille volte.</p></div></li>
+        <li class="step discordanza"><span class="num">2009 – 2016</span><div><h3>Otto anni sui pozzi</h3>
+          <p>Mud logging e servizi di perforazione per Geoservices e Schlumberger, in quindici paesi.
+            Nel 2016 le dimissioni: una discordanza, sopra la quale comincia un'altra storia.</p></div></li>
+        <li class="step"><span class="num">2017 – oggi</span><div><h3>In aula</h3>
+          <p>Tre anni di supplenze, poi il ruolo alla scuola secondaria "Enrico Mestica" di Civitanova Marche,
+            dove oggi sono anche responsabile di plesso e della sicurezza.</p></div></li>
+        <li class="step"><span class="num">2026</span><div><h3>datigrezzi</h3>
+          <p>Il diploma di perito informatico del 2001 torna a servire: un posto dove mettere insieme le cose
+            che avevo già costruito per me, in modo che possano servire anche a qualcun altro.</p></div></li>
+      </ol>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-primary" href="chi-sono/">La storia completa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CONTENUTI ================= -->
+<div id="contenuti" class="contenuti">
+  <div class="wrap">
+    <p class="eyebrow">I contenuti</p>
+    <h2>Tre cassetti</h2>
+    <ul class="indice">
+      <li><a href="#geologia"><span>01</span>Geologia</a></li>
+      <li><a href="#didattica"><span>02</span>Didattica</a></li>
+      <li><a href="#software"><span>03</span>Software</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- GEOLOGIA -->
+<section id="geologia">
+  <div class="wrap">
+    <p class="eyebrow">01 · Geologia</p>
+    <h2>Geologo, prima di tutto</h2>
+    <p class="sub">La cattedra è arrivata dopo: prima c'erano le rocce, e otto anni sui pozzi a raccogliere
+      dati turno dopo turno. È il mestiere da cui vengono il nome di questo sito e il modo di guardare le cose.</p>
+
+    <div class="strato">
+      <span class="anni">2009 – 2011</span>
+      <div><h3>Mud logging geologist</h3>
+        <p>Descrizione al microscopio dei frammenti di roccia che risalgono con il fango, bilanci volumetrici
+          durante le manovre, manutenzione dei sensori.</p></div>
+    </div>
+    <div class="strato">
+      <span class="anni">2011 – 2016</span>
+      <div><h3>Field service engineer</h3>
+        <p>Una squadra da formare e coordinare, i sensori da tenere in taratura, i parametri di perforazione
+          da sorvegliare. Dal bacino del Basso Congo all'alta pressione del Suriname.</p></div>
+    </div>
+    <div class="strato">
+      <span class="anni">2014 – 2016</span>
+      <div><h3>Tecnico specializzato in fluidi</h3>
+        <p>Spettrometro di massa e gas cromatografo: installazione, taratura e la stima in tempo reale di
+          che cosa stesse risalendo dal pozzo.</p></div>
+    </div>
+
+    <ul class="paesi" aria-label="Paesi in cui ho lavorato">
+      <li>Angola</li><li>Camerun</li><li>Congo</li><li>Costa d'Avorio</li><li>Danimarca</li><li>Francia</li>
+      <li>Ghana</li><li>Messico</li><li>Norvegia</li><li>Oman</li><li>Regno Unito</li><li>Stati Uniti</li>
+      <li>Suriname</li><li>Tanzania</li><li>Tunisia</li>
+    </ul>
+    <p class="nota">La geologia di oggi è nella <a href="didattica/terremoti-marche/">mappa dei terremoti nelle Marche</a>.</p>
+  </div>
+</section>
+
+<!-- DIDATTICA -->
+<section id="didattica" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">02 · Didattica</p>
+    <h2>Per la classe</h2>
+    <p class="sub">Materiali di matematica e scienze per la secondaria di primo grado, pensati per essere
+      usati in aula e liberi per chiunque voglia usarli.</p>
+
+    <article class="vetrina">
+      <div class="testo">
+        <h3>Terremoti nelle Marche</h3>
+        <p>Mappa interattiva per la scuola: terremoti, faglie e rischio sismico nelle Marche,
+          con le fonti scientifiche citate.</p>
+        <ul class="etichette">
+          <li>scienze</li><li>mappa interattiva</li><li>GeoDAM</li>
+        </ul>
+        <a class="btn btn-primary" href="didattica/terremoti-marche/">Apri la mappa</a>
+      </div>
+      <div class="carta" aria-hidden="true">
+        <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="q" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M28 0H0V28" fill="none" stroke="#F4F0E6" stroke-opacity=".05"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="280" fill="url(#q)"/>
+          <path d="M250 0 C 262 50 280 90 300 130 S 338 210 352 280" fill="none" stroke="#6CC5B6" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M70 40 L 170 250" stroke="#F4F0E6" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <path d="M130 20 L 230 230" stroke="#F4F0E6" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <g fill="#F08A6E">
+            <circle cx="112" cy="120" r="13" fill-opacity=".18"/><circle cx="112" cy="120" r="6"/>
+            <circle cx="160" cy="80" r="4" fill-opacity=".8"/>
+            <circle cx="186" cy="170" r="9" fill-opacity=".18"/><circle cx="186" cy="170" r="4.5"/>
+            <circle cx="140" cy="200" r="3.5" fill-opacity=".8"/>
+            <circle cx="214" cy="110" r="3" fill-opacity=".8"/>
+            <circle cx="96" cy="60" r="3" fill-opacity=".7"/>
+            <circle cx="236" cy="200" r="3.5" fill-opacity=".7"/>
+          </g>
+          <g fill="#6CC5B6"><rect x="268" y="96" width="8" height="8" rx="2"/><rect x="300" y="168" width="8" height="8" rx="2"/></g>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="wrap">
+    <p class="eyebrow">03 · Software</p>
+    <h2>Strumenti per chi la scuola la manda avanti</h2>
+    <p class="sub">Applicazioni libere, nate per risolvere un problema vero e regalate a chi ha lo stesso problema.</p>
+
+    <div class="grid">
+      <article class="feat">
+        <div class="ic"><img src="loghi/sostituto-icona.svg" alt=""></div>
+        <h3>SOStituto</h3>
+        <p>Gestione delle sostituzioni dei docenti assenti, con registro dei recuperi e prospetti stampabili.</p>
+        <a class="vai" href="https://aapetralia.github.io/SOStituto">Apri SOStituto ↗</a>
+      </article>
+      <article class="feat">
+        <div class="ic"><img src="loghi/corez-icona.svg" alt=""></div>
+        <h3>COREZ 4.10</h3>
+        <p>Correzione delle verifiche.</p>
+        <a class="vai" href="https://aapetralia.github.io/COREZ410">Apri COREZ ↗</a>
+      </article>
+      <article class="feat">
+        <div class="ic"><img src="loghi/geclass-icona.svg" alt=""></div>
+        <h3>GEclass</h3>
+        <p>Strumento per la gestione delle classi.</p>
+        <a class="vai" href="https://geclass.datigrezzi.it/">Apri GEclass ↗</a>
+      </article>
+      <article class="feat">
+        <div class="ic" style="background:#0C1A12">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D8F651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.4" fill="#D8F651"/></svg>
+        </div>
+        <h3>Fantalitico</h3>
+        <p>L'assistente open source per il fantacalcio: formazione, asta e mercato calcolati sui dati reali, non sulle sensazioni.</p>
+        <a class="vai" href="fantalitico/">Scopri Fantalitico →</a>
+      </article>
+      <article class="feat attesa">
+        <div class="ic"><img src="loghi/resplesso-icona.svg" alt=""></div>
+        <h3>RESplesso</h3>
+        <p>Il prossimo strumento della collezione.</p>
+        <span class="presto">In preparazione</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Contatti</p>
+    <h2>Scrivimi</h2>
+    <p class="sub">Se uno strumento ti è servito, se ti si è rotto, o se nella tua scuola c'è un problema
+      che somiglia a quelli che ho descritto qui, mi fa piacere saperlo.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="mailto:info@datigrezzi.it">info@datigrezzi.it</a>
+      <a class="btn btn-ghost" href="https://github.com/dati-grezzi">Il codice su GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="marchio/datigrezzi-marchio-negativo.svg" width="682" height="128" alt="datigrezzi">
+    <p>Strumenti liberi, licenza GPL-3.0. Acquisisci · elabora · decidi.</p>
+    <div class="foot-links">
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#geologia">Geologia</a>
+      <a href="#didattica">Didattica</a>
+      <a href="#software">Software</a>
+      <a href="mailto:info@datigrezzi.it">info@datigrezzi.it</a>
+      <a href="https://github.com/dati-grezzi">GitHub</a>
+    </div>
+  </div>
 </footer>
-<script>
-/* simbolo: [x, y, raggio o semilato, forma, colore, spostamento iniziale] */
-const SEGNO=[
-  [21,35.1,7.6,'c','#B93A28',-26],[21,85,6,'c','#B93A28',18],[21,117.9,7.1,'c','#B93A28',30],
-  [47,33.9,6.4,'c','#B93A28',-18],[47,74.1,7.1,'c','#B93A28',12],[47,104.3,6.2,'c','#B93A28',20],
-  [73,34,6.5,'r5','#17605C',-8],[73,67.2,6.5,'r5','#17605C',5],[73,93.6,6.5,'r5','#17605C',8],
-  [99,34,6.5,'r2','#16303B',0],[99,60,6.5,'r2','#16303B',0],[99,86,6.5,'r2','#16303B',0]
-];
 
-(function(){
-  const dg=document.getElementById('marchio');
-  const NS='http://www.w3.org/2000/svg';
-
-  const svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('viewBox','1.4 15.5 681.2 127.8');
-  svg.setAttribute('class','dg__segno');
-  svg.setAttribute('aria-hidden','true');
-  SEGNO.forEach(([x,y,r,forma,col,sposta],i)=>{
-    let e;
-    if(forma==='c'){
-      e=document.createElementNS(NS,'circle');
-      e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',r);
-    }else{
-      e=document.createElementNS(NS,'rect');
-      e.setAttribute('x',x-r);e.setAttribute('y',y-r);
-      e.setAttribute('width',r*2);e.setAttribute('height',r*2);
-      e.setAttribute('rx',forma==='r5'?5:2);
-    }
-    e.setAttribute('fill',col);e.setAttribute('class','g');
-    e.style.setProperty('--sposta',sposta+'px');
-    e.style.transitionDelay=(i*45)+'ms';
-    svg.appendChild(e);
-  });
-
-  const nome=document.createElement('span');nome.className='dg__nome';
-  nome.setAttribute('aria-hidden','true');nome.innerHTML='DATI<b>GREZZI</b>';
-  const sotto=document.createElement('span');sotto.className='dg__sotto';
-  sotto.setAttribute('aria-hidden','true');sotto.textContent='acquisisci · elabora · decidi';
-  dg.append(svg,nome,sotto);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>dg.classList.add('vai')));
-})();
-</script>
 </body>
 </html>
