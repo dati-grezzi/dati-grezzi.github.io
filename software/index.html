@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>datigrezzi · software</title>
+<meta name="description" content="Software libero di datigrezzi: Fantalitico, GEclass, SOStituto. Codice aperto, licenza GPL-3.0.">
+<link rel="icon" href="../marchio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marchio/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:block;
+  src:url('../caratteri/Poppins-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:block;
+  src:url('../caratteri/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:block;
+  src:url('../caratteri/Poppins-Italic.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:block;
+  src:url('../caratteri/IBMPlexMono-Bold.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:block;
+  src:url('../caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
+
+:root{
+  --inchiostro:#16303B;
+  --petrolio:#17605C;
+  --rosso:#B93A28;
+  --avorio:#F4F0E6;
+  --carta:#FBF9F3;
+  --linea:#DDD5C3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--avorio);color:var(--inchiostro);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+}
+
+/* ---------------- marchio datigrezzi (blocco ufficiale) ---------------- */
+.dg{
+  --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
+  --dg-dati:var(--dg-inchiostro); --dg-grezzi:var(--dg-petrolio); --dg-sotto:var(--dg-rosso);
+  --dg-quadrati:var(--dg-inchiostro);
+  position:relative;display:inline-block;vertical-align:middle;text-align:left;
+  font-size:min(2.3rem,11.4vw);                 /* unica misura da cambiare */
+  width:7.3570em;height:1.3802em;
+  font-family:'Poppins',sans-serif;line-height:1;white-space:nowrap;text-decoration:none;
+}
+.dg__segno{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dg__segno .q{fill:var(--dg-quadrati)}
+.dg__nome{position:absolute;left:1.2837em;top:-0.0184em;margin:0;
+  font-size:1em;font-weight:700;letter-spacing:.04em;color:var(--dg-dati)}
+.dg__nome b{font-weight:500;color:var(--dg-grezzi)}
+.dg__sotto{position:absolute;left:4.9500em;top:3.5300em;margin:0;
+  font-size:.27em;font-style:italic;font-weight:400;letter-spacing:0.2938em;color:var(--dg-sotto)}
+/* su fondo scuro: class="dg dg--negativo" */
+.dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
+
+/* ---------------- pagina ---------------- */
+header{
+  padding:44px 20px 32px;text-align:center;border-bottom:1px solid var(--linea);
+}
+header a.dg:focus-visible{outline:2px dashed var(--petrolio);outline-offset:8px;border-radius:6px}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+.grid{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+}
+.card{
+  display:flex;flex-direction:column;gap:14px;
+  padding:22px 22px 18px;
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:12px;
+  text-decoration:none;color:inherit;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(22,48,59,.10);
+  border-color:var(--petrolio);outline:none;
+}
+.card .logo-box{height:60px;display:flex;align-items:center}
+.card .logo-box img{
+  display:block;height:100%;width:auto;max-width:100%;
+  object-fit:contain;object-position:left center;
+}
+.card p{margin:0;font-size:.95rem;line-height:1.5;color:#33474f}
+.card .piede{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--linea);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:.72rem;
+}
+.card .meta{color:var(--rosso);letter-spacing:.02em;white-space:nowrap}
+.card .contatore{color:var(--inchiostro);opacity:.65;white-space:nowrap;margin-left:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card.ferma{cursor:default}
+.card.ferma:hover{transform:none;box-shadow:none;border-color:var(--linea)}
+footer{
+  text-align:center;font-size:.8rem;color:var(--inchiostro);opacity:.6;padding:0 20px 32px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Il marchio riporta alla home -->
+  <a class="dg" href="../" aria-label="datigrezzi, torna alla home">
+    <svg class="dg__segno" viewBox="1.4 15.5 681.2 127.8" aria-hidden="true">
+      <circle cx="21" cy="35.1" r="7.6" fill="#B93A28"/>
+      <circle cx="21" cy="85.0" r="6" fill="#B93A28"/>
+      <circle cx="21" cy="117.9" r="7.1" fill="#B93A28"/>
+      <circle cx="47" cy="33.9" r="6.4" fill="#B93A28"/>
+      <circle cx="47" cy="74.1" r="7.1" fill="#B93A28"/>
+      <circle cx="47" cy="104.3" r="6.2" fill="#B93A28"/>
+      <rect x="66.5" y="27.5" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="66.5" y="60.7" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="66.5" y="87.1" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="92.5" y="27.5" width="13" height="13" rx="2" class="q"/>
+      <rect x="92.5" y="53.5" width="13" height="13" rx="2" class="q"/>
+      <rect x="92.5" y="79.5" width="13" height="13" rx="2" class="q"/>
+    </svg>
+    <span class="dg__nome" aria-hidden="true">DATI<b>GREZZI</b></span>
+    <span class="dg__sotto" aria-hidden="true">acquisisci · elabora · decidi</span>
+  </a>
+</header>
+
+<main>
+  <div class="grid">
+
+    <a class="card" href="https://fantalitico.datigrezzi.it/">
+      <div class="logo-box"><img src="loghi/fantalitico.png" alt=""></div>
+      <h2 class="sr">Fantalitico</h2>
+      <p>L'assistente open source per il fantacalcio.</p>
+      <div class="piede"><span class="meta">fantalitico.datigrezzi.it</span></div>
+    </a>
+
+    <a class="card" href="https://geclass.datigrezzi.it/">
+      <div class="logo-box"><img src="loghi/geclass.svg" alt=""></div>
+      <h2 class="sr">GEclass</h2>
+      <p>Strumento per la gestione delle classi.</p>
+      <div class="piede"><span class="meta">geclass.datigrezzi.it</span></div>
+    </a>
+
+    <div class="card ferma">
+      <div class="logo-box"><img src="loghi/sostituto.svg" alt=""></div>
+      <h2 class="sr">SOStituto</h2>
+      <p>Gestione delle sostituzioni dei docenti assenti, con registro dei recuperi e prospetti stampabili.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>Software open source, licenza GPL-3.0</footer>
+</body>
+</html>
