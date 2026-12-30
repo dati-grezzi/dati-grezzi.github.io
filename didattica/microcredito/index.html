@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microcredito: a chi prestiamo? · datigrezzi</title>
+<meta name="description" content="Attività di gruppo per la scuola secondaria di primo grado: una commissione di microcredito calcola interessi e rate e decide chi finanziare.">
+<link rel="icon" href="../../marchio/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comune/attivita.css">
+</head>
+<body data-app="microcredito">
+<header class="testa"><div class="w"><a href="../../" aria-label="datigrezzi, home"><img src="../../marchio/datigrezzi-marchio.svg" alt="datigrezzi" width="181" height="34"></a>
+<button class="b v" id="ricomincia" type="button">Ricomincia</button></div></header>
+<nav class="passi" aria-label="Parti dell'attività"><ol></ol></nav>
+<main class="w">
+<div class="intro"><h1>A chi prestiamo?</h1><p class="lead">Un fondo, tre richieste, una decisione da motivare con i numeri. Si lavora in gruppi di 3-4.</p></div>
+
+<section class="passo" data-nome="La squadra"><h2>La commissione</h2>
+<p>Siete la commissione di un <b>fondo di microcredito</b>: piccoli prestiti a chi ha un’idea di lavoro ma non ha garanzie da offrire a una banca. Avete 30.000 € e tre richieste.</p>
+<div class="scheda"><label for="gruppo"><b>Nome del gruppo</b> (inventatelo, niente cognomi)</label><input type="text" class="largo" id="gruppo" data-testo="gruppo" autocomplete="off" maxlength="40"></div>
+<div class="scheda"><h3>Dividetevi i ruoli</h3><ul><li><b>Presidente:</b> tiene i tempi e fa parlare tutti.</li><li><b>Contabile:</b> controlla formule e arrotondamenti.</li><li><b>Analista del rischio:</b> guida la prova di resistenza.</li><li><b>Portavoce:</b> scrive la motivazione e la presenta.</li></ul><p>Se siete in 3, il presidente fa anche da portavoce. Basta un dispositivo per gruppo: passatevelo a ogni parte.</p></div></section>
+
+<section class="passo" data-nome="A. 27 dollari"><h2>A. I 27 dollari</h2>
+<p>Negli anni Settanta, in un villaggio del Bangladesh, 42 persone avevano preso in prestito dagli usurai 27 dollari <b>in tutto</b>. L’economista Muhammad Yunus pagò il debito di tasca propria. Nel 1983 fondò la Grameen Bank, che presta senza chiedere garanzie; nel 2006 ricevettero insieme il Nobel per la pace.</p>
+<div class="scheda gruppo" data-id="a1" data-aiuto="Dividete il debito totale per il numero di persone." data-spiega="27 : 42 ≈ 0,64 dollari a testa. La somma era minuscola: mancava qualcuno che si fidasse."><div class="campo"><label for="a1">Quanto doveva in media ogni persona?</label><input id="a1" data-k="a1" data-a="0.64" data-t="0.01" data-d="2"><span class="um">dollari</span></div></div>
+<div class="scheda"><label for="perche"><b>Perché, secondo voi, nessuna banca prestava loro quella somma?</b></label><textarea id="perche" data-testo="perche"></textarea></div></section>
+
+<section class="passo" data-nome="B. L’usuraio"><h2>B. L’usuraio</h2>
+<p>Un usuraio presta 100 € al 50% <b>al giorno</b>. Quanto si deve restituire dopo ogni giorno?</p>
+<ul><li><b>Interesse semplice:</b> ogni giorno si aggiunge il 50% dei 100 € iniziali.</li><li><b>Interesse composto:</b> ogni giorno si aggiunge il 50% del debito del giorno prima.</li></ul>
+<div class="scheda gruppo" data-id="b1" data-aiuto="Semplice: +50 € ogni giorno. Composto: moltiplicate il debito precedente per 1,5 e tenete due decimali." data-spiega="In una settimana i 100 € diventano 450 € oppure 1.708,59 €."><div class="scorri"><table><thead><tr><th>Giorno</th><th>Semplice (€)</th><th>Composto (€)</th></tr></thead><tbody><tr><td>1</td><td>150</td><td>150</td></tr><tr><td>2</td><td><input data-k="s2" data-a="200" data-t="0" aria-label="Semplice, giorno 2"></td><td><input data-k="c2" data-a="225.0" data-t="0.6" data-d="2" aria-label="Composto, giorno 2"></td></tr><tr><td>3</td><td><input data-k="s3" data-a="250" data-t="0" aria-label="Semplice, giorno 3"></td><td><input data-k="c3" data-a="337.5" data-t="0.6" data-d="2" aria-label="Composto, giorno 3"></td></tr><tr><td>4</td><td><input data-k="s4" data-a="300" data-t="0" aria-label="Semplice, giorno 4"></td><td><input data-k="c4" data-a="506.25" data-t="0.6" data-d="2" aria-label="Composto, giorno 4"></td></tr><tr><td>5</td><td><input data-k="s5" data-a="350" data-t="0" aria-label="Semplice, giorno 5"></td><td><input data-k="c5" data-a="759.38" data-t="0.6" data-d="2" aria-label="Composto, giorno 5"></td></tr><tr><td>6</td><td><input data-k="s6" data-a="400" data-t="0" aria-label="Semplice, giorno 6"></td><td><input data-k="c6" data-a="1139.06" data-t="0.6" data-d="2" aria-label="Composto, giorno 6"></td></tr><tr><td>7</td><td><input data-k="s7" data-a="450" data-t="0" aria-label="Semplice, giorno 7"></td><td><input data-k="c7" data-a="1708.59" data-t="0.6" data-d="2" aria-label="Composto, giorno 7"></td></tr></tbody></table></div></div>
+<div class="scheda" id="grafB" hidden><h3>I due andamenti</h3><div id="svgB"></div><div class="cursore"><label for="gg"><span>Giorni</span><output id="gg-o"></output></label><input type="range" id="gg" min="3" max="14" step="1" value="7"></div><p id="testoB" role="status"></p></div>
+<div class="scheda scelta" data-id="b2" data-ok="b" data-spiega="Il semplice è una retta (+50 ogni giorno), il composto una curva esponenziale (× 1,5 ogni giorno)."><p><b>Che differenza c’è tra le due crescite?</b></p><div class="opz"><button type="button" data-v="a">Crescono allo stesso modo, una parte solo più in alto</button><button type="button" data-v="b">Una aggiunge sempre la stessa quantità, l’altra moltiplica sempre per lo stesso numero</button><button type="button" data-v="c">La seconda cresce solo all’inizio</button></div></div>
+</section>
+
+<section class="passo" data-nome="C. Le richieste"><h2>C. Tre richieste</h2>
+<p>Il vostro fondo presta al 6% <b>all’anno</b>. Dividetevi le richieste: ognuno ne calcola una, poi un compagno la ricontrolla. Persone e cifre sono inventate; nelle spese è già compreso lo stipendio di chi lavora.</p>
+<p class="nota">Interessi = prestito × 0,06 × anni<br>Rata mensile = (prestito + interessi) : numero di mesi<br>Margine = incassi − spese</p>
+<h3>Amina</h3><p>Una piccola sartoria: macchina da cucire e tessuti. Chiede <b>6.000 €</b> in <b>3 anni</b>. Al mese prevede <b>1.500 €</b> di incassi e <b>1.150 €</b> di spese.</p><div class="scheda gruppo" data-id="c-amina" data-aiuto="Interessi = prestito × 0,06 × anni. Per la rata dividi il totale per 36 mesi." data-spiega="Interessi 1.080 €, totale 7.080 €, rata 196,67 €, margine 350 €."><div class="campo"><label for="aminaI">Interessi</label><input id="aminaI" data-k="aminaI" data-a="1080" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="aminaT">Totale da restituire</label><input id="aminaT" data-k="aminaT" data-a="7080" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="aminaR">Rata mensile</label><input id="aminaR" data-k="aminaR" data-a="196.6667" data-t="0.1" data-d="2"><span class="um">€</span></div><div class="campo"><label for="aminaM">Margine mensile</label><input id="aminaM" data-k="aminaM" data-a="350" data-t="0" data-d="0"><span class="um">€</span></div></div><div class="scheda scelta" data-id="s-amina" data-ok="si" data-spiega="Dopo la rata restano 153,33 € al mese."><p><b>Amina riesce a pagare la rata?</b></p><div class="opz"><button type="button" data-v="si">Sì</button><button type="button" data-v="no">No</button></div></div><h3>Luca</h3><p>Una bici attrezzata per vendere piadine. Chiede <b>12.000 €</b> in <b>4 anni</b>. Al mese prevede <b>2.100 €</b> di incassi e <b>1.850 €</b> di spese.</p><div class="scheda gruppo" data-id="c-luca" data-aiuto="Interessi = prestito × 0,06 × anni. Per la rata dividi il totale per 48 mesi." data-spiega="Interessi 2.880 €, totale 14.880 €, rata 310,00 €, margine 250 €."><div class="campo"><label for="lucaI">Interessi</label><input id="lucaI" data-k="lucaI" data-a="2880" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="lucaT">Totale da restituire</label><input id="lucaT" data-k="lucaT" data-a="14880" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="lucaR">Rata mensile</label><input id="lucaR" data-k="lucaR" data-a="310.0" data-t="0.1" data-d="2"><span class="um">€</span></div><div class="campo"><label for="lucaM">Margine mensile</label><input id="lucaM" data-k="lucaM" data-a="250" data-t="0" data-d="0"><span class="um">€</span></div></div><div class="scheda scelta" data-id="s-luca" data-ok="no" data-spiega="Alla fine di ogni mese mancano 60,00 €."><p><b>Luca riesce a pagare la rata?</b></p><div class="opz"><button type="button" data-v="si">Sì</button><button type="button" data-v="no">No</button></div></div><h3>Orto Vivo</h3><p>Cooperativa agricola: serra e furgone usato. Chiede <b>20.000 €</b> in <b>5 anni</b>. Al mese prevede <b>4.800 €</b> di incassi e <b>4.100 €</b> di spese.</p><div class="scheda gruppo" data-id="c-orto" data-aiuto="Interessi = prestito × 0,06 × anni. Per la rata dividi il totale per 60 mesi." data-spiega="Interessi 6.000 €, totale 26.000 €, rata 433,33 €, margine 700 €."><div class="campo"><label for="ortoI">Interessi</label><input id="ortoI" data-k="ortoI" data-a="6000" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="ortoT">Totale da restituire</label><input id="ortoT" data-k="ortoT" data-a="26000" data-t="0" data-d="0"><span class="um">€</span></div><div class="campo"><label for="ortoR">Rata mensile</label><input id="ortoR" data-k="ortoR" data-a="433.3333" data-t="0.1" data-d="2"><span class="um">€</span></div><div class="campo"><label for="ortoM">Margine mensile</label><input id="ortoM" data-k="ortoM" data-a="700" data-t="0" data-d="0"><span class="um">€</span></div></div><div class="scheda scelta" data-id="s-orto" data-ok="si" data-spiega="Dopo la rata restano 266,67 € al mese."><p><b>Orto Vivo riesce a pagare la rata?</b></p><div class="opz"><button type="button" data-v="si">Sì</button><button type="button" data-v="no">No</button></div></div>
+<div class="scheda" id="stress" hidden><h3>Prova di resistenza</h3><p>Tocca all’analista del rischio. Se gli incassi calano e le spese restano uguali, chi riesce ancora a pagare?</p><div class="cursore"><label for="calo"><span>Calo degli incassi</span><output id="calo-o"></output></label><input type="range" id="calo" min="0" max="30" step="1" value="0"></div><div id="barre"></div></div>
+<div class="scheda scelta" data-id="c4" data-ok="b" data-spiega="Ad Amina restano 200 € di margine per una rata di 196,67 €: ce la fa per 3,33 €. Orto Vivo scende a 220 €, sotto la sua rata di 433,33 €."><p><b>Con un calo degli incassi del 10%, chi riesce ancora a pagare la rata?</b></p><div class="opz"><button type="button" data-v="a">Tutti e tre</button><button type="button" data-v="b">Solo Amina</button><button type="button" data-v="c">Solo Orto Vivo</button><button type="button" data-v="d">Nessuno</button></div></div>
+<h3>La controproposta di Luca</h3><p>Con una bici usata a Luca bastano <b>8.000 €</b> in 4 anni. Se siete in 4, la calcola il quarto.</p>
+<div class="scheda gruppo" data-id="c5" data-aiuto="Rifate i conti con 8.000 €: interessi, totale, poi dividete per 48 mesi." data-spiega="Interessi 1.920 €, totale 9.920 €, rata 206,67 €: ora il margine di 250 € basta. Se però gli incassi calano del 10%, no."><div class="campo"><label for="c5">Nuova rata mensile</label><input id="c5" data-k="c5" data-a="206.6667" data-t="0.1" data-d="2"><span class="um">€</span></div></div>
+</section>
+
+<section class="passo" data-nome="D. Decidete"><h2>D. La decisione</h2>
+<p>Nel fondo ci sono <b>30.000 €</b>. A chi prestate? Non c’è una sola risposta giusta: conta la motivazione.</p>
+<div class="scheda" id="decidi"><div class="scelta-p" data-p="amina"><p><b>Amina</b></p><div class="opz tre"><button type="button" data-e="0" aria-pressed="false">No</button><button type="button" data-e="6000" aria-pressed="false">6.000 €</button></div></div><div class="scelta-p" data-p="luca"><p><b>Luca</b></p><div class="opz tre"><button type="button" data-e="0" aria-pressed="false">No</button><button type="button" data-e="8000" aria-pressed="false">8.000 €</button><button type="button" data-e="12000" aria-pressed="false">12.000 €</button></div></div><div class="scelta-p" data-p="orto"><p><b>Orto Vivo</b></p><div class="opz tre"><button type="button" data-e="0" aria-pressed="false">No</button><button type="button" data-e="20000" aria-pressed="false">20.000 €</button></div></div>
+<div class="fondo" aria-hidden="true"><i id="fondoB"></i></div><p id="fondoT" role="status"></p></div>
+<div class="scheda"><label for="motivo"><b>La nostra motivazione</b> (almeno due dati)</label><textarea id="motivo" data-testo="motivo"></textarea></div>
+<div class="scheda"><label for="domande"><b>Che cosa chiedereste prima di firmare?</b></label><textarea id="domande" data-testo="domande"></textarea></div>
+<h3>Sfida</h3><p>Finanziate Amina e Orto Vivo: nel fondo restano 4.000 € e ogni mese tornano le loro rate.</p>
+<div class="scheda gruppo" data-id="d1" data-aiuto="Sommate le due rate: quante volte servono per arrivare ai 4.000 € che mancano?" data-spiega="196,67 + 433,33 = 630 € al mese. 4.000 : 630 ≈ 6,3, quindi servono 7 mesi. Chi restituisce permette il prestito successivo: è un fondo di rotazione."><div class="campo"><label for="d1">Dopo quanti mesi ci sono gli 8.000 € per Luca?</label><input id="d1" data-k="d1" data-a="7" data-t="0" data-d="0"><span class="um">mesi</span></div></div>
+</section>
+
+<section class="passo finale" data-nome="Riepilogo"><h2>Microcredito: la nostra decisione</h2>
+<div class="scheda" id="riepilogo"></div><button class="b" id="stampa" type="button">Stampa o salva in PDF</button>
+<div class="nostampa" style="margin-top:24px"><div class="scheda"><h3>Funziona davvero?</h3><p>Nel 2006 Yunus dichiarava che il 99% dei prestiti veniva restituito. Sei studi in sei Paesi, riassunti nel 2015, hanno però trovato effetti in media positivi ma modesti.</p><p><b>Discutetene:</b> se il credito da solo non basta, che cos’altro serve?</p></div>
+<div class="scheda"><h3>In Italia</h3><p>La legge prevede microcrediti fino a 75.000 € per lavoratori autonomi e microimprese, fino a 100.000 € per le s.r.l. e fino a 10.000 € per persone in particolare difficoltà. Chi riceve il prestito viene anche seguito.</p></div>
+<p class="nota">Qui gli interessi sono calcolati su tutto il capitale, per semplicità. Nei prestiti veri si calcolano sul debito che resta, e il TAEG comprende anche le spese.</p></div></section>
+<div class="giu"><button class="b v" id="indietro" type="button">Indietro</button><button class="b" id="avanti" type="button">Avanti</button></div>
+</main>
+<footer><div class="w"><p>Le risposte restano in questo browser: nessun dato viene inviato.</p>
+<p>Ispirata ai quaderni <a href="https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/index.html">«Tutti per uno, economia per tutti!»</a> della Banca d’Italia; non è un’attività ufficiale della Banca. Altre fonti: <a href="https://www.nobelprize.org/prizes/peace/2006/yunus/lecture/">lezione Nobel di Yunus</a>, <a href="https://www.brocardi.it/testo-unico-bancario/titolo-v/art111.html">art. 111 TUB</a>, <a href="https://dspace.mit.edu/handle/1721.1/95940?show=full">Banerjee, Karlan, Zinman 2015</a>.</p></div></footer>
+<script src="../comune/attivita.js"></script>
+<script>
+const P=[{k:'amina',n:'Amina',i:1500,s:1150,r:7080/36},{k:'luca',n:'Luca (12.000 €)',i:2100,s:1850,r:310},{k:'orto',n:'Orto Vivo',i:4800,s:4100,r:26000/60}];
+const RATA={amina:{6000:7080/36},luca:{8000:9920/48,12000:310},orto:{20000:26000/60}}, NOMI={amina:'Amina',luca:'Luca',orto:'Orto Vivo'};
+S.altro.d=S.altro.d||{};
+function grafico(){
+  const G=+$('#gg').value,L=360,H=240,sx=66,dx=14,su=14,giu=34;$('#gg-o').textContent=G;
+  const c=g=>100*1.5**g,s=g=>100+50*g,max=c(G);
+  const grezzo=max/4,p10=10**Math.floor(Math.log10(grezzo)),pas=[1,2,5,10].map(q=>q*p10).find(q=>q>=grezzo),cima=Math.ceil(max/pas)*pas;
+  const X=g=>sx+(L-sx-dx)*g/G,Y=v=>H-giu-(H-su-giu)*v/cima;
+  const linea=f=>Array.from({length:G+1},(_,g)=>(g?'L':'M')+X(g).toFixed(1)+' '+Y(f(g)).toFixed(1)).join('');
+  const punti=(f,col)=>Array.from({length:G+1},(_,g)=>`<circle cx="${X(g)}" cy="${Y(f(g))}" r="3" fill="${col}"/>`).join('');
+  let a='';for(let v=0;v<=cima+1e-6;v+=pas)a+=`<line x1="${sx}" x2="${L-dx}" y1="${Y(v)}" y2="${Y(v)}" stroke="#D6CDB8"/><text x="${sx-8}" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`;
+  for(let g=0;g<=G;g++)if(G<9||g%2===0)a+=`<text x="${X(g)}" y="${H-10}" text-anchor="middle">${g}</text>`;
+  $('#svgB').innerHTML=`<p><span class="lg" style="background:#17605C"></span>semplice &nbsp; <span class="lg" style="background:#B93A28"></span>composto &nbsp; (€ dovuti, per giorno)</p><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Debito in euro per giorno, interesse semplice e composto">${a}<path d="${linea(s)}" fill="none" stroke="#17605C" stroke-width="2.5"/><path d="${linea(c)}" fill="none" stroke="#B93A28" stroke-width="2.5"/>${punti(s,'#17605C')}${punti(c,'#B93A28')}</svg>`;
+  $('#testoB').innerHTML=`Dopo ${G} giorni: <b>${eur(s(G))}</b> con il semplice, <b>${eur(c(G),2)}</b> con il composto.`;
+}
+$('#gg').oninput=grafico;
+function stress(){
+  const k=+$('#calo').value;$('#calo-o').textContent=k+'%';
+  $('#barre').innerHTML=P.map(p=>{const m=p.i*(1-k/100)-p.s,ok=m>=p.r-1e-9,w=v=>Math.max(0,Math.min(100,v/7));
+   return `<div class="sb"><p><b>${p.n}</b> <span class="${ok?'ce':'nc'}">${ok?'ce la fa':'non ce la fa'}</span></p><div class="pista"><i style="width:${w(m)}%"></i><u style="left:${w(p.r)}%"></u></div><small>margine ${eur(m)} · rata ${eur(p.r,2)}</small></div>`;}).join('')+'<p><small>Barra: margine mensile. Tacca rossa: rata da pagare.</small></p>';
+}
+$('#calo').oninput=stress;
+function fondo(){
+  const d=S.altro.d,spesi=['amina','luca','orto'].reduce((t,k)=>t+(d[k]||0),0),rate=['amina','luca','orto'].reduce((t,k)=>t+(d[k]?RATA[k][d[k]]:0),0);
+  $$('.scelta-p').forEach(p=>$$('button',p).forEach(b=>{const on=d[p.dataset.p]===+b.dataset.e;b.setAttribute('aria-pressed',on);b.classList.toggle('scelto',on);}));
+  $('#fondoB').style.width=Math.min(100,spesi/300)+'%';$('#fondoB').style.background=spesi>30000?'var(--rosso)':'var(--petrolio)';
+  const t=spesi>30000?`<b style="color:var(--rosso)">Servono ${eur(spesi)}: superate il fondo di ${eur(spesi-30000)}.</b>`:`Prestate <b>${eur(spesi)}</b>, restano ${eur(30000-spesi)}. Se tutti pagano, ogni mese tornano <b>${eur(rate,2)}</b>.`;
+  $('#fondoT').innerHTML=t+(d.luca===12000?' Attenzione: con 12.000 € la rata di Luca supera il suo margine.':'');
+  return t;
+}
+$$('.scelta-p button').forEach(b=>b.onclick=()=>{S.altro.d[b.closest('.scelta-p').dataset.p]=+b.dataset.e;avvisa();});
+document.addEventListener('stato',()=>{
+  $('#grafB').hidden=!risolto('b1'); $('#stress').hidden=!['c-amina','c-luca','c-orto'].every(risolto);
+  const t=fondo(),c=conta(),d=S.altro.d,sc=S.scelte,ok={'s-amina':'si','s-luca':'no','s-orto':'si',b2:'b',c4:'b'};
+  const scelte=Object.keys(NOMI).map(k=>`<li>${NOMI[k]}: <b>${d[k]===undefined?'da decidere':d[k]?eur(d[k]):'no'}</b></li>`).join('');
+  $('#riepilogo').innerHTML=`<p><b>Gruppo:</b> ${sicuro(S.testi.gruppo)}</p><h3>A chi prestiamo</h3><ul>${scelte}</ul><p>${t}</p><h3>Perché</h3><p class="scritto">${sicuro(S.testi.motivo)}</p><h3>Che cosa chiederemmo prima di firmare</h3><p class="scritto">${sicuro(S.testi.domande)}</p><h3>Perché nessuna banca prestava quei 27 dollari</h3><p class="scritto">${sicuro(S.testi.perche)}</p>
+  <div class="numeri" style="margin-top:18px"><div><b>${c.soli} / ${c.tot}</b><span>esercizi risolti senza soluzione</span></div><div><b>${Object.keys(ok).filter(k=>sc[k]===ok[k]).length} / 5</b><span>domande di ragionamento</span></div></div>`;
+});
+grafico(); stress(); avvia();
+</script>
+</body>
+</html>

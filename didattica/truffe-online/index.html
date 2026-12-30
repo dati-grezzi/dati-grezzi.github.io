@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truffe online: vero o falso? · datigrezzi</title>
+<meta name="description" content="Attività individuale per la scuola secondaria di primo grado: riconoscere le truffe online e ragionare con percentuali, medie e probabilità.">
+<link rel="icon" href="../../marchio/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comune/attivita.css">
+</head>
+<body data-app="truffe-online">
+<header class="testa"><div class="w"><a href="../../" aria-label="datigrezzi, home"><img src="../../marchio/datigrezzi-marchio.svg" alt="datigrezzi" width="181" height="34"></a>
+<button class="b v" id="ricomincia" type="button">Ricomincia</button></div></header>
+<nav class="passi" aria-label="Parti dell'attività"><ol></ol></nav>
+<main class="w">
+<div class="intro"><h1>Truffe online</h1><p class="lead">Impara a riconoscerle e scopri con i numeri perché funzionano. Si lavora da soli.</p></div>
+
+<section class="passo" data-nome="A. Messaggi"><h2>A. Vero o truffa?</h2>
+<p>Otto messaggi, uno alla volta. Decidi, poi indica il segnale che ti ha convinto. Nomi e messaggi sono inventati.</p>
+<div class="scheda" id="messaggi"></div></section>
+
+<section class="passo" data-nome="B. I conti"><h2>B. I conti del truffatore</h2>
+<p>Un truffatore invia <b>100.000 SMS</b>. Lo <b>0,5%</b> di chi li riceve tocca il link. Di questi, il <b>10%</b> inserisce i dati della carta. Ogni vittima perde in media <b>800 €</b>. Sono numeri inventati.</p>
+<div class="scheda gruppo" data-id="b1" data-aiuto="Lo 0,5% di 100.000: dividi per 100 e moltiplica per 0,5." data-spiega="0,5% di 100.000 = 500."><div class="campo"><label for="b1">Quante persone toccano il link?</label><input id="b1" data-k="b1" data-a="500" data-t="0" data-d="0"><span class="um"></span></div></div>
+<div class="scheda gruppo" data-id="b2" data-aiuto="Il 10% si calcola su chi ha toccato il link. Per la percentuale: vittime : messaggi × 100." data-spiega="Sono 50 persone, lo 0,05% dei messaggi: una ogni 2.000."><div class="campo"><label for="b2a">Quante inseriscono i dati?</label><input id="b2a" data-k="b2a" data-a="50" data-t="0" data-d="0"><span class="um"></span></div><div class="campo"><label for="b2b">Che percentuale sono dei messaggi inviati?</label><input id="b2b" data-k="b2b" data-a="0.05" data-t="0" data-d="2"><span class="um">%</span></div></div>
+<div class="scheda gruppo" data-id="b3" data-aiuto="Moltiplica le vittime per la perdita media." data-spiega="50 × 800 € = 40.000 €. Bastano pochissime vittime."><div class="campo"><label for="b3">Quanto incassa il truffatore?</label><input id="b3" data-k="b3" data-a="40000" data-t="0" data-d="0"><span class="um">€</span></div></div>
+<div class="scheda gruppo" data-id="b4" data-aiuto="Rifai i passaggi partendo da metà dei clic." data-spiega="250 clic, 25 vittime, 20.000 €. Informare le persone dimezza l’incasso."><div class="campo"><label for="b4">Una campagna informativa dimezza i clic. Quanto incassa ora?</label><input id="b4" data-k="b4" data-a="20000" data-t="0" data-d="0"><span class="um">€</span></div></div>
+<div class="scheda" id="simB" hidden><h3>Cambia i numeri</h3><p>Che cosa succede all’incasso se dimezzi uno qualsiasi dei valori?</p>
+<div class="cursore"><label for="s1"><span>SMS inviati</span><output id="s1-o"></output></label><input type="range" id="s1" min="10000" max="500000" step="10000" value="100000"></div><div class="cursore"><label for="s2"><span>Chi tocca il link</span><output id="s2-o"></output></label><input type="range" id="s2" min="0.1" max="2" step="0.1" value="0.5"></div><div class="cursore"><label for="s3"><span>Chi poi inserisce i dati</span><output id="s3-o"></output></label><input type="range" id="s3" min="1" max="30" step="1" value="10"></div><div class="cursore"><label for="s4"><span>Perdita media</span><output id="s4-o"></output></label><input type="range" id="s4" min="50" max="2000" step="50" value="800"></div>
+<div class="numeri"><div><b id="n1"></b><span>toccano il link</span></div><div><b id="n2"></b><span>vittime</span></div><div><b id="n3"></b><span>incasso</span></div></div></div>
+</section>
+
+<section class="passo" data-nome="C. I dati"><h2>C. I dati italiani</h2>
+<p>Truffe online trattate dalla Polizia Postale. Puoi usare la calcolatrice.</p>
+<div class="scorri"><table><thead><tr><th>Anno</th><th class="n">Casi</th><th class="n">Somme sottratte (€)</th></tr></thead>
+<tbody><tr><td>2023</td><td class="n">16.325</td><td class="n">137.202.592</td></tr><tr><td>2024</td><td class="n">18.714</td><td class="n">181.006.846</td></tr></tbody></table></div>
+<p class="nota">Aumento percentuale = (valore nuovo − valore vecchio) : valore vecchio × 100</p>
+<div class="scheda gruppo" data-id="c1" data-aiuto="Si divide sempre per il valore del 2023, quello di partenza." data-spiega="Casi +14,6%, somme +31,9%: i soldi crescono più del doppio dei casi."><div class="campo"><label for="c1">Di quanto sono aumentati i casi?</label><input id="c1" data-k="c1" data-a="14.6" data-t="0.41" data-d="1"><span class="um">%</span></div><div class="campo"><label for="c2">E le somme sottratte?</label><input id="c2" data-k="c2" data-a="31.9" data-t="0.41" data-d="1"><span class="um">%</span></div></div>
+<div class="scheda gruppo" data-id="c3" data-aiuto="Dividi le somme sottratte per il numero di casi dello stesso anno. Arrotonda all’euro." data-spiega="Da circa 8.404 € a 9.672 €. Attenzione: poche truffe enormi alzano molto la media."><div class="campo"><label for="c3">Media per caso nel 2023</label><input id="c3" data-k="c3" data-a="8404" data-t="1" data-d="0"><span class="um">€</span></div><div class="campo"><label for="c4">Media per caso nel 2024</label><input id="c4" data-k="c4" data-a="9672" data-t="1" data-d="0"><span class="um">€</span></div></div>
+<div class="scheda scelta" data-id="c5" data-ok="b" data-spiega="27.085 conta tutto il cybercrime economico-finanziario, 18.714 solo le truffe online. Se al 2024 si aggiungono le 8.468 frodi informatiche si arriva a 27.182: quasi lo stesso numero."><p><b>Un sito scrive: «Nel 2025 i casi di cybercrime economico-finanziario sono stati 27.085: rispetto ai 18.714 del 2024 è un boom!» È un confronto corretto?</b></p><div class="opz"><button type="button" data-v="a">Sì, 27.085 è maggiore di 18.714</button><button type="button" data-v="b">No, i due numeri contano cose diverse</button><button type="button" data-v="c">No, perché i dati del 2025 sono sbagliati</button></div></div>
+</section>
+
+<section class="passo" data-nome="D. Il PIN"><h2>D. Quanto è sicuro un PIN?</h2>
+<p>Un PIN del bancomat ha 5 cifre. Dopo 3 errori la carta viene bloccata.</p>
+<div class="scheda gruppo" data-id="d1" data-aiuto="Ogni cifra può valere da 0 a 9: 10 possibilità per ognuna delle 5 posizioni." data-spiega="10 × 10 × 10 × 10 × 10 = 100.000."><div class="campo"><label for="d1">Quanti PIN diversi esistono?</label><input id="d1" data-k="d1" data-a="100000" data-t="0" data-d="0"><span class="um"></span></div></div>
+<div class="scheda gruppo" data-id="d2" data-aiuto="Casi favorevoli : casi possibili × 100. I casi favorevoli sono 3." data-spiega="3 su 100.000 è lo 0,003%; 3 su 10.000 è lo 0,03%, dieci volte di più."><div class="campo"><label for="d2">Probabilità di indovinarlo in 3 tentativi diversi</label><input id="d2" data-k="d2" data-a="0.003" data-t="0" data-d="3"><span class="um">%</span></div><div class="campo"><label for="d3">E se le cifre fossero 4?</label><input id="d3" data-k="d3" data-a="0.03" data-t="0" data-d="2"><span class="um">%</span></div></div>
+<div class="scheda" id="simD" hidden><h3>Prova con 100.000 ladri</h3><p>Ogni ladro trova una carta con un PIN a caso e fa 3 tentativi diversi. Quanti ci riescono?</p>
+<div class="riga"><button class="b" id="ladri" type="button">Fai provare i ladri</button><span id="esitoLadri" role="status"></span></div></div>
+<div class="scheda scelta" data-id="d4" data-ok="c" data-spiega="Il punto debole non è il PIN ma la persona sotto pressione. Per questo nessuna banca te lo chiederà mai."><p><b>Allora perché un truffatore preferisce chiedere il PIN?</b></p><div class="opz"><button type="button" data-v="a">Perché i PIN sono tutti uguali</button><button type="button" data-v="b">Perché la carta non si blocca mai</button><button type="button" data-v="c">Perché ingannare una persona è molto più facile che indovinare</button></div></div>
+</section>
+
+<section class="passo" data-nome="E. L’avviso"><h2>E. Un avviso per i nonni</h2>
+<p>In massimo <b>40 parole</b> spiega a una persona anziana come difendersi da <b>una</b> delle truffe viste.</p>
+<div class="scheda"><h3>Le tre mosse</h3><ol><li><b>Fermati.</b> La fretta è uno strumento del truffatore.</li><li><b>Controlla.</b> Usa un contatto che avevi già, mai quello del messaggio.</li><li><b>Chiedi.</b> Parlane con qualcuno di cui ti fidi.</li></ol></div>
+<div class="scheda"><label for="avviso"><b>Il tuo avviso</b></label><textarea id="avviso" data-testo="avviso"></textarea><p id="parole" role="status"></p></div>
+<p class="nota">Se è già successo: avvisa subito un adulto, fai bloccare la carta, conserva i messaggi e segnalate tutto alla Polizia Postale. Chi viene truffato non ha colpa.</p>
+</section>
+
+<section class="passo finale" data-nome="Riepilogo"><h2>Truffe online: riepilogo</h2>
+<div class="scheda nostampa"><label for="nome">Nome e classe, solo per la stampa: non vengono salvati</label><input type="text" class="largo" id="nome" autocomplete="off"></div>
+<div class="scheda" id="riepilogo"></div><button class="b" id="stampa" type="button">Stampa o salva in PDF</button></section>
+<div class="giu"><button class="b v" id="indietro" type="button">Indietro</button><button class="b" id="avanti" type="button">Avanti</button></div>
+</main>
+<footer><div class="w"><p>Le risposte restano in questo browser: nessun dato viene inviato.</p>
+<p>Ispirata ai quaderni <a href="https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/index.html">«Tutti per uno, economia per tutti!»</a> della Banca d’Italia; non è un’attività ufficiale della Banca. Dati della Polizia Postale da <a href="https://quifinanza.it/innovazione/truffe-online-report-polizia-postale-2024/873649/">QuiFinanza</a> (2023-2024) e <a href="https://www.cybersecurity360.it/nuove-minacce/report-annuale-polizia-postale-2025-la-normalita-dellattacco-il-dovere-della-resilienza/">Cybersecurity360</a> (2025).</p></div></footer>
+<script src="../comune/attivita.js"></script>
+<script>
+const M=[
+ {t:'SMS',da:'PaccoLampo',x:'Consegna sospesa. Paga 1,99 € entro oggi dal link qui sotto.',ok:'T',s:['Il nome del corriere','Una piccola somma da pagare con un link','La data di consegna'],g:1,e:'È una truffa via SMS (smishing). I 1,99 € sono un’esca: interessano i dati della carta.'},
+ {t:'SMS',da:'Banca Aurora',x:'Il codice per autorizzare il pagamento di 24,90 € è 481207. Non comunicarlo a nessuno.',ok:'D',s:['Dipende se in quel momento sto pagando io','C’è un codice, quindi è falso','C’è il nome della banca, quindi è vero'],g:0,e:'Se stai pagando tu è normale. Se non stai comprando nulla, qualcuno sta usando la carta: avvisa subito un adulto e non dare il codice a nessuno.'},
+ {t:'Chat',da:'Numero sconosciuto',x:'Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero. Mi fai un bonifico urgente?',ok:'T',s:['Scrive in chat e non al telefono','Ha rotto il telefono','Numero nuovo, fretta e richiesta di soldi'],g:2,e:'È una truffa. Basta richiamare il vecchio numero per scoprirlo.'},
+ {t:'Telefonata',da:'«La sua banca»',x:'C’è un ladro sul suo conto: sposti subito i soldi su un conto sicuro, le detto l’IBAN.',ok:'T',s:['Chiede di spostare i soldi altrove','Chiama invece di scrivere','Parla di un ladro'],g:0,e:'È una truffa telefonica (vishing). Nessuna banca chiede di spostare i soldi su un «conto sicuro».'},
+ {t:'Chat',da:'Compratore di un annuncio',x:'Ti pago subito. Vai al bancomat, inserisci la carta e digita il codice che ti do io.',ok:'T',s:['Vuole pagare subito','Per ricevere soldi non serve inserire la carta','Compra un oggetto usato'],g:1,e:'È una truffa: seguendo le istruzioni il pagamento lo faresti tu.'},
+ {t:'E-mail',da:'Segreteria della scuola',x:'È uscita una comunicazione sul registro elettronico. Entrate come sempre dal sito della scuola.',ok:'V',s:['È scritta bene','Arriva per e-mail','Non chiede dati e si entra dalla strada abituale'],g:2,e:'È un messaggio normale: nessun link, nessun dato richiesto, nessuna fretta.'},
+ {t:'Sito web',da:'SuperConsole Outlet',x:'Console da 499 € a 89 €! Solo per 2 ore. Si paga soltanto con bonifico o carte regalo.',ok:'T',s:['Vende console','Prezzo irreale, poco tempo, pagamento difficile da recuperare','È un negozio online'],g:1,e:'È un falso negozio. Tre segnali insieme: sconto impossibile, fretta e metodi di pagamento senza protezione.'},
+ {t:'Chat di un gioco',da:'Premi_Ufficiali',x:'Hai vinto 10.000 monete! Scrivi nome utente e password per riceverle.',ok:'T',s:['Chiede la password','Regala monete','Scrive nella chat del gioco'],g:0,e:'È una truffa per rubare l’account. Nessun premio richiede la tua password.'}];
+const N={V:'Vero',T:'Truffa',D:'Dipende'};
+S.altro.m=S.altro.m||[]; S.altro.i=S.altro.i||0;
+function messaggio(){
+  const i=S.altro.i, m=M[i], r=S.altro.m[i]||{}, box=$('#messaggi');
+  const chiuso=r.s!==undefined;
+  let h=`<p class="um">Messaggio ${i+1} di ${M.length}</p><div class="tel"><small>${m.t} · ${m.da}</small><p>${m.x}</p></div>
+   <p><b>Secondo te è…</b></p><div class="opz tre">`+['V','T','D'].map(k=>`<button type="button" data-r="${k}" ${r.r?'disabled':''} class="${chiuso?(k===m.ok?'si':k===r.r?'no':''):(k===r.r?'scelto':'')}">${N[k]}</button>`).join('')+'</div>';
+  if(r.r) h+=`<p><b>Quale segnale conta di più?</b></p><div class="opz">`+m.s.map((s,k)=>`<button type="button" data-s="${k}" ${chiuso?'disabled':''} class="${chiuso?(k===m.g?'si':k===r.s?'no':''):''}">${s}</button>`).join('')+'</div>';
+  if(chiuso){const ok=r.r===m.ok;
+   h+=`<div class="esito ${ok?'si':'no'}" role="status"><b>${ok?'Giusto!':'La risposta è «'+N[m.ok]+'».'}</b> ${m.e}</div>`;}
+  h+=`<div class="riga" style="margin-top:14px;justify-content:flex-end"><button class="b v" type="button" id="mp" ${i?'':'hidden'}>Precedente</button>`+
+   (i<M.length-1?`<button class="b" type="button" id="ms" ${chiuso?'':'hidden'}>Messaggio successivo</button>`:'')+'</div>';
+  if(S.altro.m.filter(x=>x&&x.s!==undefined).length===M.length) h+=`<div class="esito"><b>${giuste()} su ${M.length}</b> riconosciuti. Passa alla parte B.</div>`;
+  box.innerHTML=h;
+  $$('[data-r]',box).forEach(b=>b.onclick=()=>{S.altro.m[i]={r:b.dataset.r};salva();messaggio();$('[data-s]',box).focus();});
+  $$('[data-s]',box).forEach(b=>b.onclick=()=>{S.altro.m[i].s=+b.dataset.s;avvisa();messaggio();($('#ms')||$('#avanti')).focus();});
+  $('#mp').onclick=()=>{S.altro.i--;salva();messaggio();};
+  if($('#ms')) $('#ms').onclick=()=>{S.altro.i++;salva();messaggio();$('[data-r]:not(:disabled)',box)?.focus();};
+}
+const giuste=()=>S.altro.m.filter((x,i)=>x&&x.s!==undefined&&x.r===M[i].ok).length;
+const segnali=()=>S.altro.m.filter((x,i)=>x&&x.s===M[i].g).length;
+function simB(){
+  const [a,b,c,d]=['s1','s2','s3','s4'].map(k=>+$('#'+k).value);
+  $('#s1-o').textContent=nf(a);$('#s2-o').textContent=nf(b,1)+'%';$('#s3-o').textContent=c+'%';$('#s4-o').textContent=eur(d);
+  const k=a*b/100,v=k*c/100;$('#n1').textContent=nf(Math.round(k));$('#n2').textContent=nf(Math.round(v));$('#n3').textContent=eur(Math.round(v)*d);
+}
+['s1','s2','s3','s4'].forEach(k=>$('#'+k).oninput=simB);
+let giri=0,tot=0;
+$('#ladri').onclick=()=>{let ok=0;for(let i=0;i<1e5;i++) if(Math.random()*1e5<3) ok++;
+  giri++;tot+=ok;$('#esitoLadri').textContent=`Ci riescono in ${ok}. Media di ${giri} ${giri===1?'prova':'prove'}: ${nf(tot/giri,1)} (attesi: 3).`;};
+const parole=t=>(t.trim().match(/\S+/g)||[]).length;
+document.addEventListener('stato',()=>{
+  $('#simB').hidden=!risolto('b4'); $('#simD').hidden=!risolto('d2');
+  const p=parole(S.testi.avviso||''); $('#parole').innerHTML=p>40?`<b style="color:var(--rosso)">${p} parole su 40: accorcia di ${p-40}.</b>`:`${p} parole su 40`;
+  const c=conta(), f=S.altro.m.filter(x=>x&&x.s!==undefined).length, sc=S.scelte;
+  $('#riepilogo').innerHTML=`<p id="nomeS"></p><div class="numeri"><div><b>${giuste()} / ${M.length}</b><span>messaggi riconosciuti</span></div><div><b>${segnali()} / ${M.length}</b><span>segnali giusti</span></div><div><b>${c.soli} / ${c.tot}</b><span>esercizi risolti senza soluzione</span></div><div><b>${(sc.c5==='b')+(sc.d4==='c')} / 2</b><span>domande di ragionamento</span></div></div>`+
+   (f<M.length?`<p>Messaggi ancora da fare: ${M.length-f}.</p>`:'')+`<h3>Il mio avviso</h3><p class="scritto">${sicuro(S.testi.avviso)}</p>`;
+  $('#nomeS').textContent=$('#nome').value;
+});
+$('#nome').oninput=e=>$('#nomeS').textContent=e.target.value;
+messaggio(); simB(); avvia();
+</script>
+</body>
+</html>
