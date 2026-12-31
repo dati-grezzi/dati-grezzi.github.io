@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Worldwide Oil Wells: free map of oil and gas wells from public data · datigrezzi</title>
+<meta name="description" content="Over 58,000 wells from public registers around the world, on one free map, by someone who worked on 28 of them: result, year, depth, operator, rig and formations.">
+<link rel="canonical" href="https://datigrezzi.it/wells/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="datigrezzi"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Worldwide Oil Wells, from public data"><meta property="og:description" content="Over 58,000 wells from public registers around the world, on one free map, by someone who worked on 28 of them: result, year, depth, operator, rig and formations.">
+<meta property="og:url" content="https://datigrezzi.it/wells/"><meta property="og:image" content="https://datigrezzi.it/wells/risorse/anteprima.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Worldwide Oil Wells, from public data", "description": "Over 58,000 wells from public registers around the world, on one free map, by someone who worked on 28 of them: result, year, depth, operator, rig and formations. Built from the open registers of Norway, the United Kingdom, the Netherlands, Italy, Brazil, the United States, Australia, Colombia, Mexico, Peru and others, each with its own licence.", "url": "https://datigrezzi.it/wells/", "inLanguage": "en", "isAccessibleForFree": true, "keywords": ["oil wells", "gas wells", "exploration wells", "offshore wells", "oil and gas fields", "well map", "open data", "GIS"], "spatialCoverage": "World", "dateModified": "2026-12-31", "license": "https://datigrezzi.it/wells/#fonti", "creator": {"@type": "Organization", "name": "datigrezzi", "url": "https://datigrezzi.it/"}}</script>
+<link rel="icon" href="risorse/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="risorse/leaflet.css">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(risorse/Poppins-Bold.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;src:url(risorse/Poppins-Medium.woff2) format('woff2')}
+:root{--ink:#16303B;--pet:#17605C;--ros:#B93A28;--avo:#F4F0E6;--car:#FBF9F3;--lin:#DDD5C3;--mare:#D3E1E3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:auto minmax(0,1fr)/390px minmax(0,1fr);background:var(--avo);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.15;margin:0}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--car);border-bottom:1px solid var(--lin)}
+header img{height:34px;display:block}h1{font-size:23px}h1 small{font-weight:500;font-size:16px;margin-left:8px;color:var(--pet)}#mie{width:100%;margin-top:16px;font-size:18px;display:flex;gap:9px;align-items:center;justify-content:center}#mie[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.stella{width:20px;height:20px;flex:none;fill:#F2B705;stroke:#16303B;stroke-width:1.6}.mio{display:flex;gap:9px;align-items:center;background:#FFF1C2;border-radius:8px;padding:9px 12px;font-weight:600;margin:8px 0}header p{margin:0 0 0 auto;font-size:15px}
+#filtri{overflow:auto;padding:18px;background:var(--car);border-right:1px solid var(--lin)}
+#map{background:var(--mare);height:100%;font:inherit;z-index:0}
+main{position:relative}
+label,.et{display:block;font-weight:600;margin:16px 0 5px}
+input[type=search],select{width:100%;font:inherit;padding:10px 12px;min-height:46px;border:1px solid #a9a28f;border-radius:8px;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--pet);background:#fff;color:var(--pet);padding:6px 14px;font-weight:600}
+button.pieno{background:var(--pet);color:#fff}
+:focus-visible{outline:3px solid var(--ros);outline-offset:2px}
+#conta{font-family:Poppins;font-weight:700;font-size:38px;line-height:1}
+#conta+span{font-size:16px}
+.esiti{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.esiti button{display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink);border-color:var(--lin);font-weight:500;padding:5px 9px;font-size:16px}
+.esiti button[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.esiti b{margin-left:auto;font-weight:600}
+i.p{width:15px;height:15px;border-radius:50%;flex:none;border:2.5px solid}
+#anni{display:block;width:100%;height:92px}
+.dal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dal label{margin:4px 0 0;font-weight:500}
+input[type=range]{width:100%;height:36px;accent-color:var(--pet);margin:0}
+.spunta{display:flex;gap:10px;align-items:center;margin:4px 0;font-weight:500;min-height:40px}.spunta input{width:21px;height:21px;accent-color:var(--pet)}
+.nota{font-size:15px;color:#40565f}a{color:var(--pet)}
+#scheda{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--car);border-left:1px solid var(--lin);overflow:auto;padding:18px;z-index:900;box-shadow:-8px 0 24px #16303b22}
+[hidden]{display:none!important}
+#scheda h2{font-size:32px;padding-right:56px}
+.chiudi{position:absolute;right:12px;top:12px;width:46px;height:46px;padding:0;font-size:26px;line-height:1}
+.esito{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:600;margin:6px 0 10px}
+dl{display:grid;grid-template-columns:minmax(0,9.2em) minmax(0,1fr);margin:0;border-top:1px solid var(--lin)}
+dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--lin)}dt{color:#40565f;padding-right:8px}dd{font-weight:600;overflow-wrap:anywhere}
+#scheda h3{font-size:21px;margin:24px 0 8px}
+.col{position:relative;margin:14px 0 8px 58px}
+.col div{position:absolute;overflow:hidden;font-size:14px;line-height:1.05;padding:0 5px;display:flex;align-items:center;border-top:1px solid #16303b66}
+.col .g{left:0;width:40%;font-weight:600}.col .f{left:40%;width:60%;background:#fff}
+.col .hc{box-shadow:inset 5px 0 var(--ros);font-weight:700}
+.col .m{left:-58px;width:54px;border:0;justify-content:flex-end;font-size:14px;padding:0;transform:translateY(-50%);height:16px}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:6px 4px;border-bottom:1px solid var(--lin);text-align:left}td+td,th+th{text-align:right;white-space:nowrap}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--pet)}summary::before{content:"▸ ";white-space:pre}details[open] summary::before{content:"▾ "}
+.lista button{display:flex;width:100%;gap:10px;align-items:center;margin:7px 0;text-align:left;color:var(--ink);border-color:var(--lin)}
+.lista span{margin-left:auto;font-weight:500}
+#leg{position:absolute;left:12px;bottom:28px;z-index:800;background:var(--car);border:1px solid var(--lin);border-radius:8px;padding:9px 12px;font-size:15px;max-width:270px}
+#leg div{display:flex;gap:8px;align-items:center}
+#apri{display:none}
+.leaflet-container a{color:var(--pet)}.leaflet-tooltip{font:600 15px system-ui;color:var(--ink)}.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;font-size:24px!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){
+ body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}header{padding:8px 14px;gap:10px}header p{display:none}header img{height:28px}h1{font-size:20px}h1 small{display:block;margin:0;font-size:14px}
+ #filtri{position:fixed;inset:0;z-index:1000;padding-bottom:96px;border:0}#filtri:not(.su){display:none}
+ #apri{display:block;position:absolute;right:12px;bottom:28px;z-index:800;font-size:18px;min-height:52px;box-shadow:0 3px 12px #16303b44}
+ #scheda{top:auto;height:72%;width:100%;border:0;border-top:1px solid var(--lin);border-radius:16px 16px 0 0}
+ #leg{max-width:52%}
+}
+@media(min-width:821px){.solo-tel{display:none!important}}
+.stella.circa path{fill:#fff!important;stroke-width:2.4}h3{margin:22px 0 6px}.leaflet-control-scale-line{font-size:13px!important;padding:0 3px;white-space:nowrap;overflow:visible!important}#esiti button{padding-left:9px;padding-right:9px;gap:6px}@media(max-width:820px){#leg{font-size:14px;bottom:26px}}
+.nreg span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:600;color:#6b6148;text-shadow:0 0 3px #EDE7D6,0 0 3px #EDE7D6,0 0 3px #EDE7D6;pointer-events:none}
+#motto{margin:0 0 14px;font-size:17px;line-height:1.4;color:var(--ink)}#oltre:empty{display:none}#oltre{margin:2px 0 10px}#leg .qd,#leg .pt{display:inline-block;flex:none;width:11px;height:11px;margin:0 4px;border:3px solid #175E59;background:#FBFAF4;box-sizing:border-box}#leg .pt{width:7px;height:7px;margin:0 6px;border:0;border-radius:50%;background:#5C6B70}
+</style>
+</head>
+<body>
+<header><a href="https://datigrezzi.it/" aria-label="datigrezzi, home"><img src="risorse/simbolo.svg" alt=""></a><h1>Worldwide Oil Wells <small>from public data</small></h1><p id="agg"></p></header>
+<section id="filtri" aria-label="Filters">
+ <p id="motto">Over 58,000 wells from public registers around the world, on one free map, by someone who worked on 28 of them.</p>
+ <div aria-live="polite"><span id="conta">…</span> <span id="conta2">wells with data</span></div><p class="nota" id="oltre"></p>
+ <button id="mie" aria-pressed="false"></button>
+ <label for="cerca">Search for a well or a field</label><input type="search" id="cerca" placeholder="Ekofisk, Malossa, 33/9-1…" autocomplete="off"><div id="trovati" class="lista"></div>
+ <label for="pae">Country</label><select id="pae"><option value="">All</option></select>
+ <div id="boxreg" hidden><label for="reg" id="treg">Region</label><select id="reg"><option value="">All</option></select></div>
+ <span class="et">Result</span><div class="esiti" id="esiti"></div>
+ <span class="et">Year drilled: <span id="annit"></span></span><svg id="anni" aria-hidden="true"></svg><p class="nota" id="senza"></p>
+ <div class="dal"><label>From<input type="range" id="a0"></label><label>To<input type="range" id="a1"></label></div>
+ <label for="form">Formation drilled (Norway only)</label><select id="form"><option value="">All</option></select>
+ <p class="nota" id="notaf" hidden>Dots are now coloured by the depth at which each well enters this formation.</p>
+ <label for="imp">Rig (where published)</label><select id="imp"><option value="">All</option></select>
+ <label for="ope">Operator</label><select id="ope"><option value="">All</option></select>
+ <p class="nota" id="poche">Rigs and operators with 15 wells or more. Choose a country for the full lists.</p>
+ <span class="et">Layers</span>
+ <label class="spunta"><input type="checkbox" id="l3" checked>Regions and states</label>
+ <label class="spunta"><input type="checkbox" id="l0" checked>Fields (Norway and UK)</label>
+ <label class="spunta"><input type="checkbox" id="l4" checked>Fields of the world</label>
+ <label class="spunta"><input type="checkbox" id="l5" checked>Wells with position only</label>
+ <label class="spunta"><input type="checkbox" id="l1">Quadrants (Norway)</label>
+ <label class="spunta"><input type="checkbox" id="l2">Structural elements (Norway)</label>
+ <p><button id="zero">Clear filters</button></p>
+ <h3>What is on the map</h3>
+ <p class="nota">Oil and gas exploration and appraisal wells, as published by public bodies. datigrezzi has changed the data: it selected the wells, joined the sources, converted units and coordinates, translated and grouped the results, and simplified the shapes. Production wells are left out, and so are wells never drilled. "Not stated" means that the public data does not give the result: this is the case for the whole United States. The Italian ViDEPI wells come without year, result or purpose, but each one links to its original log. Many countries are missing because their data is closed, or because its terms do not allow a map like this one.</p>
+ <h3 id="fonti">Sources and licences</h3>
+ <p class="nota"><b>Norway.</b> Contains data under the <a href="https://data.norge.no/nlod/en/2.0">Norwegian licence for Open Government data (NLOD)</a> distributed by the <a href="https://factpages.sodir.no/">Norwegian Offshore Directorate</a>.</p>
+ <p class="nota"><b>United Kingdom.</b> Contains information provided by the North Sea Transition Authority and/or other third parties. <a href="https://www.nstauthority.co.uk/media/u51lhvio/nsta-user-agreeement-june-2023.pdf">NSTA User Agreement</a>, non-commercial use.</p>
+ <p class="nota"><b>Netherlands.</b> Source: <a href="https://www.nlog.nl/en/disclaimer">NLOG</a>, Ministry of Economic Affairs and TNO Geological Survey of the Netherlands.</p>
+ <p class="nota"><b>Italy.</b> <a href="https://videpi.mase.gov.it/">ViDEPI project</a>, Ministero dell'Ambiente e della Sicurezza Energetica, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Offshore wells also from EMODnet.</p>
+ <p class="nota"><b>Other European waters.</b> <a href="https://emodnet.ec.europa.eu/en/human-activities">EMODnet Human Activities</a>, Oil and Gas, Wells, by Cogea, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This data was downloaded from the EMODnet Portal. The data originator is Cogea Srl. Offshore wells only.</p>
+ <p class="nota"><b>Brazil.</b> <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/acervo-de-dados-tecnicos">ANP, Agência Nacional do Petróleo</a>, source ANP/BDEP. Public data that may be freely shared under article 30 of ANP Resolution 889/2022, as confirmed to datigrezzi by ANP in December 2026.</p>
+ <p class="nota"><b>United States, federal waters.</b> <a href="https://www.data.boem.gov/Main/Well.aspx">BOEM</a> and <a href="https://www.data.bsee.gov/">BSEE</a>, <a href="https://www.boem.gov/about-boem/disclaimer-liability-and-endorsement">public information</a> of the US federal government. Original holes only, without sidetracks. Rig names from recent weekly reports.</p>
+ <p class="nota"><b>Australia.</b> State registers, all <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>: Western Australia (<a href="https://catalogue.data.wa.gov.au/dataset/wa-petroleum-wells-dmirs-025">Department of Mines, Petroleum and Exploration, DMIRS-025</a>), Queensland (<a href="https://www.data.qld.gov.au/dataset/queensland-borehole-series">State of Queensland, borehole series</a>), South Australia (<a href="https://map.sarig.sa.gov.au/">Government of South Australia, SARIG</a>), Victoria and Tasmania (<a href="https://discover.data.vic.gov.au/dataset/petroleum-wells-from-geological-survey-of-victorias-dbmap-database">State of Victoria, DbMap</a>). New South Wales is missing.</p>
+ <p class="nota"><b>Colombia.</b> <a href="https://www.datos.gov.co/d/4dai-7crq">Servicio Geológico Colombiano (SGC), Banco de Información Petrolera: Pozos</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dates and some recent wells from the <a href="https://www.datos.gov.co/d/6sjh-y3zg">Agencia Nacional de Hidrocarburos</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: our Colombian records keep that licence.</p>
+ <p class="nota"><b>Mexico, Peru, Bolivia, New Zealand, Papua New Guinea.</b> <a href="https://doi.org/10.5281/zenodo.24505991">Oil and Gas Infrastructure Mapping (OGIM) database 3.1</a>, O'Brien, Omara and others, Environmental Defense Fund, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, which gathers the registers of CNH, Perupetro, GeoBolivia, NZP&amp;M and NOPTA. Changes made here: exploration wells have a full sheet and the others only a dot, one well for each position, and dates that contradict each other are left out. New Zealand: Crown copyright, <a href="https://www.nzpam.govt.nz/about/copyright">New Zealand Petroleum and Minerals</a>. For Germany only the offshore wells of EMODnet have a sheet: the register of the onshore ones belongs to the industry.</p>
+ <p class="nota"><b>Fields of the world.</b> <a href="https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/">Global Oil and Gas Extraction Tracker, Global Energy Monitor</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and <a href="https://www.wikidata.org/">Wikidata</a>, public domain (CC0), also for the historic wells. A square is a field, not a well.</p>
+ <p class="nota"><b>Wells with position only.</b> For Russia, China, India, the Middle East, Argentina, onshore Canada and many other countries we found no free register that we could use. The dots there come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: a list that is not complete, often without names. The country is ours, from the borders of Natural Earth. The onshore wells of the United States (more than 170,000 in OpenStreetMap) are left out: they would hide everything else. The file <a href="dati/posizioni-osm.json">posizioni-osm.json</a> is offered under the same licence. In Colombia they are the wells of the SGC register that are not marked as exploration; in Australia, wells of the Northern Territory and of federal waters, through <a href="https://doi.org/10.5281/zenodo.25766986">Open Well Data</a>, CC BY-NC 4.0, from sources in CC BY 4.0.</p>
+ <p class="nota"><b>My wells.</b> The ones I worked on, with my role in each. For the wells with an outlined star, name, year and operator come from my own CV. The outlined stars mark approximate positions, some of them from <a href="https://www.gem.wiki/">Global Energy Monitor</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: open the well to read how each was placed. A few of my wells are development wells.</p>
+ <p class="nota"><b>Coastlines, borders and regions.</b> <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Borders are only a guide, and a well close to the coast or to a border may fall in the wrong region. Positions are accurate enough for a map, not for navigation. None of these bodies endorses this page.</p>
+ <button class="pieno solo-tel" id="mostra" style="position:fixed;left:16px;right:16px;bottom:18px;min-height:54px">Show the map</button>
+</section>
+<main><div id="map"></div><div id="leg"></div><button id="apri" class="pieno">Filters</button><aside id="scheda" aria-label="Well details" hidden></aside></main>
+<script src="risorse/leaflet.js"></script>
+<script>
+{
+const $=q=>document.getElementById(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n==null?'':n.toLocaleString('en-GB',{maximumFractionDigits:0});
+const E=[['Oil','#17605C',1],['Gas','#B93A28',1],['Oil and gas','#D98A04',1],['Shows only','#6D4C9F',0],['Dry','#4b5a61',0],['Not stated','#8b9598',0]];
+const CT={OIL:'Oil',GAS:'Gas','GAS/CONDENSATE':'Gas and condensate','OIL/GAS':'Oil and gas','OIL/GAS/CONDENSATE':'Oil, gas and condensate',SHOWS:'Shows only','OIL SHOWS':'Oil shows only','GAS SHOWS':'Gas shows only','OIL/GAS SHOWS':'Oil and gas shows only',DRY:'Dry',WATER:'Water','WATER/GAS':'Water and gas'};
+const eta=s=>/[a-z]/.test(s)?s:s.trim().toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
+// main age of each group: simplified, many groups span two ages
+const GR={};[['NORDLAND','#F6E58D','Neogene-Quaternary'],['HORDALAND','#F6C26B','Eocene-Miocene'],['ROGALAND SOTBAKKEN','#EDA06A','Paleogene'],['SHETLAND NYGRUNNEN','#B9DB8F','Upper Cretaceous'],['CROMER_KNOLL','#8CBF75','Lower Cretaceous'],['ADVENTDALEN','#86C2B4','Jurassic-Cretaceous'],['VIKING TYNE BOKNFJORD','#A5D8F0','Middle-Upper Jurassic'],['BRENT VESTLAND FANGST FLADEN','#6FB7E0','Middle Jurassic'],['DUNLIN BÅT','#74A0D6','Lower Jurassic'],['STATFJORD KAPP_TOSCANA','#A3A0DB','Triassic-Jurassic'],['HEGRE SASSENDALEN GREY_BEDS RED_BEDS','#C39AD4','Triassic'],['ZECHSTEIN ROTLIEGEND TEMPELFJORDEN BJARMELAND','#EE9B86','Permian'],['GIPSDALEN BILLEFJORDEN','#A9C0C0','Carboniferous-Permian'],['BASEMENT','#C9A7A0','Basement']].forEach(([n,c,e])=>n.split(' ').forEach(k=>GR[k.replace('_',' ')]=[c,e]));
+const gru=n=>GR[n.replace(/ (GP|\(INFORMAL\))$/,'')]||['#E4E0D6',''];
+const bel=s=>{const t=s.replace(/ (GP|FM|MBR|SUBGP)\b/g,'').replace(' (INFORMAL)','').replace(/ SS$/,' (sands)').toLowerCase().replace(/(^|[\s/(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace('(Sands)','(sands)');return{'No Formal Name':'unnamed','Undifferentiated':'undifferentiated','No Group Defined':'','Undefined':'','No Data':'no data'}[t]??t};
+const nomi=s=>s.replace(/\b(\p{L})(\p{L}{3,})\b/gu,(m,a,b)=>a+b.toLowerCase());
+const RA=['#F2D16B','#E59A4C','#C95B4A','#87406F','#2F2A5C'];
+// i miei pozzi, con il ruolo; mio- = posizione approssimata
+let PAESI=[];const SCH={};
+const MIE=new Map(Object.entries({6341:'Mud logger',6327:'Mud logger','uk-204/18b-2A':'Data engineer','uk-9/02b-F2':'Mud logger, as a consultant','mio-brkc-d1':'Mud logger','mio-jonji-2':'Mud logger','mio-popokai-1':'Data engineer','mio-saxon-fahud':'Technical assistance, SENSU rig monitoring system','mio-cheetah-1x':'Mud logger','mio-independance-1x':'Mud logger','mio-sapele-1':'Data engineer','mio-calao-1x':'Data engineer','mio-ldkem-1':'Data engineer','mio-akasa-2a':'Data engineer','mio-loengo-1':'FLAIR analyst (advanced gas analysis)','mio-40-11xst1':'FLAIR analyst (advanced gas analysis)','mio-pweza-1':'Mud logger','mio-chaza-1':'Mud logger','mio-dzata-2a':'Mud logger','mio-ntomme-2a':'Mud logger','mio-enyenra-4a':'Data engineer','mio-j-21':'Data engineer','mio-j-19':'Data engineer','mio-rosa-256':'Data engineer','mio-san-03':'Data engineer','mio-san-02':'Data engineer','us-608074083001':'FLAIR analyst (advanced gas analysis)','us-608124010103':'FLAIR analyst (advanced gas analysis)','us-608084005600':'FLAIR analyst (advanced gas analysis)'})),STELLA='<svg class="stella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';let solo=0,stelle=[];
+let P,FO,M,nuv,vis=[],scelto=null,forma='',taglio=[],on=[1,1,1,1,1,1],Y0,Y1,anello;
+const map=L.map('map',{preferCanvas:true,zoomControl:false,minZoom:1,maxZoom:14,attributionControl:true,maxBounds:[[-62,-190],[84.5,190]],maxBoundsViscosity:1}).setView([30,-20],2);
+L.control.zoom({position:'topleft'}).addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('<a href="#" id="cita">Sources and licences</a>');
+for(const[n,z]of[['terra',200],['regioni',250],['livelli',300],['altri',420],['pozzi',450]])map.createPane(n).style.zIndex=z;
+const tela=L.canvas({pane:'pozzi',padding:.3}),sotto=L.canvas({pane:'livelli'}),giu=a=>a.map(([x,y])=>[y,x]),G=[L.layerGroup().addTo(map),L.layerGroup(),L.layerGroup(),L.layerGroup().addTo(map)];
+const prendi=n=>fetch('dati/'+n+'.json').then(r=>{if(!r.ok)throw Error(n);return r.json()});
+prendi('terra').then(t=>{const renderer=L.canvas({pane:'terra'});L.polygon(t.t.map(a=>a.map(giu)),{pane:'terra',renderer,color:'#a79f8a',weight:1,fillColor:'#EDE7D6',fillOpacity:1,interactive:false}).addTo(map);L.polyline(t.c.map(giu),{pane:'terra',renderer,color:'#a79f8a',weight:1,dashArray:'4 4',interactive:false}).addTo(map)});
+prendi('livelli').then(d=>{
+ for(const[n,t,a,s,g]of d.campi)L.polygon(g.map(x=>[giu(x)]),{renderer:sotto,color:/GAS/.test(t)&&!/OIL/.test(t)?'#B93A28':'#17605C',weight:1,fillOpacity:.2,interactive:false}).addTo(G[0]);
+ for(const[n,g]of d.quad){const p=L.polygon(g.map(x=>[giu(x)]),{renderer:sotto,color:'#16303B',weight:.8,opacity:.5,fill:false,interactive:false}).addTo(G[1]);L.marker(p.getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<b style="font-size:15px;opacity:.65">'+esc(n)+'</b>',iconSize:[40,20]})}).addTo(G[1])}
+ for(const[n,t,g]of d.strut){const f=/basin|graben|synclin|trough|low/i.test(n+' '+t);L.polygon(g.map(x=>[giu(x)]),{pane:'livelli',color:f?'#2E6F95':'#9A6B2F',weight:1.2,fillOpacity:.1}).bindTooltip(esc(n)+(t?'<br><span style="font-weight:400">'+esc(t)+'</span>':''),{sticky:true}).addTo(G[2])}
+});
+// regioni: confini sottili, nomi solo quando c'e' posto
+prendi('regioni').then(d=>{const renderer=L.canvas({pane:'regioni'}),nomi=L.layerGroup();L.polyline(d.flatMap(r=>r[4].map(giu)),{pane:'regioni',renderer,color:'#8a7f63',weight:1.1,opacity:.75,interactive:false}).addTo(G[3]);
+ const T=d.map(([n,y,x,a])=>[a,L.marker([y,x],{pane:'regioni',interactive:false,keyboard:false,icon:L.divIcon({className:'nreg',html:`<span>${esc(n)}</span>`,iconSize:[0,0]})})]),f=()=>{const z=map.getZoom(),q=2**z;for(const[a,m]of T)a*q*q>2400&&z>3?nomi.addLayer(m):nomi.removeLayer(m)};nomi.addTo(G[3]);map.on('zoomend',f);f()}).catch(()=>{});
+// giacimenti del mondo (quadratini) e pozzi di cui si sa solo la posizione (puntini)
+let GM=[],PO=[],PXN=[],ACC={4:1,5:1},gmV=[],poV=[];const merc=q=>{q.mx=(q[COL[1]]+180)/360;const s=Math.sin(q[COL[0]]*Math.PI/180);q.my=.5-Math.log((1+s)/(1-s))/(4*Math.PI)},COL=[2,3];
+for(const k of[4,5])$('l'+k).onchange=e=>{ACC[k]=e.target.checked;altriPunti()};
+const FONTE=['OpenStreetMap','Servicio Geológico Colombiano','Northern Territory Geological Survey, through Open Well Data','NOPIMS, Geoscience Australia, through Open Well Data','OGIM database'];
+const apriG=q=>{scelto=null;const[i,n,y,x,k,c,d,o,s,a]=q,g=i.startsWith('g:');mostra(`<h2>${esc(n)}</h2><div class="esito">${['Oil field','Gas field','Oil and gas field'][k]}</div><p class="nota">This is a field, not a well. ${a?'The source gives only a general position for the area.':'The position may be approximate.'}</p><dl>${[['Country',c],['Discovered',d||''],['Operator',o],['Status',s]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(String(r[1]))}</dd>`).join('')}</dl><p><a href="${esc(g?'https://www.gem.wiki/'+i.slice(2):'https://www.wikidata.org/wiki/'+i)}" target="_blank" rel="noopener">${g?'Global Energy Monitor page':'Wikidata page'}</a></p>`);history.replaceState(null,'','#field='+encodeURIComponent(i))};
+const apriP=q=>{scelto=null;const[n,y,x,c,f,i]=q,t={n:'node',w:'way',r:'relation'}[i[0]];mostra(`<h2>${esc(n||'Unnamed well')}</h2><div class="esito">Position only</div><p class="nota">${f===4?'In the national register, but not marked as an exploration well.':f?'The public source gives only name and position, without the type of well.':'Mapped by OpenStreetMap volunteers, often from satellite images. It may be a production well.'}</p><dl><dt>Country</dt><dd>${esc(PXN[c])}</dd><dt>Position</dt><dd>${y.toFixed(3)}, ${x.toFixed(3)}</dd><dt>Source</dt><dd>${FONTE[f]}</dd></dl>${f?'':`<p><a href="https://www.openstreetmap.org/${t}/${i.slice(1)}" target="_blank" rel="noopener">OpenStreetMap page</a></p>`}`);history.replaceState(null,'',location.pathname+location.search)};
+[0,1,2,3].forEach(i=>$('l'+i).onchange=e=>e.target.checked?G[i].addTo(map):G[i].remove());
+const cima=w=>{const r=FO?.r[w[0]];if(!r||forma==='')return null;const[l,k]=forma.split(':'),q=r[+l].find(x=>x[0]===+k);return q?q[1]-(FO.kb[w[0]]||0):null};
+function filtra(){
+ const pa=$('pae').value,rg=$('reg').value,im=$('imp').value,op=$('ope').value,a=+$('a0').value,b=+$('a1').value;[Y0,Y1]=a<b?[a,b]:[b,a];
+ const base=P.p.filter(w=>(!solo||MIE.has(w[0]))&&(pa===''||w[10]===+pa)&&(rg===''||w[11]===+rg)&&(im===''||w[6]===+im)&&(op===''||w[5]===+op)&&(forma===''||cima(w)!=null));
+ const A0=+$('a0').min,A1=+$('a0').max,pie=Y0===A0&&Y1===A1,inA=base.filter(w=>w[4]?(w[4]>=Y0||Y0===A0)&&w[4]<=Y1:pie),sa=base.reduce((n,w)=>n+!w[4],0);$('senza').textContent=sa?`${nf(sa)} wells have no year in the public data: they are shown only with the full range.`:'',n=E.map((_,i)=>inA.filter(w=>w[7]===i).length);
+ vis=inA.filter(w=>on[w[7]]);if(forma!==''){const z=vis.map(cima).sort((x,y)=>x-y);taglio=[.2,.4,.6,.8].map(q=>z[Math.floor(q*z.length)]);taglio.lim=[z[0],z[z.length-1]]}
+ $('conta').textContent=nf(vis.length);$('conta2').textContent=vis.length===1?'well with data':'wells with data';$('mostra').textContent=`Show the map (${nf(vis.length)})`;$('annit').textContent=Y0+'-'+Y1;
+ $('esiti').innerHTML=E.map((e,i)=>`<button data-i="${i}" aria-pressed="${!!on[i]}">${punto(i)}${e[0]}<b>${nf(n[i])}</b></button>`).join('');
+ isto(base);disegna();legenda()}
+const inquadra=()=>{if(vis.length===P.p.length)return map.setView([25,10],innerWidth>820?2:1,{animate:false});const v=vis.length?vis.map(w=>[w[2],w[3]]):[...gmV.map(q=>[q[2],q[3]]),...poV.map(q=>[q[1],q[2]])];v.length&&map.fitBounds(v,{padding:[24,24],maxZoom:9,animate:false})};
+const punto=i=>`<i class="p" style="border-color:${E[i][1]};background:${E[i][2]?E[i][1]:'#fff'}"></i>`;
+const classe=z=>{let k=0;while(k<4&&z>=taglio[k])k++;return k};
+const raggio=()=>{const z=map.getZoom();return z<3?1.8:z<4?2.3:z<5?3:z<7?4.5:z<9?6.5:8.5};
+// tutti i punti in un solo disegno: un cerchietto pronto per classe, stampato dove serve
+const Nuvola=L.Path.extend({options:{interactive:false},initialize(o){L.setOptions(this,o)},_project(){const m=this._map,s=256*2**m.getZoom(),o=m.getPixelOrigin();this._s=s;this._o=o;this._pxBounds=L.bounds([-1e7,-1e7],[1e7,1e7])},_update(){this._updatePath()},_containsPoint(){return false},
+ _updatePath(){const R=this._renderer;if(!R._drawing)return;const c=R._ctx,b=R._bounds,r=raggio(),T=(this.options.timbri||timbri)(r),l=r+2,s=this._s,o=this._o,D=l*2,pa=Math.max(1.5,r*.5),gw=Math.ceil((b.max.x-b.min.x+2*l)/pa)+2,gr=this.options.timbri?new Uint8Array(gw*(Math.ceil((b.max.y-b.min.y+2*l)/pa)+2)):null;for(const w of this.punti){const x=w.mx*s-o.x,y=w.my*s-o.y;if(x<b.min.x-l||x>b.max.x+l||y<b.min.y-l||y>b.max.y+l)continue;if(gr&&w.k===3){const q=((y-b.min.y+l)/pa|0)*gw+((x-b.min.x+l)/pa|0);if(gr[q])continue;gr[q]=1}c.drawImage(T[w.k],x-l,y-l,D,D)}}});
+const timbri=r=>{const f=forma!=='',n=f?RA.length:E.length,l=r+2;return Array.from({length:n},(_,i)=>{const t=document.createElement('canvas'),q=L.Browser.retina?2:1.5;t.width=t.height=Math.ceil(l*2*q);const c=t.getContext('2d');c.scale(t.width/(l*2),t.width/(l*2));c.beginPath();c.arc(l,l,r,0,7);const p=f||E[i][2],k=f?RA[i]:E[i][1];c.globalAlpha=p?.95:.85;c.fillStyle=p?k:'#fff';c.fill();c.globalAlpha=1;c.lineWidth=(f?.6:p?.8:1.6)*Math.min(1,r/3);c.strokeStyle=f?'#16303B':p?'#fff':k;c.stroke();return t})};
+const tela2=L.canvas({pane:'altri',padding:.3}),tG=r=>[ '#175E59','#B5382A','#D98A00','#5C6B70'].map((k,i)=>{const t=document.createElement('canvas'),q=L.Browser.retina?2:1.5,l=r+2;t.width=t.height=Math.ceil(l*2*q);const c=t.getContext('2d');c.scale(t.width/(l*2),t.width/(l*2));if(i===3){c.beginPath();c.arc(l,l,Math.max(.9,r*.55),0,7);c.globalAlpha=.8;c.fillStyle=k;c.fill()}else{const a=Math.max(1.1,r*.72);c.fillStyle='#FBFAF4';c.fillRect(l-a,l-a,2*a,2*a);c.lineWidth=Math.max(.8,r*.32);c.strokeStyle=k;c.strokeRect(l-a,l-a,2*a,2*a)}return t});
+let nuv2;function altriPunti(){if(!P)return;const pa=$('pae').value,n=pa===''?null:PAESI[pa],lib=!solo&&forma===''&&$('imp').value===''&&$('ope').value===''&&$('reg').value===''&&Y0===+$('a0').min&&Y1===+$('a1').max&&on.every(Boolean);
+ gmV=ACC[4]&&lib?GM.filter(q=>!n||q[5]===n):[];poV=ACC[5]&&lib?PO.filter(q=>!n||PXN[q[3]]===n):[];nuv2??=new Nuvola({renderer:tela2,timbri:tG});nuv2.punti=[...poV,...gmV];map.hasLayer(nuv2)?nuv2.redraw():nuv2.addTo(map);
+ $('oltre').textContent=[poV.length&&nf(poV.length)+(vis.length?' more':'')+' wells with position only',gmV.length&&nf(gmV.length)+' fields'].filter(Boolean).join(' and ')}
+const ORD=[5,4,3,1,0,2].reduce((o,k,i)=>(o[k]=i,o),[]);
+const stl=(w,l)=>STELLA.replace('class="stella"',`class="stella${/^mio-/.test(w[0])?' circa':''}" style="width:${l}px;height:${l}px;display:block"`);
+function disegna(){stelle.forEach(s=>s.remove());stelle=vis.filter(w=>MIE.has(w[0])).map(w=>L.marker([w[2],w[3]],{title:w[1],alt:'My well '+w[1],zIndexOffset:500,icon:L.divIcon({className:'',html:stl(w,30),iconSize:[30,30]})}).on('click',()=>{const c=map.latLngToContainerPoint([w[2],w[3]]),v=vis.filter(q=>MIE.has(q[0])&&map.latLngToContainerPoint([q[2],q[3]]).distanceTo(c)<14);v.length>1?elenco(v):apri(w)}).addTo(map));
+ const f=forma!=='';for(const w of vis)w.k=f?classe(cima(w)):w[7];const pt=[...vis];f||pt.sort((a,b)=>ORD[a[7]]-ORD[b[7]]);nuv??=new Nuvola({renderer:tela});nuv.punti=pt;map.hasLayer(nuv)?nuv.redraw():nuv.addTo(map);altriPunti();segna()}
+function segna(){anello?.remove();if(scelto)anello=L.circleMarker([scelto[2],scelto[3]],{renderer:tela,radius:raggio()+6,color:'#16303B',weight:3.5,fill:false,interactive:false}).addTo(map)}
+map.on('zoomend',segna);
+function legenda(){const l=$('leg');if(forma===''){l.innerHTML=E.map((e,i)=>on[i]?`<div>${punto(i)}${e[0]}</div>`:'').join('')+`<div>${STELLA}My wells</div><div>${STELLA.replace('class="stella"','class="stella circa"')}My wells, approximate</div><div><i class="qd"></i>Field</div><div><i class="pt"></i>Position only</div>`;return}
+ const c=[taglio.lim[0],...taglio,taglio.lim[1]];l.innerHTML=`<b>Top of ${esc($('form').selectedOptions[0].dataset.n)}</b>`+(vis.length?RA.map((k,i)=>`<div><i class="p" style="border-color:${k};background:${k}"></i>${nf(c[i])}-${nf(c[i+1])} m</div>`).join('')+'metres below sea level, along the well':'<br>no wells')}
+function isto(b){const s=$('anni'),W=s.clientWidth||350,H=92,a=+$('a0').min,z=+$('a0').max,C={};b.forEach(w=>{if(on[w[7]])w[4]&&(C[Math.max(a,w[4])]??=[0,0,0,0,0,0])[w[7]]++});const mx=Math.max(1,...Object.values(C).map(q=>q.reduce((x,y)=>x+y))),l=W/(z-a+1);let h='';
+ for(let y=a;y<=z;y++){let t=H-20;(C[y]||[]).forEach((n,i)=>{const k=n/mx*(H-24);t-=k;if(n)h+=`<rect x="${(y-a)*l}" y="${t}" width="${Math.max(1,l-1)}" height="${k}" fill="${E[i][1]}" opacity="${y>=Y0&&y<=Y1?1:.2}"/>`});if(y%20===0)h+=`<text x="${Math.min(W-18,Math.max(18,(y-a+.5)*l))}" y="${H-3}" text-anchor="middle" font-size="14" fill="#16303B">${y}</text>`}
+ s.innerHTML=h}
+map.on('click',e=>{if(!P)return;const c=e.containerPoint,s=256*2**map.getZoom(),o=map.getPixelOrigin().add(map.containerPointToLayerPoint(c)),t=vis.map(w=>[w,Math.hypot(w.mx*s-o.x,w.my*s-o.y)]).filter(q=>q[1]<raggio()+9).sort((a,b)=>a[1]-b[1]);if(!t.length){const v=(A,m)=>{let b=null,d=m;for(const q of A){const e=Math.hypot(q.mx*s-o.x,q.my*s-o.y);if(e<d){d=e;b=q}}return b},g=v(gmV,raggio()+8),z=g?null:v(poV,raggio()+7);g?apriG(g):z&&apriP(z);return}
+ const v=t.filter(q=>q[1]-t[0][1]<5).map(q=>q[0]);v.length===1?apri(v[0]):elenco(v)});
+const dataEn=s=>s?+s.slice(8)+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[s.slice(5,7)-1]+' '+s.slice(0,4):'';
+const riga=w=>`<button data-w="${w[0]}">${punto(w[7])}${esc(w[1])}<span>${PAESI[w[10]]}${w[4]?', '+w[4]:''}</span></button>`;
+function mostra(h){const s=$('scheda');s.innerHTML='<button class="chiudi" aria-label="Close">×</button>'+h;s.hidden=false;s.scrollTop=0;$('filtri').classList.remove('su')}
+function elenco(v){mostra(`<h2>${v.length} wells here</h2><p class="nota">They are very close together: pick one, or zoom in.</p><div class="lista">${v.slice(0,40).map(riga).join('')}</div>`)}
+const LINK={Norway:'Official Sodir page','United Kingdom':'NSTA open data',Netherlands:'Official NLOG page',Italy:'EMODnet Human Activities',Brazil:'ANP open data','United States':'BOEM well data',Australia:'State register',Colombia:'datos.gov.co, exploration wells'};
+const scheda=k=>SCH[k]??=prendi('s'+k).catch(e=>{SCH[k]=null;throw e});
+async function apri(w,vai){scelto=w;const[id,n,y,x,an,o,i,e,c,gi,pz]=w,dt=dataEn,na=PAESI[pz];let S;
+ try{S=await scheda(pz)}catch{mostra(`<h2>${esc(n)}</h2><p>The details did not load. Check the connection and try again.</p>`);return}
+ if(scelto!==w)return;const d=S.w[id],[ac,kb,td,tv,wi,ea,ft,gg,hc,d0,d1,inc,link,nota]=d;w.d=d;w.S=S;
+ const R=[['Country',na],[na==='Brazil'||na==='Australia'?'State':na==='Colombia'?'Department':na==='Netherlands'?'Province':'Region',esc(P.re[w[11]]||'')],[id==='mio-saxon-fahud'?'Year':'Drilled',d0?dt(d0)+(d1?' - '+dt(d1):''):an||''],['Duration',gg?nf(gg)+(gg===1?' day':' days'):''],[['United Kingdom','United States','Brazil'].includes(na)?'Operator (current name)':'Operator',esc(P.op[o])],['Rig',esc(nomi(P.im[i]))],['Purpose',['Appraisal',pz?'Exploration':'Wildcat','Carbon storage','Development','','Stratigraphic test'][wi]],['Field or discovery',esc(nomi(P.gi[gi]))],['Water depth',ac==null?'':nf(ac)+' m'],['Total depth, measured',td?nf(td)+' m':''],['Total depth, vertical',tv?nf(tv)+' m':''],['Maximum inclination',inc?nf(inc)+'°':''],['Hydrocarbons in',hc.map(k=>esc(bel(S.fo[k]))).join(', ')],['At total depth',[bel(S.fo[ft]),eta(S.et[ea])].filter(Boolean).map(esc).join(', ')]];
+ const u=pz?link:'https://factpages.sodir.no/wellbore/pageview/exploration/all/'+id,pdf=/videpi/.test(u),tx=pdf?'Download the original well log (PDF, in Italian)':/^mio-/.test(id)?'Source of the position':/wikidata/.test(u)?'Wikidata page':/24505991/.test(u)?'OGIM database':LINK[na]||'EMODnet Human Activities';
+ mostra(`<h2>${esc(n)}</h2><div class="esito">${punto(e)}${esc(CT[P.ct[c]]||(/[a-z]/.test(P.ct[c])?P.ct[c]:'Result not given'))}</div>${MIE.has(String(id))?`<div class="mio">${stl(w,20)}<span>${id==='mio-saxon-fahud'?'I worked on these rigs':'I worked on this well'}<br><b>${MIE.get(String(id))}</b></span></div>`:''}${nota?`<p class="nota">${esc(nota)}</p>`:''}<dl>${R.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p><a href="${esc(u)}"${pdf?'':' target="_blank"'} rel="noopener">${tx}</a></p>${pdf?`<p class="nota">The Ministry of the Environment sends the log as a download: you will find it in your Downloads folder. If you prefer to read it in the browser, <a href="https://docs.google.com/viewer?url=${encodeURIComponent(u)}" target="_blank" rel="noopener">open it with the Google viewer</a>.</p>`:''}${pz?'':`<h3>Formations drilled</h3><div id="colonna">${FO?colonna(w):'<p>Loading formations…</p>'}</div>`}`);
+ segna();history.replaceState(null,'','#well='+encodeURIComponent(id).replace(/%2F/g,'/'));if(vai)map.setView([y,x],Math.max(map.getZoom(),9),{animate:false});const p=map.latLngToContainerPoint([y,x]),z=map.getSize();if(innerWidth<821)map.panBy([p.x-z.x/2,p.y-z.y*.14],{animate:false});else if(vai||p.x>z.x-460)map.panBy([p.x-(z.x-440)/2,vai?p.y-z.y/2:0],{animate:false})}
+function colonna(w){const r=FO.r[w[0]],q=w.d;if(!r)return'<p>The public data has no formations for this well.</p>';const kb=q[1]||0,fo=kb+(q[0]||0),td=Math.max(q[2]||0,...r.flat().map(t=>t[2])),H=640,y=z=>z/td*H,hc=new Set(q[8].map(k=>w.S.fo[k])),B=(k,a,b,t,s='',ti='')=>`<div class="${k}" style="top:${y(a).toFixed(1)}px;height:${Math.max(1,y(b)-y(a)).toFixed(1)}px;${s}" title="${esc(ti||t)}">${y(b)-y(a)>13?esc(t):''}</div>`;
+ let h='';if(q[0])h+=B('f',kb,fo,'Sea','left:0;width:100%;background:#BFD9DE');
+ for(const[k,a,b]of r[0]){const n=FO.gr[k];h+=B('g'+(hc.has(n)?' hc':''),a,b,bel(n),'background:'+gru(n)[0],bel(n)+' '+a+'-'+b+' m '+gru(n)[1])}
+ for(const[k,a,b]of r[1]){const n=FO.fm[k];h+=B('f'+(hc.has(n)?' hc':''),a,b,bel(n),'',bel(n)+' '+a+'-'+b+' m')}
+ const p=td>4000?1000:500;for(let z=0;z<td-p*.25;z+=p)h+=`<div class="m" style="top:${y(z)}px">${nf(z)}</div>`;h+=`<div class="m" style="top:${H}px"><b>${nf(td)}</b></div>`;
+ const T=[...r[0].map(q=>[bel(FO.gr[q[0]]),q[1],q[2],1,gru(FO.gr[q[0]])[1]]),...r[1].map(q=>[bel(FO.fm[q[0]]),q[1],q[2],0])].filter(q=>q[0]).sort((a,b)=>a[1]-b[1]||b[3]-a[3]);
+ return`<p class="nota">Groups on the left, formations on the right. Metres along the well from the drill floor.${hc.size?' The red bar marks where hydrocarbons were found.':''}</p><div class="col" style="height:${H+8}px">${h}</div><details><summary>All tops as a table</summary><table><tr><th>Name</th><th>Top, m</th></tr>${T.map(q=>`<tr><td>${q[3]?`<b>${esc(q[0])}</b>${q[4]?'<br><span class="nota">'+q[4]+'</span>':''}`:esc(q[0])}</td><td>${nf(q[1])}</td></tr>`).join('')}</table></details><p class="nota">Colours show the main age of each group, simplified by datigrezzi.</p>`}
+const chiudi=()=>{$('scheda').hidden=true;scelto=null;segna();history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){const v=!!b.closest('#trovati');if(v)$('trovati').innerHTML='';apri(M[b.dataset.w],v)}else if(b.dataset.g){$('trovati').innerHTML='';const g=GM[b.dataset.g];map.setView([g[2],g[3]],8,{animate:false});apriG(g)}else if(b.dataset.p){$('trovati').innerHTML='';const g=PO[b.dataset.p];map.setView([g[1],g[2]],11,{animate:false});apriP(g)}else if(b.classList.contains('chiudi'))chiudi();else if(b.dataset.i){on[b.dataset.i]^=1;filtra();$('esiti').children[b.dataset.i].focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scheda').hidden)chiudi()});
+document.addEventListener('click',e=>{if(e.target.id==='cita'){e.preventDefault();$('filtri').classList.add('su');$('fonti').scrollIntoView()}});
+$('apri').onclick=()=>{$('filtri').classList.add('su');P&&filtra()};$('mostra').onclick=()=>$('filtri').classList.remove('su');
+$('cerca').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!P)return;const t=q.length<2?[]:P.p.filter(w=>w[1].toLowerCase().includes(q)||P.gi[w[9]].toLowerCase().includes(q)).sort((a,b)=>b[1].toLowerCase().startsWith(q)-a[1].toLowerCase().startsWith(q));const gg=[],pp=[];if(q.length>1){GM.forEach((g,i)=>g[1].toLowerCase().includes(q)&&gg.push(i));PO.forEach((g,i)=>g[0]&&g[0].toLowerCase().includes(q)&&pp.push(i))}
+ const bt=(a,i,n,s)=>`<button data-${a}="${i}">${esc(n)}<br><small>${esc(s)}</small></button>`,piu=n=>n>0?`<p class="nota">and ${nf(n)} more: keep typing</p>`:'';
+ $('trovati').innerHTML=q.length<2?'':(t.slice(0,12).map(riga).join('')+piu(t.length-12)+gg.slice(0,6).map(i=>bt('g',i,GM[i][1],'Field, '+(GM[i][5]||'country not given'))).join('')+piu(gg.length-6)+pp.slice(0,6).map(i=>bt('p',i,PO[i][0],'Position only, '+PXN[PO[i][3]])).join('')+piu(pp.length-6))||'<p class="nota">No well or field with this name.</p>'};
+const mie=v=>{solo=v;$('mie').setAttribute('aria-pressed',!!v)};$('mie').innerHTML=STELLA+`My wells (${MIE.size})`;$('mie').onclick=()=>{if(!P)return;mie(solo^1);filtra();inquadra();if(solo)$('filtri').classList.remove('su')};
+$('zero').onclick=()=>{mie(0);on=[1,1,1,1,1,1];for(const k of['pae','reg','imp','ope','form'])$(k).value='';liste();forma='';$('notaf').hidden=true;$('a0').value=$('a0').min;$('a1').value=$('a1').max;filtra();inquadra()};
+const opz=(k,L,i,min=1)=>{const c={},pa=k==='pae'?'':$('pae').value,rg=k==='pae'||k==='reg'?'':$('reg').value,v=$(k).value;P.p.forEach(w=>{if((pa===''||w[10]===+pa)&&(rg===''||w[11]===+rg))c[w[i]]=(c[w[i]]||0)+1});if(pa!=='')min=1;$(k).innerHTML='<option value="">All</option>'+Object.entries(c).filter(q=>L[q[0]]&&q[1]>=min).sort((a,b)=>L[a[0]].localeCompare(L[b[0]])).map(([j,n])=>`<option value="${j}">${esc(k==='imp'?nomi(L[j]):L[j])} (${nf(n)})</option>`).join('');$(k).value=v;if($(k).selectedIndex<0)$(k).value=''};
+const liste=()=>{const pn=PAESI[$('pae').value],cr=['Italy','Netherlands','United Kingdom','Brazil','Australia','Colombia'].includes(pn);$('boxreg').hidden=!cr;if(cr){opz('reg',P.re,11);$('treg').textContent={Brazil:'State',Australia:'State',Colombia:'Department',Netherlands:'Province','United Kingdom':'Nation'}[pn]||'Region'}else $('reg').value='';opz('imp',P.im,6,15);opz('ope',P.op,5,15);$('poche').hidden=$('pae').value!==''};
+prendi('pozzi').then(async d=>{P=d;PAESI=d.pz;for(const w of d.p){w[0]=String(w[0]);w.mx=(w[3]+180)/360;const s=Math.sin(w[2]*Math.PI/180);w.my=.5-Math.log((1+s)/(1-s))/(4*Math.PI)}M=Object.fromEntries(d.p.map(w=>[w[0],w]));const m=1900,x=d.p.reduce((a,w)=>Math.max(a,w[4]),0);for(const k of['a0','a1']){$(k).min=m;$(k).max=x}$('a0').value=m;$('a1').value=x;
+ $('agg').textContent=PAESI.length+' countries, data of '+dataEn(d.agg);opz('pae',PAESI,10);liste();filtra();inquadra();let att=0;for(const k of['a0','a1'])$(k).oninput=()=>{att||=requestAnimationFrame(()=>{att=0;filtra()})};for(const k of['pae','reg','imp','ope'])$(k).oninput=()=>{if(k==='pae')$('reg').value='';if(k==='pae'||k==='reg')liste();filtra();inquadra()};
+ const h=location.hash.match(/(?:well|pozzo)=([^&]+)/);const hk=h&&decodeURIComponent(h[1]);if(hk&&M[hk])apri(M[hk],1);
+ Promise.all(['giacimenti','posizioni-osm','posizioni-altre'].map(prendi)).then(([a,b,c2])=>{GM=a;PXN=b.pz.concat(c2.pz);PO=b.p;for(const q of c2.p){q[3]+=b.pz.length;PO.push(q)}COL[0]=2;COL[1]=3;GM.forEach((q,i)=>{merc(q);q.k=q[4]});COL[0]=1;COL[1]=2;PO.forEach(q=>{merc(q);q.k=3});
+  const s=new Set(PAESI),c={};GM.forEach(q=>q[5]&&!s.has(q[5])&&(c[q[5]]=c[q[5]]||0));PO.forEach(q=>s.has(PXN[q[3]])||(c[PXN[q[3]]]=(c[PXN[q[3]]]||0)+1));
+  $('pae').insertAdjacentHTML('beforeend','<optgroup label="Fields and positions only">'+Object.keys(c).sort().map(n=>{PAESI.push(n);return `<option value="${PAESI.length-1}">${esc(n)}${c[n]?` (${nf(c[n])})`:' (fields)'}</option>`}).join('')+'</optgroup>');
+  $('agg').textContent=PAESI.filter(n=>!/-(?!Leste)/.test(n)).length+' countries, data of '+dataEn(d.agg);altriPunti();const f=location.hash.match(/field=([^&]+)/),g=f&&GM.find(q=>q[0]===decodeURIComponent(f[1]));if(g){map.setView([g[2],g[3]],8,{animate:false});apriG(g)}}).catch(e=>{console.warn('fields not loaded',e)});
+ FO=await prendi('formazioni');const c=[{},{}];for(const r of Object.values(FO.r))r.forEach((l,i)=>new Set(l.map(q=>q[0])).forEach(k=>c[i][k]=(c[i][k]||0)+1));
+ const g=(i,N,t)=>`<optgroup label="${t}">${Object.entries(c[i]).map(([k,n])=>[k,n,bel(N[k])]).filter(q=>q[2]&&q[1]>4&&!/^unnamed|^undiff|^no data/.test(q[2])).sort((a,b)=>a[2].localeCompare(b[2])).map(q=>`<option value="${i}:${q[0]}" data-n="${esc(q[2])}">${esc(q[2])} (${q[1]})</option>`).join('')}</optgroup>`;
+ $('form').insertAdjacentHTML('beforeend',g(1,FO.fm,'Formations')+g(0,FO.gr,'Groups'));$('form').oninput=e=>{forma=e.target.value;$('notaf').hidden=forma==='';filtra();inquadra()};
+ if(scelto?.d&&$('colonna'))$('colonna').innerHTML=colonna(scelto)
+}).catch(e=>{$('conta').textContent='Error';$('conta2').textContent='The data did not load: refresh the page.';console.error(e)});
+}
+</script>
+</body>
+</html>
