@@ -3,47 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geologia: mud logging, GIS e mappa dei pozzi · datigrezzi</title>
-<meta name="description" content="La geologia di datigrezzi: mud logging e GIS. Con la mappa mondiale dei pozzi di petrolio e gas, costruita dai registri pubblici.">
+<title>Geologia: ogni roccia ricorda com'è nata · datigrezzi</title>
+<meta name="description" content="La geologia da vedere e da provare: rocce, vulcani, terremoti, grotte e tempo profondo, su uno sfondo che diventa una vera carta geologica. Con la mappa mondiale dei pozzi.">
 <link rel="canonical" href="https://datigrezzi.it/geologia/">
+<meta name="theme-color" content="#F4F0E6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="datigrezzi">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://datigrezzi.it/geologia/">
-<meta property="og:title" content="Geologia · datigrezzi">
-<meta property="og:description" content="La geologia di datigrezzi: mud logging e GIS. Con la mappa mondiale dei pozzi di petrolio e gas, costruita dai registri pubblici.">
-<meta property="og:image" content="https://datigrezzi.it/wells/risorse/anteprima.png">
+<meta property="og:title" content="Ogni roccia ricorda com'è nata">
+<meta property="og:description" content="La geologia da vedere e da provare: rocce, vulcani, terremoti, grotte e tempo profondo, su uno sfondo che diventa una vera carta geologica. Con la mappa mondiale dei pozzi.">
+<meta property="og:image" content="https://datigrezzi.it/geologia/anteprima.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../marchio/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../marchio/favicon-32.png" sizes="32x32" type="image/png">
 <style>
-@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:block;
-  src:url('../caratteri/Poppins-Bold.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:block;
-  src:url('../caratteri/Poppins-Medium.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:block;
-  src:url('../caratteri/Poppins-Italic.woff2') format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:block;
-  src:url('../caratteri/IBMPlexMono-Bold.woff2') format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:block;
-  src:url('../caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
-
-:root{
-  --inchiostro:#16303B;
-  --petrolio:#17605C;
-  --rosso:#B93A28;
-  --avorio:#F4F0E6;
-  --carta:#FBF9F3;
-  --linea:#DDD5C3;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--avorio);color:var(--inchiostro);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  min-height:100vh;
-}
-
-/* ---------------- marchio datigrezzi (blocco ufficiale) ---------------- */
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('../caratteri/Poppins-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url('../caratteri/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:swap;src:url('../caratteri/Poppins-Italic.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:400;font-style:normal;font-display:swap;src:url('../caratteri/ZillaSlab-Regular.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:400;font-style:italic;font-display:swap;src:url('../caratteri/ZillaSlab-Italic.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:700;font-style:normal;font-display:swap;src:url('../caratteri/ZillaSlab-Bold.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url('../caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
 .dg{
   --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
   --dg-dati:var(--dg-inchiostro); --dg-grezzi:var(--dg-petrolio); --dg-sotto:var(--dg-rosso);
@@ -63,61 +44,105 @@ body{
 /* su fondo scuro: class="dg dg--negativo" */
 .dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
 
-/* ---------------- pagina ---------------- */
-header{
-  padding:44px 20px 32px;text-align:center;border-bottom:1px solid var(--linea);
+:root{--inchiostro:#16303B;--petrolio:#17605C;--rosso:#B93A28;--avorio:#F4F0E6;--carta:#FBF9F3;--linea:#D6CDB8;--grafite:#46585F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--avorio);color:var(--inchiostro);font-family:'Zilla Slab',Georgia,serif;font-size:20px;line-height:1.55}
+html,body{overflow-x:clip}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.65rem,3.4vw,2.5rem)} h3{font-size:1.35rem}
+p{margin:0 0 .9em} a{color:var(--petrolio)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:6px}
+/* sfondo */
+.mappa{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--avorio)}
+.piano{position:absolute;left:0;top:0;will-change:transform}
+.piano canvas,.piano img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ombre{mix-blend-mode:multiply;opacity:0}
+/* testata */
+.testata{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px 28px;padding:10px clamp(14px,3vw,36px);background:rgba(251,249,243,.95);border-bottom:1px solid var(--linea)}
+.testata .dg{font-size:1.5rem}
+.testata nav{display:flex;gap:22px;margin-left:auto;font-family:'Poppins',sans-serif;font-weight:500;font-size:.85rem}
+.testata nav a{color:var(--inchiostro);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.testata nav a:hover{border-color:var(--rosso)}
+.stato{margin:0;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.8rem;color:var(--rosso);min-width:13.5em;text-align:right}
+/* apertura */
+.apertura{min-height:calc(100vh - 62px);min-height:calc(100svh - 62px);display:flex;align-items:center;padding:40px clamp(18px,7vw,110px) 90px}
+.apertura>div{max-width:780px;position:relative}
+.apertura>div::before{content:"";position:absolute;inset:-90px -120px;z-index:-1;background:radial-gradient(closest-side,rgba(244,240,230,.96) 35%,rgba(244,240,230,0))}
+.apertura h1{font-size:clamp(2.6rem,7.6vw,5.4rem);line-height:1.02;letter-spacing:-.025em}
+.apertura p{font-size:clamp(1.15rem,2vw,1.45rem);max-width:33em;margin:26px 0 30px}
+.btn{display:inline-block;font:700 1rem/1.2 'Poppins',sans-serif;background:var(--petrolio);color:var(--carta);border:2px solid var(--petrolio);border-radius:10px;padding:14px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--inchiostro);border-color:var(--inchiostro);color:var(--carta)}
+.btn.vuoto{background:transparent;color:var(--petrolio)} .btn.vuoto:hover{background:var(--avorio);color:var(--inchiostro)}
+.btn.piccolo{padding:11px 18px;font-size:.95rem}
+.comandi{display:flex;flex-wrap:wrap;gap:10px}
+.link{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--petrolio)}
+/* fogli: tra l'uno e l'altro si vede il territorio */
+.foglio{background:rgba(251,249,243,.97);border:1px solid var(--linea);border-radius:14px;width:min(1000px,calc(100vw - 28px));margin:0 auto 46vh clamp(14px,5vw,90px);padding:clamp(22px,4vw,48px)}
+.foglio.destra{margin-left:auto;margin-right:clamp(14px,5vw,90px)}
+.foglio.largo{width:min(1240px,calc(100vw - 28px));margin-left:auto;margin-right:auto}
+#tavole{width:min(820px,calc(100vw - 28px))}
+.grande{font-size:1.25rem;line-height:1.5;margin-top:16px;max-width:36em}
+#tavole .grande{margin-bottom:0}
+canvas{touch-action:manipulation}
+.scavo{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,52px);align-items:center}
+.scena canvas{width:100%;aspect-ratio:1/1.04;display:block;cursor:pointer}
+.scena .comandi{justify-content:center}
+.scavo h2{margin-bottom:16px}
+.roccia{border-top:3px solid var(--inchiostro);padding-top:14px;min-height:15.5em}
+.roccia h3{margin-bottom:8px} .roccia p{margin-bottom:.6em}
+.roccia b{font-family:'Poppins',sans-serif;font-size:.88em}
+.conta{font-weight:700;margin-bottom:8px}
+.trovate{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0}
+.trovate li{width:34px;height:34px;border-radius:4px;background:#e4dccb;overflow:hidden}
+.trovate canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.nota{font-size:.88rem;color:var(--grafite);margin:0}
+.tavola{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.tavola>canvas{width:100%;height:100%;min-height:480px;display:block;background:#16303B}
+.tavola.destra>canvas{order:2}
+.tavola .testo{padding:clamp(22px,3.4vw,42px);align-self:center}
+.tavola h2{font-size:clamp(1.6rem,2.7vw,2.1rem)}
+.ramo{font-style:italic;color:var(--rosso);margin:6px 0 16px}
+label{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.95rem}
+input[type=range]{display:block;width:100%;height:36px;accent-color:var(--rosso);cursor:pointer}
+.data{min-height:7.2em} .data b{display:block;font:700 1.7rem/1.2 'Poppins',sans-serif;color:var(--rosso);margin-bottom:4px}
+.mestiere{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(22px,4vw,56px)}
+.mestiere figure{margin:0} .mestiere canvas{width:100%;aspect-ratio:4/5.6;display:block;border:1px solid var(--linea);border-radius:8px}
+figcaption{font-size:.88rem;color:var(--grafite);margin-top:10px;line-height:1.45}
+.fatti{margin:22px 0} .fatti div{display:grid;grid-template-columns:6.2em 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--linea)}
+.fatti dt{font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem} .fatti dd{margin:0}
+.finestra{min-height:125vh;margin-bottom:20vh;padding:0 clamp(14px,4vw,60px);cursor:crosshair}
+.legenda{position:sticky;top:90px;margin-left:auto;width:min(390px,100%);background:rgba(251,249,243,.97);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;cursor:auto}
+.legenda h2{font-size:1.6rem;margin-bottom:10px} .legenda p{font-size:1rem;line-height:1.45;min-height:4.4em}
+.legenda ul{list-style:none;margin:0;padding:0}
+.legenda button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:6px 4px;font:400 1rem/1.25 'Zilla Slab',serif;color:inherit;cursor:pointer;border-radius:6px}
+.legenda button:hover,.legenda button[aria-pressed=true]{background:#ece6d7}
+.legenda button[aria-pressed=true]{font-weight:700}
+.legenda i{flex:none;width:34px;height:20px;border:1px solid var(--inchiostro)}
+.strumento{display:grid;grid-template-columns:1.15fr 1fr;margin-top:26px;border:1px solid var(--linea);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:var(--avorio)}
+.strumento:hover{border-color:var(--petrolio)} .strumento:hover .link{text-decoration:underline}
+.strumento img{width:100%;height:100%;object-fit:cover;display:block}
+.strumento .testo{padding:clamp(22px,3vw,38px);align-self:center} .strumento h3{font-size:1.7rem;margin-bottom:12px}
+#strumenti{margin-bottom:16vh}
+footer{background:var(--inchiostro);color:#dfe5e4;padding:36px clamp(18px,7vw,110px);font-size:.9rem} footer p{max-width:62em} footer a{color:#a9d6cf} footer p:last-child{margin:0}
+@media (max-width:1000px){.testata nav{display:none}.stato{margin-left:auto}}
+@media (max-width:800px){
+  body{font-size:19px}
+  .scavo,.tavola,.mestiere,.strumento{grid-template-columns:1fr}
+  .tavola>canvas,.tavola.destra>canvas{order:0;min-height:0;height:auto;aspect-ratio:1/1}
+  .foglio,.foglio.destra{margin:0 auto 50vh}
+  .roccia{min-height:13em}
+  .testata .dg{font-size:1.15rem}.stato{font-size:.72rem;min-width:0}
+  .finestra{min-height:170vh;display:flex;flex-direction:column;justify-content:flex-end}
+  .legenda{position:static;padding:18px} .legenda p{min-height:0}
 }
-header a.dg:focus-visible{outline:2px dashed var(--petrolio);outline-offset:8px;border-radius:6px}
-main{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
-.grid{
-  display:grid;gap:18px;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-}
-.card{
-  display:flex;flex-direction:column;gap:14px;
-  padding:22px 22px 18px;
-  background:var(--carta);
-  border:1px solid var(--linea);
-  border-radius:12px;
-  text-decoration:none;color:inherit;
-  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
-}
-.card:hover,.card:focus-visible{
-  transform:translateY(-2px);
-  box-shadow:0 8px 22px rgba(22,48,59,.10);
-  border-color:var(--petrolio);outline:none;
-}
-.card p{margin:0;font-size:.95rem;line-height:1.5;color:#33474f}
-.card .piede{
-  margin-top:auto;padding-top:12px;border-top:1px solid var(--linea);
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:.72rem;
-}
-.card .meta{color:var(--rosso);letter-spacing:.02em;white-space:nowrap}
-.card .contatore{color:var(--inchiostro);opacity:.65;white-space:nowrap;margin-left:auto}
-.intro{max-width:680px;margin:0 0 32px}
-.intro h1{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0 0 12px}
-.intro p{margin:0;font-size:1.12rem;line-height:1.6;color:#33474f}
-/* scheda larga: la mappa a sinistra, il testo a destra */
-.card.larga{padding:0;gap:0;overflow:hidden;flex-direction:row}
-.card.larga img{display:block;width:54%;height:auto;object-fit:cover;border-right:1px solid var(--linea)}
-.card.larga .testo{flex:1;display:flex;flex-direction:column;gap:14px;padding:26px 26px 20px}
-.card h2{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.25;margin:0}
-.card.larga p{font-size:1.05rem;line-height:1.55}
-.card .apri{color:var(--petrolio);font-weight:700}
-@media (max-width:760px){
-  .card.larga{flex-direction:column}
-  .card.larga img{width:100%;border-right:0;border-bottom:1px solid var(--linea)}
-}
-footer{
-  text-align:center;font-size:.8rem;color:var(--inchiostro);opacity:.6;padding:0 20px 32px;
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="mappa" id="mappa" aria-hidden="true"><div class="piano" id="piano"><img id="ombre" src="ombre.webp" alt=""></div></div>
 
-<header>
-  <!-- Il marchio riporta alla home -->
+<header class="testata">
   <a class="dg" href="../" aria-label="datigrezzi, torna alla home">
     <svg class="dg__segno" viewBox="1.4 15.5 681.2 127.8" aria-hidden="true">
       <circle cx="21" cy="35.1" r="7.6" fill="#B93A28"/>
@@ -136,26 +161,147 @@ footer{
     <span class="dg__nome" aria-hidden="true">DATI<b>GREZZI</b></span>
     <span class="dg__sotto" aria-hidden="true">acquisisci · elabora · decidi</span>
   </a>
+  <nav aria-label="In questa pagina">
+    <a href="#scava">Scava</a><a href="#tavole">Tavole</a><a href="#mestiere">Il mestiere</a><a href="#carta">La carta</a><a href="#strumenti">Strumenti</a>
+  </nav>
+  <p class="stato" id="stato">Curve ogni 200 m</p>
 </header>
 
 <main>
-  <div class="intro">
-    <h1>Geologia</h1>
-    <p>Mud logging e GIS: la geologia come dati, letti attraverso il software.</p>
+<section class="apertura">
+  <div>
+    <h1>Ogni roccia ricorda com'è nata.</h1>
+    <p>La geologia è il modo di farsela raccontare. Scorri piano: dietro queste parole, un pezzo vero di Sicilia
+      sta per diventare una carta geologica.</p>
+    <a class="btn" href="#scava">Comincia a scavare ↓</a>
   </div>
+</section>
 
-  <a class="card larga" href="../wells/">
-    <img src="mappa-pozzi.jpg" width="1120" height="840" alt="La mappa dei pozzi: punti colorati per esito, stelle sui pozzi in cui ho lavorato.">
+<section class="foglio largo" id="scava">
+  <div class="scavo">
+    <div class="scena"><canvas id="blocchi" aria-label="Un cubo di terreno fatto a blocchi: toccane uno per scavarlo."></canvas>
+      <div class="comandi"><button class="btn piccolo" id="scavaBtn">Scava un blocco</button><button class="btn vuoto piccolo" id="rifai">Ricomincia</button></div>
+    </div>
     <div class="testo">
-      <h2>I pozzi del mondo</h2>
-      <p>Una mappa libera con oltre 58.000 pozzi di petrolio e gas, presi dai registri pubblici: esito, anno,
-        profondità, operatore, impianto e formazioni, quando il registro li riporta.</p>
-      <p>Le stelle segnano i pozzi su cui ho lavorato. La mappa è in inglese.</p>
-      <div class="piede"><span class="meta">datigrezzi.it/wells</span><span class="apri">Apri la mappa →</span></div>
+      <h2>Quei blocchi esistono davvero</h2>
+      <p>Chi gioca a Minecraft conosce già un bel po' di geologia, solo che nessuno gliel'ha detto.
+        Tocca i blocchi e scendi: ogni roccia ha due storie, quella del gioco e quella vera.</p>
+      <div class="roccia" aria-live="polite"><h3 id="rNome">Suolo</h3><p id="rGioco"></p><p id="rVero"></p></div>
+      <p class="conta" id="rConta"></p>
+      <ul class="trovate" id="trovate"></ul>
+      <p class="nota">Il cubo è inventato: in natura questi strati non si trovano tutti insieme, uno sopra l'altro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="foglio" id="tavole">
+  <h2>Una scienza, tanti mestieri</h2>
+  <p class="grande">C'è chi guarda un granello al microscopio e chi un'intera catena di montagne. Chi ascolta i terremoti,
+    chi entra nelle grotte, chi conta il tempo in milioni di anni. Sono tutti geologi. Ecco cinque modi di esserlo:
+    le illustrazioni si muovono, provale.</p>
+</section>
+
+<section class="foglio tavola">
+  <canvas id="sottile" aria-label="Una roccia in sezione sottile: cristalli che cambiano colore ruotando."></canvas>
+  <div class="testo">
+    <h2>Dentro una roccia</h2><p class="ramo">Mineralogia e petrografia</p>
+    <p>Taglia una roccia finché diventa sottile tre centesimi di millimetro: la luce ci passa attraverso. Tra due filtri
+      polarizzatori, un sasso grigio si accende così. Ogni colore aiuta a riconoscere un minerale.</p>
+    <label>Ruota il campione <input type="range" id="ruota" min="0" max="180" value="20"></label>
+  </div>
+</section>
+
+<section class="foglio tavola destra">
+  <canvas id="vulcano" aria-label="Un vulcano in sezione, con la camera magmatica e l'eruzione."></canvas>
+  <div class="testo">
+    <h2>Il carattere dei vulcani</h2><p class="ramo">Vulcanologia</p>
+    <p id="vTesto"></p>
+    <div class="comandi" role="group" aria-label="Tipo di magma"><button class="btn piccolo" id="vFluido" aria-pressed="true">Magma fluido</button><button class="btn vuoto piccolo" id="vViscoso" aria-pressed="false">Magma viscoso</button></div>
+  </div>
+</section>
+
+<section class="foglio tavola">
+  <canvas id="sisma" aria-label="Una faglia, le onde sismiche e il tracciato di un sismografo."></canvas>
+  <div class="testo">
+    <h2>Quando la roccia si spezza</h2><p class="ramo">Sismologia e tettonica</p>
+    <p>La crosta si deforma piano, per secoli, poi cede in pochi secondi. Partono due onde: la P, veloce e leggera, e la S,
+      più lenta e più forte. Dal ritardo tra le due si calcola quanto è lontano il terremoto.</p>
+    <button class="btn piccolo" id="scossa">Fai muovere la faglia</button>
+  </div>
+</section>
+
+<section class="foglio tavola destra">
+  <canvas id="tempo" aria-label="La storia della Terra avvolta in una spirale, come un'ammonite."></canvas>
+  <div class="testo">
+    <h2>Tutta la Terra in un anno</h2><p class="ramo">Stratigrafia e paleontologia</p>
+    <p>Quattro miliardi e mezzo di anni, avvolti come il guscio di un'ammonite e ridotti a un solo anno di calendario.</p>
+    <div class="data" aria-live="polite"><b id="tData"></b><span id="tCosa"></span></div>
+    <label>Scorri il tempo <input type="range" id="tScorri" min="0" max="8" value="0"></label>
+  </div>
+</section>
+
+<section class="foglio tavola">
+  <canvas id="grotta" aria-label="Una grotta con stalattiti e stalagmiti che crescono goccia dopo goccia."></canvas>
+  <div class="testo">
+    <h2>L'acqua che costruisce</h2><p class="ramo">Idrogeologia e carsismo</p>
+    <p>L'acqua scioglie il calcare, lo porta con sé e lo lascia una goccia alla volta. Una stalattite può crescere circa un
+      centimetro ogni cento anni. Quelle di Frasassi, nelle Marche, non hanno mai avuto fretta.</p>
+    <label><span id="gAnni"></span> <input type="range" id="gScorri" min="0" max="100" value="25"></label>
+  </div>
+</section>
+
+<section class="foglio largo" id="mestiere">
+  <div class="mestiere">
+    <div class="testo">
+      <h2>Il geologo che ero sui pozzi</h2>
+      <p class="grande">Per otto anni ho letto rocce che nessuno aveva mai visto, a migliaia di metri di profondità.</p>
+      <p>Si chiama <b>mud logging</b>. Lo scalpello frantuma la roccia, il fango riporta su i frammenti e il gas, i sensori
+        registrano tutto. Il geologo guarda i frammenti al microscopio, segue le curve giorno e notte e dice a chi perfora
+        che cosa c'è là sotto.</p>
+      <p>Poi c'è il <b>GIS</b>: mettere ogni dato al suo posto, uno strato sopra l'altro, finché il territorio si fa capire.
+        La carta che si disegna dietro questa pagina è fatta così, ed è la zona della mia tesi di laurea.</p>
+      <dl class="fatti">
+        <div><dt>Gli studi</dt><dd>Scienze geologiche a Catania, 110 e lode, e abilitazione alla professione</dd></div>
+        <div><dt>Il campo</dt><dd>Otto anni e quindici paesi, dalla Norvegia all'Angola</dd></div>
+        <div><dt>I ruoli</dt><dd>Mud logger, data engineer, specialista nell'analisi dei gas</dd></div>
+      </dl>
+      <a class="link" href="../chi-sono/">La storia completa →</a>
+    </div>
+    <figure><canvas id="log" aria-label="Un pozzo in perforazione con le curve di velocità e gas."></canvas>
+      <figcaption>Un pozzo di esempio, con dati inventati. Le curve si leggono così: dove la roccia è porosa lo scalpello va più veloce, e se dentro c'è gas la curva rossa sale.</figcaption></figure>
+  </div>
+</section>
+
+<section class="finestra" id="carta">
+  <div class="legenda">
+    <h2>La carta è completa</h2>
+    <p id="lTesto">Questi sono i Monti Iblei, in Sicilia, tra Siracusa e Noto. Tocca la carta, o una voce qui sotto, per riconoscere le rocce.</p>
+    <ul id="voci"></ul>
+  </div>
+</section>
+
+<section class="foglio largo" id="strumenti">
+  <h2>Gli strumenti</h2>
+  <p class="grande">Adesso che sai leggere una carta, prova con una grande quanto il mondo.</p>
+  <a class="strumento" href="../wells/">
+    <img src="mappa-pozzi.jpg" width="1120" height="840" loading="lazy" alt="La mappa dei pozzi: punti colorati per esito, stelle sui pozzi in cui ho lavorato.">
+    <div class="testo">
+      <h3>I pozzi del mondo</h3>
+      <p>Oltre 58.000 pozzi di petrolio e gas, presi dai registri pubblici: che cosa hanno trovato, quando, quanto sono profondi.</p>
+      <p>Le stelle segnano quelli su cui ho lavorato. La mappa è in inglese.</p>
+      <span class="link">Apri la mappa →</span>
     </div>
   </a>
+</section>
 </main>
 
-<footer>Le fonti e le licenze dei dati sono indicate nella mappa</footer>
+<footer>
+  <p><b>Lo sfondo.</b> Rilievo: Tarquini e altri (2023), <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, INGV, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>; isoipse e ombreggiatura ricavate da datigrezzi.
+    Rocce: <a href="https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/cartografia/carte-geologiche-e-geotematiche/carta-geologica-alla-scala-1-a-100000">Carta Geologica d'Italia 1:100.000</a>, Servizio Geologico d'Italia, ISPRA, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>; ritagliata, semplificata e riunita in 9 gruppi.</p>
+  <p>Minecraft è un marchio di Mojang Synergies AB. Questa pagina non è collegata a Mojang né a Microsoft; i blocchi sono disegnati da datigrezzi.</p>
+  <p><a href="../">datigrezzi.it</a></p>
+</footer>
+<script src="carta.js"></script>
+<script src="geologia.js"></script>
 </body>
 </html>
