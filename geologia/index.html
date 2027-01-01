@@ -81,7 +81,6 @@ p{margin:0 0 .9em} a{color:var(--petrolio)}
 .foglio{background:rgba(251,249,243,.97);border:1px solid var(--linea);border-radius:14px;width:min(1000px,calc(100vw - 28px));margin:0 auto 46vh clamp(14px,5vw,90px);padding:clamp(22px,4vw,48px)}
 .foglio.destra{margin-left:auto;margin-right:clamp(14px,5vw,90px)}
 .foglio.largo{width:min(1240px,calc(100vw - 28px));margin-left:auto;margin-right:auto}
-#tavole{width:min(820px,calc(100vw - 28px))}
 .grande{font-size:1.25rem;line-height:1.5;margin-top:16px;max-width:36em}
 #tavole .grande{margin-bottom:0}
 canvas{touch-action:manipulation}
@@ -97,16 +96,9 @@ canvas{touch-action:manipulation}
 .trovate li{width:34px;height:34px;border-radius:4px;background:#e4dccb;overflow:hidden}
 .trovate canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 .nota{font-size:.88rem;color:var(--grafite);margin:0}
-.tavola{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
-.tavola>canvas{width:100%;height:100%;min-height:480px;display:block;background:#16303B}
-.tavola.destra>canvas{order:2}
-.tavola .testo{padding:clamp(22px,3.4vw,42px);align-self:center}
-.tavola h2{font-size:clamp(1.6rem,2.7vw,2.1rem)}
-.ramo{font-style:italic;color:var(--rosso);margin:6px 0 16px}
 label{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.95rem}
 input[type=range]{display:block;width:100%;height:36px;accent-color:var(--rosso);cursor:pointer}
 .poi{margin:20px 0 0}
-.data{min-height:7.2em} .data b{display:block;font:700 1.7rem/1.2 'Poppins',sans-serif;color:var(--rosso);margin-bottom:4px}
 .mestiere{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(22px,4vw,56px)}
 .mestiere figure{margin:0} .mestiere canvas{width:100%;aspect-ratio:4/5.6;display:block;border:1px solid var(--linea);border-radius:8px}
 figcaption{font-size:.88rem;color:var(--grafite);margin-top:10px;line-height:1.45}
@@ -129,14 +121,24 @@ footer{background:var(--inchiostro);color:#dfe5e4;padding:36px clamp(18px,7vw,11
 @media (max-width:1000px){.testata nav{display:none}.stato{margin-left:auto}}
 @media (max-width:800px){
   body{font-size:19px}
-  .scavo,.tavola,.mestiere,.strumento{grid-template-columns:1fr}
-  .tavola>canvas,.tavola.destra>canvas{order:0;min-height:0;height:auto;aspect-ratio:1/1}
+  .scavo,.mestiere,.strumento{grid-template-columns:1fr}
   .foglio,.foglio.destra{margin:0 auto 50vh}
   .roccia{min-height:13em}
   .testata .dg{font-size:1.15rem}.stato{font-size:.72rem;min-width:0}
   .finestra{min-height:170vh;display:flex;flex-direction:column;justify-content:flex-end}
   .legenda{position:static;padding:18px} .legenda p{min-height:0}
 }
+.famiglie{columns:3;column-gap:clamp(24px,3.5vw,52px);margin-top:30px}
+.famiglie>div{break-inside:avoid;margin-bottom:28px}
+.famiglie h3{font-size:1.15rem;color:var(--rosso);padding-bottom:8px;border-bottom:3px solid var(--inchiostro)}
+.famiglie ul{list-style:none;margin:0;padding:0}
+.famiglie li{border-bottom:1px solid var(--linea);font-size:1rem;line-height:1.35;padding:9px 0}
+.famiglie li:has(a){padding:0} .famiglie a{display:block;position:relative;padding:9px 26px 9px 0;color:inherit;text-decoration:none}
+.famiglie b{display:block;font-family:'Poppins',sans-serif;font-size:.98rem}
+.famiglie a b{color:var(--petrolio)} .famiglie a::after{content:"";position:absolute;right:4px;top:14px;border:7px solid transparent;border-left:11px solid var(--rosso);border-right:0}
+.famiglie a:hover{background:#ece6d7}
+@media (max-width:1000px){.famiglie{columns:2}}
+@media (max-width:620px){.famiglie{columns:1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -163,7 +165,7 @@ footer{background:var(--inchiostro);color:#dfe5e4;padding:36px clamp(18px,7vw,11
     <span class="dg__sotto" aria-hidden="true">acquisisci · elabora · decidi</span>
   </a>
   <nav aria-label="In questa pagina">
-    <a href="#scava">Scava</a><a href="#tavole">Tavole</a><a href="#mestiere">Il mestiere</a><a href="#carta">La carta</a><a href="#strumenti">Strumenti</a>
+    <a href="#scava">Scava</a><a href="#tavole">Discipline</a><a href="#mestiere">Il mestiere</a><a href="#carta">La carta</a><a href="#strumenti">Strumenti</a>
   </nav>
   <p class="stato" id="stato">Curve ogni 200 m</p>
 </header>
@@ -195,60 +197,53 @@ footer{background:var(--inchiostro);color:#dfe5e4;padding:36px clamp(18px,7vw,11
   </div>
 </section>
 
-<section class="foglio" id="tavole">
+<section class="foglio largo" id="tavole">
   <h2>Una scienza, tanti mestieri</h2>
-  <p class="grande">C’è chi guarda un granello al microscopio e chi un’intera catena di montagne. Chi ascolta i terremoti,
-    chi entra nelle grotte, chi conta il tempo in milioni di anni. Sono tutti geologi. Ecco cinque modi di esserlo:
-    le illustrazioni si muovono, provale.</p>
-</section>
-
-<section class="foglio tavola">
-  <canvas id="sottile" aria-label="Una roccia in sezione sottile: cristalli che cambiano colore ruotando."></canvas>
-  <div class="testo">
-    <h2>Dentro una roccia</h2><p class="ramo">Mineralogia e petrografia</p>
-    <p>Taglia una roccia fino a ridurla a tre centesimi di millimetro: la luce ci passa attraverso. Tra due filtri
-      polarizzatori, un sasso grigio si accende così. Ogni colore aiuta a riconoscere un minerale.</p>
-    <label>Ruota il campione <input type="range" id="ruota" min="0" max="180" value="20"></label>
-  </div>
-</section>
-
-<section class="foglio tavola destra">
-  <canvas id="vulcano" aria-label="Un vulcano in sezione, con la camera magmatica e l’eruzione."></canvas>
-  <div class="testo">
-    <h2>Il carattere dei vulcani</h2><p class="ramo">Vulcanologia</p>
-    <p id="vTesto"></p>
-    <div class="comandi" role="group" aria-label="Tipo di magma"><button class="btn piccolo" id="vFluido" aria-pressed="true">Magma fluido</button><button class="btn vuoto piccolo" id="vViscoso" aria-pressed="false">Magma viscoso</button></div>
-  </div>
-</section>
-
-<section class="foglio tavola">
-  <canvas id="sisma" aria-label="Una faglia, le onde sismiche e il tracciato di un sismografo."></canvas>
-  <div class="testo">
-    <h2>Quando la roccia si spezza</h2><p class="ramo">Sismologia e tettonica</p>
-    <p>La crosta si deforma piano, per secoli, poi cede in pochi secondi. Partono due onde: la P, veloce e leggera, e la S,
-      più lenta e più forte. Dal ritardo tra le due si calcola quanto è lontano il terremoto.</p>
-    <button class="btn piccolo" id="scossa">Fai muovere la faglia</button>
-    <p class="poi"><a class="link" href="../didattica/terremoti-marche/">Guarda i terremoti veri delle Marche →</a></p>
-  </div>
-</section>
-
-<section class="foglio tavola destra">
-  <canvas id="tempo" aria-label="La storia della Terra avvolta in una spirale, come un’ammonite."></canvas>
-  <div class="testo">
-    <h2>Tutta la Terra in un anno</h2><p class="ramo">Stratigrafia e paleontologia</p>
-    <p>Quattro miliardi e mezzo di anni, avvolti come il guscio di un’ammonite e ridotti a un solo anno di calendario.</p>
-    <div class="data" aria-live="polite"><b id="tData"></b><span id="tCosa"></span></div>
-    <label>Scorri il tempo <input type="range" id="tScorri" min="0" max="8" value="0"></label>
-  </div>
-</section>
-
-<section class="foglio tavola">
-  <canvas id="grotta" aria-label="Una grotta con stalattiti e stalagmiti che crescono goccia dopo goccia."></canvas>
-  <div class="testo">
-    <h2>L’acqua che costruisce</h2><p class="ramo">Idrogeologia e carsismo</p>
-    <p>L’acqua scioglie il calcare, lo porta con sé e lo lascia una goccia alla volta. Una stalattite può crescere circa un
-      centimetro ogni cento anni. Quelle di Frasassi, nelle Marche, non hanno mai avuto fretta.</p>
-    <label><span id="gAnni"></span> <input type="range" id="gScorri" min="0" max="100" value="25"></label>
+  <p class="grande">C’è chi guarda un granello al microscopio e chi un’intera catena di montagne, chi ascolta i terremoti e chi
+    studia le rocce di Marte. La geologia è una famiglia di scienze: qui ne trovi trentadue. Toccane una: si apre la sua tavola, da provare con le mani.</p>
+  <div class="famiglie">
+    <div><h3>Di che cosa è fatta</h3><ul>
+      <li><a href="discipline/#mineralogia"><b>Mineralogia</b> i minerali, uno per uno</a></li>
+      <li><a href="discipline/#cristallografia"><b>Cristallografia</b> la geometria nascosta dei cristalli</a></li>
+      <li><a href="discipline/#petrografia"><b>Petrografia</b> le rocce lette al microscopio</a></li>
+      <li><a href="discipline/#geochimica"><b>Geochimica</b> gli elementi che viaggiano tra rocce, acqua e aria</a></li>
+      <li><a href="discipline/#vulcanologia"><b>Vulcanologia</b> magmi, eruzioni e vulcani</a></li>
+      <li><a href="discipline/#geologia-planetaria"><b>Geologia planetaria</b> le rocce della Luna, di Marte e degli altri mondi</a></li>
+    </ul></div>
+    <div><h3>Come si muove</h3><ul>
+      <li><a href="discipline/#geodinamica"><b>Geodinamica</b> il motore interno del pianeta</a></li>
+      <li><a href="discipline/#tettonica"><b>Tettonica</b> come nascono montagne e oceani</a></li>
+      <li><a href="discipline/#geologia-strutturale"><b>Geologia strutturale</b> pieghe, faglie e fratture</a></li>
+      <li><a href="discipline/#sismologia"><b>Sismologia</b> i terremoti e le loro onde</a></li>
+      <li><a href="discipline/#geofisica"><b>Geofisica</b> l’interno della Terra, senza scavare</a></li>
+    </ul></div>
+    <div><h3>Come cambia la superficie</h3><ul>
+      <li><a href="discipline/#geomorfologia"><b>Geomorfologia</b> le forme del paesaggio e chi le scolpisce</a></li>
+      <li><a href="discipline/#sedimentologia"><b>Sedimentologia</b> sabbie, fanghi e ghiaie che diventano roccia</a></li>
+      <li><a href="discipline/#idrogeologia"><b>Idrogeologia</b> l’acqua che scorre sottoterra</a></li>
+      <li><a href="discipline/#carsismo"><b>Carsismo</b> grotte e doline, il calcare che si scioglie</a></li>
+      <li><a href="discipline/#glaciologia"><b>Glaciologia</b> i ghiacciai e le tracce che lasciano</a></li>
+      <li><a href="discipline/#pedologia"><b>Pedologia</b> il suolo su cui cresce tutto</a></li>
+      <li><a href="discipline/#geologia-marina"><b>Geologia marina</b> i fondali e quello che ci sta sotto</a></li>
+    </ul></div>
+    <div><h3>Com’era una volta</h3><ul>
+      <li><a href="discipline/#stratigrafia"><b>Stratigrafia</b> gli strati messi in ordine di tempo</a></li>
+      <li><a href="discipline/#paleontologia"><b>Paleontologia</b> la vita del passato, dai fossili</a></li>
+      <li><a href="discipline/#micropaleontologia"><b>Micropaleontologia</b> fossili così piccoli che ci vuole il microscopio</a></li>
+      <li><a href="discipline/#geocronologia"><b>Geocronologia</b> l’età delle rocce, con gli orologi radioattivi</a></li>
+      <li><a href="discipline/#paleoclimatologia"><b>Paleoclimatologia</b> i climi di milioni di anni fa</a></li>
+      <li><a href="discipline/#paleogeografia"><b>Paleogeografia</b> dov’erano continenti e mari</a></li>
+    </ul></div>
+    <div><h3>Vivere sulla Terra</h3><ul>
+      <li><a href="discipline/#rilevamento-geologico"><b>Rilevamento geologico</b> camminare, osservare, disegnare la carta</a></li>
+      <li><a href="discipline/#gis-e-telerilevamento"><b>GIS e telerilevamento</b> il territorio visto da satelliti e computer</a></li>
+      <li><a href="discipline/#geologia-applicata"><b>Geologia applicata</b> frane, gallerie, dighe, fondamenta</a></li>
+      <li><a href="discipline/#geologia-ambientale"><b>Geologia ambientale</b> inquinamento, rifiuti, difesa del territorio</a></li>
+      <li><a href="discipline/#giacimenti-minerari"><b>Giacimenti minerari</b> dove trovare i metalli, anche quelli del telefono</a></li>
+      <li><a href="discipline/#geologia-del-petrolio"><b>Geologia del petrolio</b> serbatoi, trappole e pozzi</a></li>
+      <li><a href="discipline/#geotermia"><b>Geotermia</b> il calore della Terra che diventa energia</a></li>
+      <li><a href="discipline/#geoarcheologia"><b>Geoarcheologia</b> le rocce e i suoli che raccontano gli uomini</a></li>
+    </ul></div>
   </div>
 </section>
 

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discipline della geologia: trentadue tavole da provare · datigrezzi</title>
+<meta name="description" content="Trentadue discipline della geologia, ognuna con un’illustrazione animata da provare: cristalli, vulcani, terremoti, falde, ghiacciai, fossili, pozzi e continenti in viaggio.">
+<link rel="canonical" href="https://datigrezzi.it/geologia/discipline/">
+<meta name="theme-color" content="#F4F0E6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="datigrezzi">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://datigrezzi.it/geologia/discipline/">
+<meta property="og:title" content="Discipline della geologia">
+<meta property="og:description" content="Trentadue discipline della geologia, ognuna con un’illustrazione animata da provare: cristalli, vulcani, terremoti, falde, ghiacciai, fossili, pozzi e continenti in viaggio.">
+<meta property="og:image" content="https://datigrezzi.it/geologia/anteprima.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../marchio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../marchio/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('../../caratteri/Poppins-Bold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url('../../caratteri/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:italic;font-display:swap;src:url('../../caratteri/Poppins-Italic.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:400;font-style:normal;font-display:swap;src:url('../../caratteri/ZillaSlab-Regular.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:400;font-style:italic;font-display:swap;src:url('../../caratteri/ZillaSlab-Italic.woff2') format('woff2')}
+@font-face{font-family:'Zilla Slab';font-weight:700;font-style:normal;font-display:swap;src:url('../../caratteri/ZillaSlab-Bold.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url('../../caratteri/IBMPlexMono-Medium.woff2') format('woff2')}
+.dg{
+  --dg-inchiostro:#16303B; --dg-petrolio:#17605C; --dg-rosso:#B93A28; --dg-avorio:#F4F0E6;
+  --dg-dati:var(--dg-inchiostro); --dg-grezzi:var(--dg-petrolio); --dg-sotto:var(--dg-rosso);
+  --dg-quadrati:var(--dg-inchiostro);
+  position:relative;display:inline-block;vertical-align:middle;text-align:left;
+  font-size:min(2.3rem,11.4vw);                 /* unica misura da cambiare */
+  width:7.3570em;height:1.3802em;
+  font-family:'Poppins',sans-serif;line-height:1;white-space:nowrap;text-decoration:none;
+}
+.dg__segno{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dg__segno .q{fill:var(--dg-quadrati)}
+.dg__nome{position:absolute;left:1.2837em;top:-0.0184em;margin:0;
+  font-size:1em;font-weight:700;letter-spacing:.04em;color:var(--dg-dati)}
+.dg__nome b{font-weight:500;color:var(--dg-grezzi)}
+.dg__sotto{position:absolute;left:4.9500em;top:3.5300em;margin:0;
+  font-size:.27em;font-style:italic;font-weight:400;letter-spacing:0.2938em;color:var(--dg-sotto)}
+/* su fondo scuro: class="dg dg--negativo" */
+.dg--negativo{--dg-dati:var(--dg-avorio);--dg-quadrati:var(--dg-avorio)}
+
+:root{--inchiostro:#16303B;--petrolio:#17605C;--rosso:#B93A28;--avorio:#F4F0E6;--carta:#FBF9F3;--linea:#D6CDB8;--grafite:#46585F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--avorio);color:var(--inchiostro);font-family:'Zilla Slab',Georgia,serif;font-size:20px;line-height:1.55}
+html,body{overflow-x:clip}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.65rem,3.4vw,2.5rem)} h3{font-size:1.35rem}
+p{margin:0 0 .9em} a{color:var(--petrolio)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:6px}
+.btn{display:inline-block;font:700 1rem/1.2 'Poppins',sans-serif;background:var(--petrolio);color:var(--carta);border:2px solid var(--petrolio);border-radius:10px;padding:14px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--inchiostro);border-color:var(--inchiostro);color:var(--carta)}
+.btn.vuoto{background:transparent;color:var(--petrolio)} .btn.vuoto:hover{background:var(--avorio);color:var(--inchiostro)}
+.btn.piccolo{padding:11px 18px;font-size:.95rem}
+.comandi{display:flex;flex-wrap:wrap;gap:10px}
+.link{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--petrolio)}
+canvas{touch-action:manipulation}
+label{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.95rem}
+input[type=range]{display:block;width:100%;height:36px;accent-color:var(--rosso);cursor:pointer}
+.poi{margin:20px 0 0}
+.data{min-height:7.2em} .data b{display:block;font:700 1.7rem/1.2 'Poppins',sans-serif;color:var(--rosso);margin-bottom:4px}
+.famiglie{columns:3;column-gap:clamp(24px,3.5vw,52px);margin-top:30px}
+.famiglie>div{break-inside:avoid;margin-bottom:28px}
+.famiglie h3{font-size:1.15rem;color:var(--rosso);padding-bottom:8px;border-bottom:3px solid var(--inchiostro)}
+.famiglie ul{list-style:none;margin:0;padding:0}
+.famiglie li{border-bottom:1px solid var(--linea);font-size:1rem;line-height:1.35;padding:9px 0}
+.famiglie li:has(a){padding:0} .famiglie a{display:block;position:relative;padding:9px 26px 9px 0;color:inherit;text-decoration:none}
+.famiglie b{display:block;font-family:'Poppins',sans-serif;font-size:.98rem}
+.famiglie a b{color:var(--petrolio)} .famiglie a::after{content:"";position:absolute;right:4px;top:14px;border:7px solid transparent;border-left:11px solid var(--rosso);border-right:0}
+.famiglie a:hover{background:#ece6d7}
+.cangia{min-height:7.8em}
+@media (max-width:1000px){.famiglie{columns:2}}
+.testata{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px 28px;padding:10px clamp(14px,3vw,36px);background:var(--carta);border-bottom:1px solid var(--linea)}
+.testata .dg{font-size:1.5rem} .testata .torna{margin-left:auto;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;padding:10px 0}
+.testata .torna:hover,.giro a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+main{width:min(1320px,100%);margin:0 auto;padding:clamp(14px,2.4vw,32px)}
+h1{font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.015em}
+#elenco h1{font-size:clamp(2.2rem,5vw,3.6rem)} .grande{font-size:1.25rem;line-height:1.5;margin:16px 0 0;max-width:36em}
+.quadro{display:grid;grid-template-columns:1.2fr 1fr;background:var(--carta);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.quadro>canvas{width:100%;height:max(540px,calc(100vh - 210px));display:block;background:#16303B}
+.testo{padding:clamp(20px,3.4vw,46px);align-self:center;min-width:0} .testo h1{margin-bottom:16px}
+.ramo{font-style:italic;font-size:1.15rem;color:var(--rosso);margin:0 0 4px}
+.tavola{margin-bottom:60px} label{margin-top:14px} .comandi{margin-top:16px}
+.giro{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem}
+.giro a{text-decoration:none;padding:12px 4px} .giro .dopo{text-align:right}
+footer{background:var(--inchiostro);color:#dfe5e4;padding:30px clamp(18px,4vw,60px);font-size:.9rem} footer p{max-width:62em} footer a{color:#a9d6cf} footer p:last-child{margin:0}
+@media (max-width:620px){.famiglie{columns:1}}
+@media (max-width:800px){body{font-size:19px}.testata .dg{font-size:1.1rem}main{padding:0 0 20px}#elenco{padding:24px 18px}
+  .quadro{grid-template-columns:1fr;border:0;border-radius:0;overflow:visible}.quadro>canvas{position:sticky;top:65px;z-index:2;height:min(100vw,46vh);height:min(100vw,46svh)}.cangia{min-height:4.8em}.data{min-height:6em}
+  .giro{grid-template-columns:1fr 1fr;padding:0 16px;font-size:.9rem}.giro .tutte{grid-row:2;grid-column:1/3;text-align:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="testata">
+  <a class="dg" href="../../" aria-label="datigrezzi, torna alla home">
+    <svg class="dg__segno" viewBox="1.4 15.5 681.2 127.8" aria-hidden="true">
+      <circle cx="21" cy="35.1" r="7.6" fill="#B93A28"/>
+      <circle cx="21" cy="85.0" r="6" fill="#B93A28"/>
+      <circle cx="21" cy="117.9" r="7.1" fill="#B93A28"/>
+      <circle cx="47" cy="33.9" r="6.4" fill="#B93A28"/>
+      <circle cx="47" cy="74.1" r="7.1" fill="#B93A28"/>
+      <circle cx="47" cy="104.3" r="6.2" fill="#B93A28"/>
+      <rect x="66.5" y="27.5" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="66.5" y="60.7" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="66.5" y="87.1" width="13" height="13" rx="5" fill="#17605C"/>
+      <rect x="92.5" y="27.5" width="13" height="13" rx="2" class="q"/>
+      <rect x="92.5" y="53.5" width="13" height="13" rx="2" class="q"/>
+      <rect x="92.5" y="79.5" width="13" height="13" rx="2" class="q"/>
+    </svg>
+    <span class="dg__nome" aria-hidden="true">DATI<b>GREZZI</b></span>
+    <span class="dg__sotto" aria-hidden="true">acquisisci · elabora · decidi</span>
+  </a>
+  <a class="torna" href="../#tavole">← Geologia</a>
+</header>
+<main>
+<section id="elenco">
+  <h1>Discipline della geologia</h1>
+  <p class="grande">Trentadue modi di studiare la Terra. Ognuno ha la sua tavola: muovila, toccala, rompila.</p>
+  <div class="famiglie">
+    <div><h3>Di che cosa è fatta</h3><ul>
+      <li><a href="#mineralogia"><b>Mineralogia</b> i minerali, uno per uno</a></li>
+      <li><a href="#cristallografia"><b>Cristallografia</b> la geometria nascosta dei cristalli</a></li>
+      <li><a href="#petrografia"><b>Petrografia</b> le rocce lette al microscopio</a></li>
+      <li><a href="#geochimica"><b>Geochimica</b> gli elementi che viaggiano tra rocce, acqua e aria</a></li>
+      <li><a href="#vulcanologia"><b>Vulcanologia</b> magmi, eruzioni e vulcani</a></li>
+      <li><a href="#geologia-planetaria"><b>Geologia planetaria</b> le rocce della Luna, di Marte e degli altri mondi</a></li>
+    </ul></div>
+    <div><h3>Come si muove</h3><ul>
+      <li><a href="#geodinamica"><b>Geodinamica</b> il motore interno del pianeta</a></li>
+      <li><a href="#tettonica"><b>Tettonica</b> come nascono montagne e oceani</a></li>
+      <li><a href="#geologia-strutturale"><b>Geologia strutturale</b> pieghe, faglie e fratture</a></li>
+      <li><a href="#sismologia"><b>Sismologia</b> i terremoti e le loro onde</a></li>
+      <li><a href="#geofisica"><b>Geofisica</b> l’interno della Terra, senza scavare</a></li>
+    </ul></div>
+    <div><h3>Come cambia la superficie</h3><ul>
+      <li><a href="#geomorfologia"><b>Geomorfologia</b> le forme del paesaggio e chi le scolpisce</a></li>
+      <li><a href="#sedimentologia"><b>Sedimentologia</b> sabbie, fanghi e ghiaie che diventano roccia</a></li>
+      <li><a href="#idrogeologia"><b>Idrogeologia</b> l’acqua che scorre sottoterra</a></li>
+      <li><a href="#carsismo"><b>Carsismo</b> grotte e doline, il calcare che si scioglie</a></li>
+      <li><a href="#glaciologia"><b>Glaciologia</b> i ghiacciai e le tracce che lasciano</a></li>
+      <li><a href="#pedologia"><b>Pedologia</b> il suolo su cui cresce tutto</a></li>
+      <li><a href="#geologia-marina"><b>Geologia marina</b> i fondali e quello che ci sta sotto</a></li>
+    </ul></div>
+    <div><h3>Com’era una volta</h3><ul>
+      <li><a href="#stratigrafia"><b>Stratigrafia</b> gli strati messi in ordine di tempo</a></li>
+      <li><a href="#paleontologia"><b>Paleontologia</b> la vita del passato, dai fossili</a></li>
+      <li><a href="#micropaleontologia"><b>Micropaleontologia</b> fossili così piccoli che ci vuole il microscopio</a></li>
+      <li><a href="#geocronologia"><b>Geocronologia</b> l’età delle rocce, con gli orologi radioattivi</a></li>
+      <li><a href="#paleoclimatologia"><b>Paleoclimatologia</b> i climi di milioni di anni fa</a></li>
+      <li><a href="#paleogeografia"><b>Paleogeografia</b> dov’erano continenti e mari</a></li>
+    </ul></div>
+    <div><h3>Vivere sulla Terra</h3><ul>
+      <li><a href="#rilevamento-geologico"><b>Rilevamento geologico</b> camminare, osservare, disegnare la carta</a></li>
+      <li><a href="#gis-e-telerilevamento"><b>GIS e telerilevamento</b> il territorio visto da satelliti e computer</a></li>
+      <li><a href="#geologia-applicata"><b>Geologia applicata</b> frane, gallerie, dighe, fondamenta</a></li>
+      <li><a href="#geologia-ambientale"><b>Geologia ambientale</b> inquinamento, rifiuti, difesa del territorio</a></li>
+      <li><a href="#giacimenti-minerari"><b>Giacimenti minerari</b> dove trovare i metalli, anche quelli del telefono</a></li>
+      <li><a href="#geologia-del-petrolio"><b>Geologia del petrolio</b> serbatoi, trappole e pozzi</a></li>
+      <li><a href="#geotermia"><b>Geotermia</b> il calore della Terra che diventa energia</a></li>
+      <li><a href="#geoarcheologia"><b>Geoarcheologia</b> le rocce e i suoli che raccontano gli uomini</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="tavola" id="mineralogia" data-nome="Mineralogia">
+  <div class="quadro">
+  <canvas id="durezza" aria-label="Cristalli del minerale scelto e, sotto, la scala di Mohs."></canvas>
+  <div class="testo">
+    <p class="ramo">Mineralogia</p>
+    <h1>Chi graffia chi?</h1>
+    <p>Per riconoscere un minerale si comincia da una prova semplice: provare a rigarlo. La scala di Mohs va da 1 a 10, e ogni minerale riga quelli più teneri.</p>
+    <p class="cangia" id="duTesto" aria-live="polite"></p>
+    <label>Cambia minerale <input type="range" id="duScorri" min="1" max="10" value="7"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geoarcheologia">←&nbsp;Geoarcheologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#cristallografia">Cristallografia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="cristallografia" data-nome="Cristallografia">
+  <div class="quadro">
+  <canvas id="cristallo" aria-label="Un cristallo che cresce e ruota."></canvas>
+  <div class="testo">
+    <p class="ramo">Cristallografia</p>
+    <h1>La geometria nascosta</h1>
+    <p>Nessuno taglia le facce di un cristallo: le disegnano gli atomi, mettendosi in fila. Scegline uno e fallo girare con il dito.</p>
+    <p class="cangia" id="crTesto" aria-live="polite"></p>
+    <div class="comandi" role="group" aria-label="Minerale"><button class="btn vuoto piccolo" id="cr0" aria-pressed="false">Salgemma</button><button class="btn piccolo" id="cr1" aria-pressed="true">Quarzo</button><button class="btn vuoto piccolo" id="cr2" aria-pressed="false">Granato</button><button class="btn vuoto piccolo" id="cr3" aria-pressed="false">Diamante</button><button class="btn vuoto piccolo" id="cr4" aria-pressed="false">Calcite</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#mineralogia">←&nbsp;Mineralogia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#petrografia">Petrografia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="petrografia" data-nome="Petrografia">
+  <div class="quadro">
+  <canvas id="sottile" aria-label="Una roccia in sezione sottile: cristalli che cambiano colore ruotando."></canvas>
+  <div class="testo">
+    <p class="ramo">Petrografia</p>
+    <h1>Dentro una roccia</h1>
+    <p>Taglia una roccia fino a ridurla a tre centesimi di millimetro: la luce ci passa attraverso. Tra due filtri
+      polarizzatori, un sasso grigio si accende così. Ogni colore aiuta a riconoscere un minerale.</p>
+    <label>Ruota il campione <input type="range" id="ruota" min="0" max="180" value="20"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#cristallografia">←&nbsp;Cristallografia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geochimica">Geochimica&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geochimica" data-nome="Geochimica">
+  <div class="quadro">
+  <canvas id="carbonio" aria-label="Atomi di carbonio che passano da un vulcano all’aria, al mare, alle rocce e di nuovo al magma."></canvas>
+  <div class="testo">
+    <p class="ramo">Geochimica</p>
+    <h1>Il viaggio di un atomo</h1>
+    <p>Gli atomi non si consumano: cambiano casa. Segui quello rosso, è carbonio. Un giro completo dura centinaia di milioni di anni.</p>
+    <p class="cangia" id="caTesto" aria-live="polite"></p>
+    <div class="comandi"><button class="btn piccolo" id="caBtn">Salta alla prossima tappa</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#petrografia">←&nbsp;Petrografia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#vulcanologia">Vulcanologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="vulcanologia" data-nome="Vulcanologia">
+  <div class="quadro">
+  <canvas id="vulcano" aria-label="Un vulcano in sezione, con la camera magmatica e l’eruzione."></canvas>
+  <div class="testo">
+    <p class="ramo">Vulcanologia</p>
+    <h1>Il carattere dei vulcani</h1>
+    <p id="vTesto"></p>
+    <div class="comandi" role="group" aria-label="Tipo di magma"><button class="btn piccolo" id="vFluido" aria-pressed="true">Magma fluido</button><button class="btn vuoto piccolo" id="vViscoso" aria-pressed="false">Magma viscoso</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geochimica">←&nbsp;Geochimica</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-planetaria">Geologia planetaria&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-planetaria" data-nome="Geologia planetaria">
+  <div class="quadro">
+  <canvas id="crateri" aria-label="La superficie della Luna: toccala per lanciare un asteroide."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia planetaria</p>
+    <h1>Geologi fuori dalla Terra</h1>
+    <p>Sulla Luna non ci sono vento, pioggia né placche: un cratere resta lì per miliardi di anni. Sulla Terra ne conosciamo circa
+      duecento, perché erosione, vulcani e placche hanno cancellato gli altri.</p>
+    <p>Tocca la Luna per colpirla. <b id="cConta" aria-live="polite"></b></p>
+    <button class="btn piccolo" id="asteroide">Lancia un asteroide</button>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#vulcanologia">←&nbsp;Vulcanologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geodinamica">Geodinamica&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geodinamica" data-nome="Geodinamica">
+  <div class="quadro">
+  <canvas id="placche" aria-label="Una placca oceanica nasce da una dorsale e sprofonda sotto un continente."></canvas>
+  <div class="testo">
+    <p class="ramo">Geodinamica</p>
+    <h1>I continenti in viaggio</h1>
+    <p>Al centro dell’oceano il fondale nasce, all’altro capo sprofonda sotto il continente e accende i vulcani. Le placche si
+      spostano di pochi centimetri all’anno, più o meno come crescono le unghie.</p>
+    <p>Le strisce chiare e scure esistono davvero: registrano tutte le volte che il campo magnetico della Terra si è capovolto.</p>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-planetaria">←&nbsp;Geologia planetaria</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#tettonica">Tettonica&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="tettonica" data-nome="Tettonica">
+  <div class="quadro">
+  <canvas id="scontro" aria-label="Due continenti si avvicinano, l’oceano si chiude e nasce una catena di montagne."></canvas>
+  <div class="testo">
+    <p class="ramo">Tettonica</p>
+    <h1>Lo scontro che alza le montagne</h1>
+    <p>Quando un oceano si chiude, i due continenti si scontrano e nessuno dei due vuole affondare. La crosta si accorcia, si impila e sale. Sotto, intanto, cresce una radice profonda.</p>
+    <p>Guarda i fossili marini: partono dal fondo del mare e finiscono in cima. Sull’Everest ci sono davvero.</p>
+    <label>Manda avanti il tempo <input type="range" id="scScorri" min="0" max="100" value="0"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geodinamica">←&nbsp;Geodinamica</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-strutturale">Geologia strutturale&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-strutturale" data-nome="Geologia strutturale">
+  <div class="quadro">
+  <canvas id="pieghe" aria-label="Strati di roccia che si piegano mentre vengono compressi."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia strutturale</p>
+    <h1>Anche la pietra si piega</h1>
+    <p>Gli strati nascono quasi sempre orizzontali. Se due placche li stringono per milioni di anni, in profondità, la roccia si piega
+      senza rompersi. Gli Appennini sono cresciuti così.</p>
+    <label>Stringi gli strati <input type="range" id="pScorri" min="0" max="100" value="35"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#tettonica">←&nbsp;Tettonica</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#sismologia">Sismologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="sismologia" data-nome="Sismologia">
+  <div class="quadro">
+  <canvas id="sisma" aria-label="Una faglia, le onde sismiche e il tracciato di un sismografo."></canvas>
+  <div class="testo">
+    <p class="ramo">Sismologia</p>
+    <h1>Quando la roccia si spezza</h1>
+    <p>La crosta si deforma piano, per secoli, poi cede in pochi secondi. Partono due onde: la P, veloce e leggera, e la S,
+      più lenta e più forte. Dal ritardo tra le due si calcola quanto è lontano il terremoto.</p>
+    <button class="btn piccolo" id="scossa">Fai muovere la faglia</button>
+    <p class="poi"><a class="link" href="../../didattica/terremoti-marche/">Guarda i terremoti veri delle Marche →</a></p>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-strutturale">←&nbsp;Geologia strutturale</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geofisica">Geofisica&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geofisica" data-nome="Geofisica">
+  <div class="quadro">
+  <canvas id="interno" aria-label="La Terra in sezione, attraversata dalle onde di un terremoto."></canvas>
+  <div class="testo">
+    <p class="ramo">Geofisica</p>
+    <h1>Radiografia del pianeta</h1>
+    <p>Nessuno ha mai visto il centro della Terra, ma i terremoti lo attraversano. Le onde S, in rosso, si fermano al nucleo
+      esterno: non passano nei liquidi. Così abbiamo scoperto che là sotto c’è metallo fuso.</p>
+    <p>Tocca un punto della superficie per far partire un terremoto.</p>
+    <button class="btn piccolo" id="ondeBtn">Fai partire le onde</button>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#sismologia">←&nbsp;Sismologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geomorfologia">Geomorfologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geomorfologia" data-nome="Geomorfologia">
+  <div class="quadro">
+  <canvas id="erosione" aria-label="Una montagna scavata dalla pioggia."></canvas>
+  <div class="testo">
+    <p class="ramo">Geomorfologia</p>
+    <h1>Scolpire una montagna</h1>
+    <p>Una goccia sposta un granello. Poi ne arrivano altre, per milioni di anni. Fai piovere e guarda nascere valli, creste e
+      pianure: nessuno le ha disegnate, le trova l’acqua.</p>
+    <div class="comandi"><button class="btn piccolo" id="piove">Fai piovere</button><button class="btn vuoto piccolo" id="monte">Nuova montagna</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geofisica">←&nbsp;Geofisica</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#sedimentologia">Sedimentologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="sedimentologia" data-nome="Sedimentologia">
+  <div class="quadro">
+  <canvas id="sedimenti" aria-label="Granelli di ghiaia, sabbia e argilla che si depositano sul fondo."></canvas>
+  <div class="testo">
+    <p class="ramo">Sedimentologia</p>
+    <h1>Ogni strato è un evento</h1>
+    <p>Una frana sottomarina mescola tutto. Poi i granelli cadono: prima la ghiaia, poi la sabbia, per ultima l’argilla. Chi trova
+      questo ordine in una roccia sa che cosa è successo, e da che parte era l’alto.</p>
+    <button class="btn piccolo" id="frana">Un’altra frana</button>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geomorfologia">←&nbsp;Geomorfologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#idrogeologia">Idrogeologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="idrogeologia" data-nome="Idrogeologia">
+  <div class="quadro">
+  <canvas id="falda" aria-label="Il sottosuolo con la falda, un pozzo e un lago."></canvas>
+  <div class="testo">
+    <p class="ramo">Idrogeologia</p>
+    <h1>Il lago che non si vede</h1>
+    <p>Sottoterra non ci sono laghi nascosti: l’acqua riempie gli spazi tra un granello e l’altro. Si chiama falda, e si muove piano.</p>
+    <p>Pompa dal pozzo e guarda che cosa succede al lago: l’acqua è la stessa.</p>
+    <label>Quanto pompi <input type="range" id="faScorri" min="0" max="100" value="20"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#sedimentologia">←&nbsp;Sedimentologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#carsismo">Carsismo&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="carsismo" data-nome="Carsismo">
+  <div class="quadro">
+  <canvas id="grotta" aria-label="Una grotta con stalattiti e stalagmiti che crescono goccia dopo goccia."></canvas>
+  <div class="testo">
+    <p class="ramo">Carsismo</p>
+    <h1>L’acqua che costruisce</h1>
+    <p>L’acqua scioglie il calcare, lo porta con sé e lo lascia una goccia alla volta. Una stalattite può crescere circa un
+      centimetro ogni cento anni. Quelle di Frasassi, nelle Marche, non hanno mai avuto fretta.</p>
+    <label><span id="gAnni"></span> <input type="range" id="gScorri" min="0" max="100" value="25"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#idrogeologia">←&nbsp;Idrogeologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#glaciologia">Glaciologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="glaciologia" data-nome="Glaciologia">
+  <div class="quadro">
+  <canvas id="ghiacciaio" aria-label="Un ghiacciaio che scende in una valle, avanza e si ritira."></canvas>
+  <div class="testo">
+    <p class="ramo">Glaciologia</p>
+    <h1>Un fiume lentissimo</h1>
+    <p>Il ghiaccio scende sempre, anche quando il ghiacciaio si accorcia: semplicemente fonde più in fretta di quanto arrivi. I sassi che porta restano lì, in mucchi chiamati morene.</p>
+    <label><span id="ghEt">Clima stabile</span> <input type="range" id="ghScorri" min="-3" max="3" value="0"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#carsismo">←&nbsp;Carsismo</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#pedologia">Pedologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="pedologia" data-nome="Pedologia">
+  <div class="quadro">
+  <canvas id="suolo" aria-label="Un suolo che si forma sopra la roccia, con piante e radici."></canvas>
+  <div class="testo">
+    <p class="ramo">Pedologia</p>
+    <h1>Come nasce la terra</h1>
+    <p>La terra sotto i piedi non c’è sempre stata. Pioggia, gelo, radici e vermi sbriciolano la roccia, e strato dopo strato si forma il suolo. Ci vogliono migliaia di anni, per perderlo basta poco.</p>
+    <label><span id="suEt"></span> <input type="range" id="suScorri" min="0" max="100" value="67"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#glaciologia">←&nbsp;Glaciologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-marina">Geologia marina&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-marina" data-nome="Geologia marina">
+  <div class="quadro">
+  <canvas id="fondale" aria-label="Una nave misura il fondale con il sonar e ne disegna la mappa."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia marina</p>
+    <h1>Disegnare il buio</h1>
+    <p>Sul fondo degli oceani la luce non arriva. Le navi mandano giù un suono e misurano quanto ci mette a tornare: più tarda, più è profondo.</p>
+    <p>Passata dopo passata compaiono dorsali, vulcani sommersi e canyon. Il fondale è inventato, il metodo è quello vero.</p>
+    <div class="comandi"><button class="btn piccolo" id="foBtn">Esplora un altro mare</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#pedologia">←&nbsp;Pedologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#stratigrafia">Stratigrafia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="stratigrafia" data-nome="Stratigrafia">
+  <div class="quadro">
+  <canvas id="tempo" aria-label="La storia della Terra avvolta in una spirale, come un’ammonite."></canvas>
+  <div class="testo">
+    <p class="ramo">Stratigrafia</p>
+    <h1>Tutta la Terra in un anno</h1>
+    <p>Quattro miliardi e mezzo di anni, avvolti come il guscio di un’ammonite e ridotti a un solo anno di calendario.</p>
+    <div class="data" aria-live="polite"><b id="tData"></b><span id="tCosa"></span></div>
+    <label>Scorri il tempo <input type="range" id="tScorri" min="0" max="8" value="0"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-marina">←&nbsp;Geologia marina</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#paleontologia">Paleontologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="paleontologia" data-nome="Paleontologia">
+  <div class="quadro">
+  <canvas id="scavofossile" aria-label="Una roccia da spazzolare per scoprire il fossile nascosto."></canvas>
+  <div class="testo">
+    <p class="ramo">Paleontologia</p>
+    <h1>Spazzola piano</h1>
+    <p class="cangia" id="fsTesto" aria-live="polite"></p>
+    <p>Un fossile si libera un granello alla volta, con pennelli e aghi. Serve pazienza: sotto potrebbe esserci un animale che nessuno ha mai visto.</p>
+    <div class="comandi"><button class="btn piccolo" id="fsAuto">Spazzola tu</button><button class="btn vuoto piccolo" id="fsAltro">Un’altra roccia</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#stratigrafia">←&nbsp;Stratigrafia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#micropaleontologia">Micropaleontologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="micropaleontologia" data-nome="Micropaleontologia">
+  <div class="quadro">
+  <canvas id="micro" aria-label="Un pizzico di sabbia al microscopio: tra i granelli ci sono gusci minuscoli."></canvas>
+  <div class="testo">
+    <p class="ramo">Micropaleontologia</p>
+    <h1>Una spiaggia di gusci</h1>
+    <p>In un pizzico di fango marino possono esserci migliaia di gusci. Li costruiscono esseri fatti di una sola cellula, e ogni epoca ha i suoi: per questo servono a datare le rocce, anche quelle dei pozzi. Le misure tra un guscio e l’altro sono indicative.</p>
+    <label>Ingrandisci <input type="range" id="miScorri" min="0" max="100" value="15"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#paleontologia">←&nbsp;Paleontologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geocronologia">Geocronologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geocronologia" data-nome="Geocronologia">
+  <div class="quadro">
+  <canvas id="orologio" aria-label="Atomi radioattivi che si trasformano uno dopo l’altro, con la curva che li conta."></canvas>
+  <div class="testo">
+    <p class="ramo">Geocronologia</p>
+    <h1>Un orologio fatto di atomi</h1>
+    <div class="data" id="orTesto" aria-live="polite"></div>
+    <p>Nessuno sa quale atomo cambierà adesso. Ma in un certo tempo ne cambia sempre la metà: basta contare quelli rimasti.</p>
+    <label>Fai passare il tempo <input type="range" id="orScorri" min="0" max="60" value="10"></label>
+    <div class="comandi"><button class="btn piccolo" id="or0" aria-pressed="true">Uranio</button><button class="btn vuoto piccolo" id="or1" aria-pressed="false">Potassio</button><button class="btn vuoto piccolo" id="or2" aria-pressed="false">Carbonio 14</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#micropaleontologia">←&nbsp;Micropaleontologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#paleoclimatologia">Paleoclimatologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="paleoclimatologia" data-nome="Paleoclimatologia">
+  <div class="quadro">
+  <canvas id="glaciazioni" aria-label="Un paesaggio che passa da periodi freddi a periodi caldi, con la curva delle temperature."></canvas>
+  <div class="testo">
+    <p class="ramo">Paleoclimatologia</p>
+    <h1>Il respiro dei ghiacci</h1>
+    <p>Nel ghiaccio dell’Antartide sono rimaste bolle d’aria di 800.000 anni fa. Dicono che il clima è passato molte volte dal freddo al caldo.</p>
+    <p>In quelle bolle l’anidride carbonica non supera mai 300 parti per milione. Oggi siamo oltre 420.</p>
+    <label>Viaggia nel tempo <input type="range" id="glScorri" min="0" max="800" value="780"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geocronologia">←&nbsp;Geocronologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#paleogeografia">Paleogeografia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="paleogeografia" data-nome="Paleogeografia">
+  <div class="quadro">
+  <canvas id="pangea" aria-label="Un globo con i continenti che si spostano negli ultimi 300 milioni di anni."></canvas>
+  <div class="testo">
+    <p class="ramo">Paleogeografia</p>
+    <h1>Quando l’America toccava l’Africa</h1>
+    <p class="cangia" id="paTesto" aria-live="polite"></p>
+    <p>Qui i continenti seguono una ricostruzione scientifica vera. Le coste disegnate sono quelle di oggi, per riconoscerle: allora erano diverse. Gira il globo con il dito.</p>
+    <label>Da 300 milioni di anni fa a oggi <input type="range" id="paScorri" min="0" max="300" value="50"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#paleoclimatologia">←&nbsp;Paleoclimatologia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#rilevamento-geologico">Rilevamento geologico&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="rilevamento-geologico" data-nome="Rilevamento geologico">
+  <div class="quadro">
+  <canvas id="giacitura" aria-label="Una valle che taglia strati inclinati: in superficie disegnano una V."></canvas>
+  <div class="testo">
+    <p class="ramo">Rilevamento geologico</p>
+    <h1>Leggere gli strati in una valle</h1>
+    <p>Il geologo cammina, misura quanto pendono gli strati e li segna sulla carta. Dove una valle li taglia, disegnano una V: dalla forma si capisce come continuano sottoterra.</p>
+    <p>Cambia la pendenza e guarda come gira la V.</p>
+    <label>Inclina gli strati <input type="range" id="giScorri" min="0" max="90" value="35"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#paleogeografia">←&nbsp;Paleogeografia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#gis-e-telerilevamento">GIS e telerilevamento&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="gis-e-telerilevamento" data-nome="GIS e telerilevamento">
+  <div class="quadro">
+  <canvas id="strati" aria-label="Quattro mappe dello stesso posto che si sovrappongono."></canvas>
+  <div class="testo">
+    <p class="ramo">GIS e telerilevamento</p>
+    <h1>Una mappa sopra l’altra</h1>
+    <p>Il rilievo da solo non dice chi è in pericolo, e nemmeno la carta delle rocce. Mettili uno sopra l’altro, aggiungi fiumi e case, e la risposta appare da sé.</p>
+    <p>Il paese è inventato: in rosso le case vicine al fiume o su argille ripide.</p>
+    <label>Sovrapponi gli strati <input type="range" id="stScorri" min="0" max="100" value="0"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#rilevamento-geologico">←&nbsp;Rilevamento geologico</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-applicata">Geologia applicata&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-applicata" data-nome="Geologia applicata">
+  <div class="quadro">
+  <canvas id="versante" aria-label="Un versante con una casa ai piedi: pioggia e pendenza possono farlo franare."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia applicata</p>
+    <h1>Quanto regge un versante?</h1>
+    <p>L’acqua entra nel terreno e spinge i granelli lontano l’uno dall’altro: l’attrito cala. Sotto 1, il numero della sicurezza dice che il versante si muove.</p>
+    <label>Pendenza <input type="range" id="vePend" min="12" max="42" value="28"></label>
+    <label>Pioggia nel terreno <input type="range" id="veAcqua" min="0" max="100" value="10"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#gis-e-telerilevamento">←&nbsp;GIS e telerilevamento</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-ambientale">Geologia ambientale&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-ambientale" data-nome="Geologia ambientale">
+  <div class="quadro">
+  <canvas id="inquina" aria-label="Una mappa con tre fabbriche: scavando pozzetti si trova chi inquina la falda."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia ambientale</p>
+    <h1>Chi ha inquinato la falda?</h1>
+    <p>Una delle tre fabbriche perde, ma in superficie non si vede niente. Scava pozzetti sulla mappa e segui la traccia: le frecce dicono dove scorre l’acqua sotterranea.</p>
+    <div class="comandi"><button class="btn vuoto piccolo" id="inCaso">Scava a caso</button></div>
+    <p class="poi"><b>È stata la fabbrica…</b></p>
+    <div class="comandi"><button class="btn piccolo" id="in0">A</button><button class="btn piccolo" id="in1">B</button><button class="btn piccolo" id="in2">C</button><button class="btn vuoto piccolo" id="inNuovo">Nuovo caso</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-applicata">←&nbsp;Geologia applicata</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#giacimenti-minerari">Giacimenti minerari&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="giacimenti-minerari" data-nome="Giacimenti minerari">
+  <div class="quadro">
+  <canvas id="telefono" aria-label="Un telefono aperto, con i metalli che contiene e i minerali da cui vengono."></canvas>
+  <div class="testo">
+    <p class="ramo">Giacimenti minerari</p>
+    <h1>La miniera che hai in tasca</h1>
+    <p>In un telefono ci sono decine di elementi chimici, e quasi tutti cominciano da un minerale in una roccia. Qualcuno ha dovuto trovarla.</p>
+    <p class="cangia" id="teTesto" aria-live="polite"></p>
+    <div class="comandi"><button class="btn piccolo" id="teBtn">Un altro metallo</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-ambientale">←&nbsp;Geologia ambientale</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geologia-del-petrolio">Geologia del petrolio&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geologia-del-petrolio" data-nome="Geologia del petrolio">
+  <div class="quadro">
+  <canvas id="trappola" aria-label="Strati piegati a cupola, dove gas e petrolio restano intrappolati: toccali per perforare."></canvas>
+  <div class="testo">
+    <p class="ramo">Geologia del petrolio</p>
+    <h1>Trova la trappola</h1>
+    <p>Gas e petrolio sono più leggeri dell’acqua e salgono tra i granelli dell’arenaria. Si fermano solo dove l’argilla fa da coperchio. Ma non tutte le cupole sono piene.</p>
+    <p class="cangia" id="trTesto" aria-live="polite"></p>
+    <div class="comandi"><button class="btn piccolo" id="trFora">Perfora a caso</button><button class="btn vuoto piccolo" id="trSvela">Mostra tutto</button><button class="btn vuoto piccolo" id="trNuovo">Nuovo campo</button></div>
+    <p class="poi"><a class="link" href="../#mestiere">Il mio lavoro sui pozzi →</a></p>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#giacimenti-minerari">←&nbsp;Giacimenti minerari</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geotermia">Geotermia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geotermia" data-nome="Geotermia">
+  <div class="quadro">
+  <canvas id="calore" aria-label="Due pozzi: scende acqua fredda, risale calda e fa girare una turbina."></canvas>
+  <div class="testo">
+    <p class="ramo">Geotermia</p>
+    <h1>Accendere la luce con la Terra</h1>
+    <p class="cangia" id="coTesto" aria-live="polite"></p>
+    <p>Scendendo fa più caldo ovunque, di solito circa 30 gradi ogni chilometro. Dove il magma è vicino si sale molto di più: a Larderello, in Toscana, si fa elettricità così da oltre un secolo.</p>
+    <label>Profondità <input type="range" id="coScorri" min="2" max="40" value="20"></label>
+    <div class="comandi"><button class="btn piccolo" id="co0" aria-pressed="true">Zona normale</button><button class="btn vuoto piccolo" id="co1" aria-pressed="false">Zona calda</button></div>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geologia-del-petrolio">←&nbsp;Geologia del petrolio</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#geoarcheologia">Geoarcheologia&nbsp;→</a></nav>
+</section>
+
+<section class="tavola" id="geoarcheologia" data-nome="Geoarcheologia">
+  <div class="quadro">
+  <canvas id="scavoarcheo" aria-label="Uno scavo archeologico che attraversa sette strati, da oggi al Neolitico."></canvas>
+  <div class="testo">
+    <p class="ramo">Geoarcheologia</p>
+    <h1>Ogni strato, qualcuno</h1>
+    <p>L’archeologo studia gli oggetti, il geologo la terra che li copre. Insieme ricostruiscono che cosa è successo, anche quando nessuno l’ha scritto.</p>
+    <p class="cangia" id="arTesto" aria-live="polite"></p>
+    <label>Scava <input type="range" id="arScorri" min="0" max="100" value="5"></label>
+  </div>
+  </div>
+  <nav class="giro" aria-label="Altre discipline"><a class="prima" href="#geotermia">←&nbsp;Geotermia</a><a class="tutte" href="#">Tutte le discipline</a><a class="dopo" href="#mineralogia">Mineralogia&nbsp;→</a></nav>
+</section>
+</main>
+<footer>
+  <p>Le tavole sono illustrazioni didattiche semplificate: dove non è scritto altrimenti, luoghi e dati sono inventati.</p>
+  <p><b>Paleogeografia.</b> Ricostruzione: Merdith e altri (2021), <a href="https://doi.org/10.1016/j.earscirev.2020.103477">Extending full-plate tectonic models into deep time</a>, dal <a href="https://gws.gplates.org/">GPlates Web Service</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>; coste semplificate da datigrezzi.</p>
+  <p><a href="../">Geologia</a> · <a href="../../">datigrezzi.it</a></p>
+</footer>
+<script src="continenti.js" defer></script>
+<script src="discipline.js" defer></script>
+</body>
+</html>
