@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://datigrezzi.it/geologia/iblei/">
+<title>I fiumi degli Iblei e la terra che si muove · datigrezzi</title>
+<meta name="description" content="Tesi di laurea in Scienze geologiche, Catania 2009: 1.436 aste fluviali degli Iblei, disegnate a mano in un GIS per leggere le deformazioni attive. Mappa interattiva, ricalcolo del 2026 e strumenti liberi per QGIS.">
+<link rel="icon" href="risorse/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="risorse/leaflet.css">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(risorse/Poppins-Bold.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;src:url(risorse/Poppins-Medium.woff2) format('woff2')}
+:root{--ink:#16303B;--ink2:#40565f;--pet:#17605C;--ros:#B93A28;--avo:#F4F0E6;--car:#FBF9F3;--lin:#DDD5C3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--car);color:var(--ink);font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.2;text-wrap:balance}
+a{color:var(--pet)}
+:focus-visible{outline:3px solid var(--ros);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--lin);font-family:Poppins,sans-serif;font-weight:500}
+header img{height:34px;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.testa{padding-top:44px;padding-bottom:26px}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px;max-width:18ch}
+.testa p{font-size:21px;max-width:62ch;margin:0 0 12px}
+section{padding:34px 0}
+h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 10px}
+section>.w>p{max-width:68ch}
+.nota{font-size:16px;color:var(--ink2)}
+.modi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+button{font:500 17px/1.2 Poppins,sans-serif;min-height:48px;padding:8px 16px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pet);color:#fff}
+.mappa{display:grid;grid-template-columns:1fr 320px;border:1px solid var(--lin);border-radius:10px;overflow:hidden;background:#fff}
+#map{height:640px;background:#D5E1E3;font:inherit}
+.lato{padding:18px;border-left:1px solid var(--lin);overflow:auto;max-height:640px}
+.lato h3{margin:0 0 6px;font-size:21px}.lato p{margin:0 0 12px;font-size:17px;line-height:1.45}
+.leg{list-style:none;padding:0;margin:0 0 14px;font-size:17px}.leg li{display:flex;align-items:center;gap:10px;margin:5px 0}
+.leg i{flex:none;width:30px;border-radius:3px}
+.lato label{display:flex;gap:10px;align-items:center;min-height:42px;font-size:17px;cursor:pointer}.lato input{width:22px;height:22px;accent-color:var(--pet)}
+.q{display:inline-block;width:26px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}.q.f{height:0;border-top:3px solid #111;border-radius:0;vertical-align:5px}
+.info{border-top:1px solid var(--lin);margin-top:10px;padding-top:12px;font-size:17px}.info b{font-family:Poppins,sans-serif}
+.leaflet-tooltip{font-size:16px;color:var(--ink)}.citta{font:500 15px Poppins,sans-serif;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;transform:translate(-50%,-50%);display:inline-block}
+.leaflet-control-attribution{font-size:13px}
+.graf{background:#fff;border:1px solid var(--lin);border-radius:10px;padding:16px;margin-top:12px}
+.graf svg{display:block;width:100%;height:auto;touch-action:pan-y}.graf h3{font-size:19px;margin:0 0 4px}.graf text{font-size:15px;fill:var(--ink2)}
+.lett{min-height:28px;font-size:17px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.rose{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.rose figure{margin:0;background:#fff;border:1px solid var(--lin);border-radius:10px;padding:12px;text-align:center}.rose figcaption{font-size:16px;line-height:1.35}.rose b{font-family:Poppins,sans-serif;font-size:18px}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:18px;background:#fff}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--lin)}thead th{font-family:Poppins,sans-serif;font-weight:500;color:var(--ink2);font-size:16px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.figure{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start;margin:18px 0}.figure figure{margin:0;background:#fff;border:1px solid var(--lin);border-radius:10px;padding:12px}.figure img{width:100%;height:auto;display:block}.figure figcaption{font-size:16px;line-height:1.4;margin-top:10px}
+.figure.pari{grid-template-columns:1fr 1fr}.scena{position:relative;margin:-16px -16px 0;border-radius:10px 10px 0 0;overflow:hidden;background:#DDE8EA}#blo{display:block;width:100%;height:min(74vh,680px);touch-action:pan-y;cursor:grab}#blo:active{cursor:grabbing}#blo:focus-visible{outline-offset:-4px}.scena img{display:block;width:100%}#nomi{position:absolute;inset:0;pointer-events:none;overflow:hidden}#nomi span{position:absolute;left:0;top:0;font:500 16px Poppins,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 4px #fff,0 0 7px #fff;transition:opacity .3s}#nomi span.v{color:#8F1F12}#nomi span.c{font-weight:700;color:var(--ink2)}
+.anno{position:absolute;left:18px;top:12px;margin:0;font:700 clamp(24px,4vw,38px)/1.2 Poppins,sans-serif;text-shadow:0 0 8px #fff,0 0 8px #fff;pointer-events:none;font-variant-numeric:tabular-nums}.evo .lett{font-size:19px;min-height:58px;margin-top:12px}.conta{display:flex;flex-wrap:wrap;gap:8px 40px;margin:6px 0 12px}.conta b{font:700 30px Poppins,sans-serif;color:#8F1F12;display:block;font-variant-numeric:tabular-nums}.conta span{font-size:17px}.chiave label{display:flex;align-items:center;min-height:42px;cursor:pointer}.chiave li{display:flex;align-items:center}.chiave input{width:22px;height:22px;accent-color:var(--pet);margin-right:10px}.comandi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:10px 0}.comandi label{display:flex;align-items:center;gap:12px;font-size:17px;flex:1 1 260px;min-height:48px}.comandi input{flex:1;min-width:90px;max-width:420px;height:32px;accent-color:var(--pet)}
+.chiave{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:17px}.chiave i,.eta i{display:inline-block;width:22px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}.chiave i.tr{height:0;border-top:3px dashed var(--ink);border-radius:0;vertical-align:5px}.eta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:8px 40px}
+.due li{margin:0 0 10px}
+.scar{display:inline-block;background:var(--pet);color:#fff;text-decoration:none;font:500 18px Poppins,sans-serif;padding:14px 22px;border-radius:8px;margin:6px 10px 6px 0}
+.scar.b{background:#fff;color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet)}
+.alt{background:var(--avo)}
+summary{cursor:pointer;min-height:44px;font-family:Poppins,sans-serif;font-weight:500;color:var(--pet);padding:8px 0}
+footer{border-top:1px solid var(--lin);padding:24px 0 50px;font-size:16px;color:var(--ink2)}
+@media(max-width:600px){table:not(.num),table:not(.num) :is(tbody,tr,td){display:block}table:not(.num) thead{display:none}table:not(.num) tr{border-bottom:1px solid var(--lin);padding:12px 14px}table:not(.num) td{border:0;padding:3px 0}table:not(.num) td:first-child{font-family:Poppins,sans-serif;font-weight:500}}
+@media(max-width:860px){.figure,.figure.pari{grid-template-columns:1fr}.mappa{grid-template-columns:1fr}.lato{border-left:0;border-top:1px solid var(--lin);max-height:none}#blo{height:50vh;min-height:360px}#map{height:62vh;min-height:360px}.testa{padding-top:28px;padding-bottom:12px}th,td{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a href="https://datigrezzi.it/" aria-label="datigrezzi, pagina iniziale"><img src="risorse/simbolo.svg" alt=""></a><span>datigrezzi · <a href="https://datigrezzi.it/geologia/">geologia</a></span></header>
+<main>
+<div class="w testa">
+<h1>I fiumi degli Iblei e la terra che si muove</h1>
+<p>Nella Sicilia sud-orientale i fiumi hanno scavato canyon profondi in un altopiano quasi piatto. Quelle valli registrano i movimenti lenti della crosta: dove la terra si solleva, l'acqua incide.</p>
+<p>La mia tesi di laurea, a Catania, provava a leggerli con un GIS: 1.436 aste fluviali disegnate una per una, su 840 km² tra l'Anapo e Noto. Nel 2026 ho recuperato quel GIS da un vecchio disco e ho rifatto i conti con dati che allora non c'erano.</p>
+</div>
+
+<section style="padding-top:0"><div class="w">
+<div class="modi" id="modi" role="group" aria-label="Cosa mostrare sulla mappa"></div>
+<div class="mappa"><div id="map" aria-label="Mappa degli Iblei"></div>
+<div class="lato"><h3 id="mt"></h3><p id="md"></p><div id="anno" class="modi" role="group" aria-label="Quale calcolo" hidden></div><ul class="leg" id="leg"></ul>
+<label id="lfa" hidden><input type="checkbox" id="cfa" checked><span><i class="q f"></i>Faglie (ISPRA)<br><small>Tratteggiate se incerte. A ovest e a sud il rilievo ufficiale manca ancora.</small></span></label><label id="lte"><input type="checkbox" id="cte"><span><i class="q" style="background:#8FB07F"></i>Terrazzi marini<br><i class="q" style="background:#E0B25F"></i>Conoidi</span></label>
+<div class="info" id="info" aria-live="polite">Tocca un fiume per leggere i suoi numeri.</div></div></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>Scendere lungo un fiume</h2>
+<p>Un fiume che ha avuto tempo scende ripido all'inizio e sempre più dolce verso il mare. Una gobba nel profilo è un segnale: lì qualcosa disturba il fiume, una faglia, una roccia dura o un sollevamento recente.</p>
+<div class="modi" id="fiumi" role="group" aria-label="Scegli il fiume"></div>
+<div class="graf"><h3>Quota (metri)</h3><svg id="g1" viewBox="0 0 1000 300" role="img"></svg><h3 style="margin-top:14px">Ripidità normalizzata</h3><p class="nota" style="margin:0">La pendenza del fiume, corretta per la quantità di territorio che raccoglie: così si confrontano un ruscello e un fiume grande.</p><svg id="g2" viewBox="0 0 1000 220" role="img"></svg><p class="lett" id="lett" aria-live="off"></p></div>
+<p id="fd"></p>
+<p class="nota">Quote ricavate dalle isoipse della Carta Tecnica Regionale già presenti nel GIS del 2009. Nei canyon stretti sono più affidabili del modello del terreno, che al Cassibile disegnava un salto di 100 metri inesistente.</p>
+<details><summary>I numeri dei bacini in tabella</summary><div class="tab"><table class="num" id="tb"></table></div>
+<p class="nota">Asimmetria: percentuale del bacino a destra del fiume, guardando a valle; 50 vuol dire simmetrico. Integrale ipsometrico: alto se il paesaggio è ancora poco eroso.</p></details>
+</div></section>
+
+<section class="alt" id="tilt"><div class="w">
+<h2>L'altopiano si è inclinato?</h2>
+<p>La tesi si chiudeva con un'ipotesi: tutto il settore orientale ibleo si sta inclinando, e i fiumi seguono quella pendenza. Il disegno del 2009 la applicava all'alto Anapo.</p>
+<div class="graf evo" id="bloc"><div class="scena"><canvas id="blo" tabindex="0" role="img" aria-label="Modello 3D degli Iblei negli ultimi 850 mila anni: l'altopiano emerge dal mare, sale di più a nord, e i fiumi scavano i canyon dalla foce verso l'interno."></canvas><div id="nomi" aria-hidden="true"></div><p class="anno" id="ba"></p></div>
+<p class="lett" id="bl"></p>
+<div class="comandi"><button id="bb">Ferma</button><label>850 mila anni fa <input type="range" id="bt" min="0" max="1000" value="0" aria-label="Il tempo, da 850 mila anni fa a oggi"> oggi</label></div>
+<div class="modi" id="bv" role="group" aria-label="Da dove guardare"><button data-v="tutto" aria-pressed="true">Tutto l'altopiano</button><button data-v="cava" aria-pressed="false">Cava Grande</button><button data-v="anapo" aria-pressed="false">Pantalica</button></div>
+<div class="conta"><div><b id="c1">0 m</b><span>scavati alla Cava Grande del Cassibile</span></div><div><b id="c2">0 m</b><span>scavati dall'Anapo a Pantalica</span></div></div>
+<ul class="chiave"><li><i style="background:#C8402A"></i>Dove il fiume sta scavando</li><li><label><input type="checkbox" id="bz" checked><i style="background:#E98A3C"></i>Terrazzi marini</label></li><li><i style="background:#2B7192"></i>Fiumi</li></ul>
+<p class="nota" style="margin:8px 0 0">Trascina per girare il modello. Le altezze sono ingrandite 5 volte.</p>
+<details><summary>Come è fatta questa ricostruzione</summary><p class="nota">Il punto d'arrivo è il rilievo di oggi. L'altopiano di partenza si ottiene riempiendo le valli fino alla quota dei dossi vicini. La velocità di sollevamento viene dai terrazzi misurati da Bianca e altri (1999): circa 0,35 millimetri l'anno ad Avola, 0,5 a Floridia, 0,7 ad Augusta. L'erosione parte dalla foce e risale: corre di più nei fiumi che raccolgono più acqua.</p>
+<p class="nota">Un controllo: riportando indietro nel tempo i terrazzi della tesi che hanno un'età, il modello li rimette a una ventina di metri dal livello del mare quando si sono formati.</p>
+<p class="nota">È una ricostruzione semplificata. Il sollevamento è costante, il mare resta fermo (in realtà oscillava di oltre 100 metri), le faglie non si muovono, e i tempi dello scavo sono ipotetici. L'inizio, 850 mila anni fa, è l'età dei terrazzi più antichi secondo Catalano e altri (2008).</p></details></div>
+<div class="figure pari"><figure><a href="dati/geologia-ispra.webp"><img src="dati/geologia-ispra.webp" width="1157" height="933" loading="lazy" alt="Carta geologica dell'area: calcari su quasi tutto l'altopiano, rocce vulcaniche a nord-ovest, depositi più recenti verso la costa"></a><figcaption>Le rocce dell'area. In beige il calcare dell'altopiano, in rosso i vulcani antichi, in giallo e azzurro i depositi più recenti. La legenda completa è nella mappa in alto, alla voce Geologia.</figcaption></figure><figure><a href="dati/terrazzi.webp"><img src="dati/terrazzi.webp" width="1238" height="1013" loading="lazy" alt="Mappa dei 134 terrazzi marini disegnati per la tesi, colorati per età"></a><figcaption>I 134 terrazzi marini disegnati per la tesi. Età in migliaia di anni:<span class="eta"><span><i style="background:#F3CF92"></i>60</span><span><i style="background:#E9AE5C"></i>80</span><span><i style="background:#DA8536"></i>100</span><span><i style="background:#BE5B24"></i>125</span><span><i style="background:#8F351A"></i>180</span><span><i style="background:#4E1609"></i>450</span><span><i style="background:#7FA08A"></i>senza età</span></span></figcaption></figure></div>
+<h3>La prova più forte: i terrazzi marini</h3>
+<p>Un terrazzo marino nasce piatto, al livello del mare. Se oggi lo stesso terrazzo è più alto a nord che a sud, il terreno si è inclinato. Bianca e altri (1999) hanno misurato gli stessi terrazzi in tre zone, da nord a sud: Augusta, Belvedere e Floridia.</p>
+<div class="graf"><h3>Quota dello stesso terrazzo (metri)</h3><svg id="g4" role="img"></svg><p class="nota" style="margin:4px 0 0">In basso l'età, in migliaia di anni.</p><p class="lett" id="lett4"></p></div>
+<p style="margin-top:16px">Il dislivello tra Augusta e Floridia cresce con l'età: 7 metri in 60 mila anni, 55 metri in 240 mila. Significa che il lato nord si è alzato più in fretta, e che l'inclinazione è cresciuta nel tempo. È il movimento che si vede nel modello qui sopra.</p>
+<h3>La pendenza dell'altopiano</h3>
+<p>Ogni punto è la quota massima di un quadrato di 2 km, seguendo l'altopiano da ovest-nord-ovest a est-sud-est.</p>
+<div class="graf"><h3>Quota (metri)</h3><svg id="g3" role="img"></svg><p class="lett" id="lett3"></p></div>
+<div class="tab" style="margin-top:20px"><table><thead><tr><th>Indizio</th><th>Che cosa dice</th><th>A favore?</th></tr></thead><tbody>
+<tr><td>Terrazzi fino a 240 mila anni</td><td>Lo stesso terrazzo è sempre più alto verso nord, e il divario cresce con l'età.</td><td><b>Sì</b></td></tr>
+<tr><td>Superficie dell'altopiano</td><td>Scende verso est-sud-est (105°) di 23 metri per chilometro, circa 1,3 gradi. Una superficie in pendenza però può anche essere nata così.</td><td><b>Compatibile</b></td></tr>
+<tr><td>Direzione dei fiumi</td><td>Media 115°: quasi la stessa. I fiumi seguono la pendenza generale, come diceva la tesi.</td><td><b>Compatibile</b></td></tr>
+<tr><td>Asimmetria dei bacini</td><td>In 171 piccoli bacini non c'è un lato che prevale. Nell'alto Anapo prevale di poco il lato nord, come nel disegno del 2009, ma potrebbe essere un caso.</td><td><b>Non decide</b></td></tr>
+<tr><td>Terrazzi più antichi, circa 450 mila anni</td><td>Stanno a quote molto diverse anche a pochi chilometri tra loro: probabilmente sono gradini di età differenti, e vicino ad Avola la faglia li ha piegati.</td><td><b>Non decide</b></td></tr>
+<tr><td>Altri studi</td><td>Catalano, Romagnoli e Tortorici (2008) descrivono un'inclinazione imponente della superficie tra Augusta e Noto. Meschis e altri (2020) trovano un sollevamento che aumenta da sud a nord. Viger e altri (2024) misurano sul rilievo circa 1° verso est.</td><td><b>Sì</b></td></tr>
+</tbody></table></div>
+<p style="margin-top:18px"><b>L'ipotesi ne esce rafforzata.</b> Che il settore si sia inclinato lo indicano dati indipendenti dai fiumi. Il verso è la parte aperta: i terrazzi dicono che si alza il nord, il rilievo pende verso est. Possono essere due movimenti insieme. Resta aperta anche la causa: la tesi pensava alla spinta tra Africa ed Europa, Viger e altri a una flessione della crosta legata al settore ionico.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Da che parte va l'acqua</h2>
+<p>Ogni spicchio mostra quanti chilometri di fiume scorrono in quella direzione. Quasi tutto punta tra est e sud-est, la pendenza generale dell'altopiano. I fiumi di terzo ordine piegano di più verso est.</p>
+<p class="nota">Nel 2009 l'analisi era sugli ordini 1, 2 e 3: 903 km, circa l'86% della loro lunghezza. Le aste di ordine 4 e 5 non sono comprese.</p>
+<div class="rose" id="rose"></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>Diciassette anni dopo: cosa regge e cosa cambia</h2>
+<div class="tab"><table>
+<thead><tr><th>Nel 2009</th><th>Con i dati di oggi</th></tr></thead><tbody>
+<tr><td>1.436 aste disegnate a mano, 1.263 km di fiumi.</td><td>Un calcolo automatico dal terreno, con soglia di 0,2 km², ne trova <b>1.260 km</b>. Circa quattro quinti del tracciato a mano cadono entro 100 metri da quello automatico.</td></tr>
+<tr><td>L'energia del rilievo mostra due zone anomale: l'alto Anapo e la scarpata di Avola.</td><td><b>Confermato.</b> La correlazione tra le due carte è 0,90. I valori di oggi sono più alti, di 14 metri come mediana, perché i punti quotati di allora perdevano cime e fondovalle.</td></tr>
+<tr><td>Il Cassibile ha il profilo convesso, diverso dagli altri fiumi.</td><td><b>Confermato, e ora misurato.</b> Dividendo il fiume in tre parti, la ripidità normalizzata cresce verso valle: 23, 45, 92. In un fiume in equilibrio resterebbe più o meno costante.</td></tr>
+<tr><td>L'alto Anapo è fortemente asimmetrico, come se il blocco si fosse inclinato.</td><td><b>Più debole di quanto sembrava a occhio.</b> L'asimmetria va da 40 in testata a 45-53 nell'insieme, dove 50 vuol dire simmetrico. Questo indizio non basta, ma altri sostengono l'inclinazione: <a href="#tilt">ecco quali</a>.</td></tr>
+<tr><td>Pendenze delle aste fino al 108%.</td><td><b>Corretto.</b> La formula di allora usava la tangente del rapporto. Il massimo vero è 83%. Cambiano di oltre un punto 232 aste ripide, non le zone anomale.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section><div class="w">
+<h2>Gli strumenti, liberi e per QGIS</h2>
+<p>Le procedure della tesi funzionavano solo dentro un programma a pagamento. Ora sono un plugin per QGIS, che è gratuito, e si possono usare in qualsiasi zona: bastano un modello del terreno e, per alcune, le linee dei fiumi.</p>
+<div class="due"><div><h3>Le procedure del 2009</h3><ul><li><b>Energia del rilievo</b> e direzione di massima pendenza</li><li><b>Quote e pendenza</b> delle aste</li><li><b>Direzioni</b> e diagrammi a rosa, con il criterio di Chauvenet</li><li><b>Profondità d'incisione</b> con transetti perpendicolari</li><li><b>Pendenza locale</b> a dislivello costante</li></ul></div>
+<div><h3>Quelle nuove</h3><ul><li><b>Reticolo automatico</b>: fiumi e ordini gerarchici dal solo terreno</li><li><b>Ripidità normalizzata</b> (ksn) di ogni tratto</li><li><b>Asimmetria e integrale ipsometrico</b> dei bacini</li></ul></div></div>
+<p><a class="scar" href="morfotettonica.zip" download>Scarica il plugin</a><a class="scar b" href="tesi.pdf">Leggi la tesi (PDF, 22 MB)</a></p>
+<p class="nota">Nel PDF mancano sei figure di altri autori o basate su dati di altri: lo schema geologico (Illustrazione 2), la carta geologica (4) e quelle con le faglie (3, 15, 16 e 17). Al loro posto c'è un riquadro che lo spiega. Nell'Illustrazione 1 la foto satellitare è nuova: contiene dati Copernicus Sentinel modificati (2026). Tutto il resto è come nel 2009.</p>
+<p class="nota">In QGIS: Plugin, Gestisci e installa plugin, Installa da ZIP. Gli strumenti compaiono nella cassetta degli strumenti, sotto Morfotettonica. Licenza GPL-3.0.</p>
+</div></section>
+</main>
+<footer><div class="w">
+<h2 style="font-size:22px;color:var(--ink)" id="fonti">Fonti e licenze</h2>
+<p><b>Tesi.</b> A. A. Petralia, <i>Deformazioni attive e reticolo idrografico: progettazione di un G.I.S. dedicato sul settore centro-orientale ibleo</i>, Università di Catania, anno accademico 2007-2008, relatore Stefano Catalano.</p>
+<p><b>Terreno.</b> Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, INGV, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. Riproiettato e ombreggiato.</p>
+<p><b>Fiumi.</b> Digitalizzati sulla <a href="https://www.sitr.regione.sicilia.it/cartografia/carta-tecnica-regionale/">Carta Tecnica Regionale</a> della Regione Siciliana, oggi distribuita con licenza CC BY 4.0.</p>
+<p><b>Terrazzi marini.</b> Disegnati dall'autore per la tesi. Età da Bianca M., Monaco C., Tortorici L., Cernobori L. (1999), <a href="https://doi.org/10.1046/j.1365-246x.1999.00942.x">Geophysical Journal International 139, 370-394</a>; da lì vengono anche le quote di Augusta, Belvedere e Floridia (tabella 1).</p>
+<p id="ffa" hidden><b>Faglie.</b> Servizio Geologico d'Italia, ISPRA, licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>: banca dati della Carta Geologica d'Italia alla scala 1:50.000 (CARG), fogli <a href="https://doi.org/10.15161/oar.it/ds77a-fmj21">646 Siracusa</a> e <a href="https://progetto-carg.isprambiente.it/cartografiaCARG/index.php?source=cartageologica&amp;regione=Sicilia&amp;foglio=648">648 Ragusa</a>; dove il CARG manca, catalogo <a href="https://www.isprambiente.gov.it/it/progetti/cartella-progetti-in-corso/suolo-e-territorio-1/ithaca-catalogo-delle-faglie-capaci">ITHACA</a> delle faglie capaci. Modifiche: ritagliate sull'area di studio, unite e semplificate. I fogli Vizzini (a ovest) e Noto (a sud) non sono ancora pubblicati: lì mancano molte faglie, non è che non ci siano. Nel 2009 la tesi usava un'altra banca dati: nel foglio Siracusa il 79% di quelle faglie ha una faglia ISPRA con la stessa direzione entro 200 metri.</p>
+<p><b>Geologia.</b> <a href="https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/cartografia/carte-geologiche-e-geotematiche/carta-geologica-alla-scala-1-a-100000">Carta Geologica d'Italia alla scala 1:100.000</a>, Servizio Geologico d'Italia, ISPRA, licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. Modifiche: ritagliata sull'area di studio e riunita in 8 gruppi di rocce. È una carta storica, meno dettagliata di quella usata nella tesi: Lentini F., Carbone S., Grasso M. (1984), <i>Carta geologica della Sicilia sud-orientale</i>, S.EL.CA., Firenze.</p>
+<p><b>Studi sull'inclinazione.</b> Catalano S., Romagnoli G., Tortorici G. (2008), <i>The role of the active contractional deformation in the seismotectonics of the Hyblean Plateau</i>, GNGTS. Viger e altri (2024), <a href="https://doi.org/10.5194/se-15-965-2024">Solid Earth 15, 965-988</a>. Meschis e altri (2020), <a href="https://doi.org/10.1029/2020TC006187">Tectonics 39, e2020TC006187</a>.</p>
+<p><b>Metodi.</b> Energia del rilievo: Ciccacci e altri, 1988. Ripidità normalizzata: Wobus e altri, 2006, concavità 0,45. Asimmetria: Keller e Pinter, 2001. Deflusso: Barnes e altri, 2014.</p>
+</div></footer>
+<script src="risorse/leaflet.js"></script>
+<script>
+{
+const $=q=>document.getElementById(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=(n,k=0)=>n==null?'non noto':n.toLocaleString('it-IT',{maximumFractionDigits:k,useGrouping:'always'});
+const J_={},J=n=>J_[n]??=new Promise((si,no)=>{const e=document.createElement('script');e.src='dati/'+n+'.js';e.onload=()=>si(window.IBLEI[n]);e.onerror=()=>{delete J_[n];no(Error(n))};document.head.append(e)});
+const BLU=['#7FB2C6','#4F92AE','#2B7192','#145172','#08324D'],CAL=['#DEA580','#CF7E50','#BB5B33','#8F351A','#5C180A'],SP=[1.4,2,2.8,3.8,5];
+const map=L.map('map',{preferCanvas:true,minZoom:9,maxZoom:16,zoomSnap:.25,zoomDelta:1,scrollWheelZoom:false,maxBounds:[[36.6,14.55],[37.35,15.6]]}).setView([36.99,15.08],10);
+map.on('focus click',()=>map.scrollWheelZoom.enable());
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Terreno: TINITALY, INGV, CC BY 4.0');
+L.control.scale({imperial:false}).addTo(map);
+for(const[n,z]of[['sotto',250],['strati',350],['fiumi',420],['faglie',430]])map.createPane(n).style.zIndex=z;map.getPane('faglie').style.pointerEvents='none';
+L.imageOverlay('dati/rilievo.webp',[[36.75492,14.77729],[37.20700,15.38365]],{pane:'sotto',opacity:.8}).addTo(map);
+const cF=L.canvas({pane:'fiumi',tolerance:8}),cA=L.canvas({pane:'faglie'}),strato=L.layerGroup().addTo(map),gfa=L.layerGroup(),gte=L.layerGroup(),dati={};
+const classe=(v,t)=>t.filter(x=>v>=x).length;
+const leg=(c,n,w)=>c.map((x,i)=>`<li><i style="background:${x};height:${w?Math.max(3,w[i]*1.4):16}px"></i>${n[i]}</li>`).join('');
+const ET=[[60,'#F3CF92'],[80,'#E9AE5C'],[100,'#DA8536'],[125,'#BE5B24'],[180,'#8F351A'],[450,'#4E1609'],[null,'#7FA08A']];
+const M={
+ ordine:{b:'I fiumi',t:'La gerarchia dei fiumi',d:'Le sorgenti sono di ordine 1. Quando due fiumi dello stesso ordine si uniscono, nasce un fiume di ordine superiore. L\'Anapo arriva al 5.',f:'aste',l:()=>leg(BLU,['Ordine 1','Ordine 2','Ordine 3','Ordine 4','Ordine 5'],SP),s:r=>[r[0]-1,BLU]},
+ pendenza:{b:'Pendenza',t:'Quanto scende ogni asta',d:'Dislivello diviso lunghezza. I tratti più scuri si addensano nell\'alto Anapo e lungo la scarpata di Avola.',f:'aste',l:()=>leg(CAL,['meno del 3%','3 - 9%','9 - 20%','20 - 43%','oltre il 43%'],SP),s:r=>[classe(r[4],[3,9,20,43]),CAL]},
+ incisione:{b:'Incisione',t:'Quanto è scavata la valle',d:'Differenza di quota lungo un taglio perpendicolare al fiume, calcolata nel 2009 su 16.000 tratti.',f:'incisione',l:()=>leg(CAL,['meno di 25 m','25 - 50 m','50 - 100 m','100 - 175 m','oltre 175 m'],SP)},
+ energia:{b:'Energia del rilievo',t:'Il dislivello in ogni chilometro quadrato',d:'Per ogni quadrato di 1 km, la quota più alta meno la più bassa. Valori alti: rilievo giovane o molto inciso.',f:'energia',l:()=>leg(CAL,['meno di 50 m','50 - 100 m','100 - 150 m','150 - 250 m','oltre 250 m'])},
+ geologia:{b:'Geologia',t:'Le rocce dell\'area',d:'La carta geologica ufficiale d\'Italia. Il calcare copre quasi due terzi dell\'area; i vulcani antichi stanno a nord-ovest, i depositi più recenti verso la costa.',f:'geologia',l:()=>''},
+ terrazzi:{b:'Terrazzi',t:'Le antiche rive del mare',d:'I 134 terrazzi marini che ho disegnato per la tesi. Ognuno è un fondale di costa rimasto all\'asciutto. I più scuri sono i più vecchi.',f:'strati',l:()=>ET.map(([e,c])=>`<li><i style="background:${c};height:16px"></i>${e?e+' mila anni':'Età non indicata'}</li>`).join('')},
+ ksn:{b:'Ripidità, oggi',t:'I tratti più ripidi del dovuto',d:'Fiumi ricavati nel 2026 dal solo terreno, senza disegnare nulla. Il colore è la ripidità normalizzata. Attenzione ai canyon più stretti: lì il modello del terreno sbaglia anche di 50 metri e un singolo tratto scurissimo può essere falso.',f:'ksn',l:()=>leg(CAL,['meno di 20','20 - 40','40 - 80','80 - 160','oltre 160'],SP),s:r=>[classe(r[4],[20,40,80,160]),CAL]}};
+let modo='ordine',anno=1,su=null;
+const info=h=>$('info').innerHTML=h;
+const scegli=(p,h)=>{if(su)su.l.setStyle(su.s);su={l:p,s:{color:p.options.color,weight:p.options.weight}};p.setStyle({color:'#16303B',weight:p.options.weight+4}).bringToFront?.();info(h)};
+async function mostra(k){
+ modo=k;const m=M[k];su=null;[...$('modi').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('mt').textContent=m.t;$('md').textContent=m.d;$('leg').innerHTML=m.l();$('anno').hidden=k!=='energia';k==='terrazzi'?gte.remove():$('cte').checked&&gte.addTo(map);$('lte').hidden=k==='terrazzi';info(k==='terrazzi'?'Tocca un terrazzo per leggere la sua età.':k==='geologia'?'Tocca la mappa per sapere che roccia c\'è in quel punto.':k==='incisione'?'I tratti più scuri sono i canyon: qui la valle supera i 175 metri.':k==='energia'?'Tocca un quadrato per confrontare i due calcoli.':'Tocca un fiume per leggere i suoi numeri.');
+ let d;try{d=dati[m.f]??=await J(m.f)}catch{info('Non riesco a caricare questi dati. Ricarica la pagina.');return}
+ if(modo!==k)return;strato.clearLayers();
+ if(k==='geologia'){L.imageOverlay('dati/geologia.png',d.b,{pane:'strati',opacity:.78}).addTo(strato);$('leg').innerHTML=d.u.map(u=>`<li><i style="background:${u[1]};height:16px"></i><span>${u[0]}</span></li>`).join('')}
+ else if(k==='terrazzi')for(const[n,e,P]of d.terrazzi)for(const q of P){const c=ET.find(t=>t[0]===(e||null))[1],p=L.polygon(q,{renderer:cF,pane:'fiumi',color:'#5A4630',weight:1,fillColor:c,fillOpacity:.88}).addTo(strato);p.on('click',()=>info(`<b>Terrazzo marino${n?' '+esc(n==='Climit'?'Climiti':n):''}</b><br>${e?'Circa '+nf(e)+' mila anni, secondo la tesi':'Nella tesi non ha un\'età'}${e===450?'<br>Bianca e altri (1999) danno al terrazzo dei Climiti circa 480 mila anni':''}`))}
+ else if(k==='energia')for(const r of d){const v=r[anno];if(v==null)continue;const p=L.polygon(r[2],{renderer:cF,pane:'fiumi',color:'#fff',weight:.6,fillColor:CAL[classe(v,[50,100,150,250])],fillOpacity:.78}).addTo(strato);p.on('click',()=>info(`<b>Un quadrato di 1 km</b><br>Calcolo del 2009: ${nf(r[0])} m<br>Calcolo di oggi: ${nf(r[1])} m`))}
+ else if(k==='incisione')d.forEach((a,i)=>L.polyline(a,{renderer:cF,pane:'fiumi',color:CAL[i],weight:SP[i],interactive:false}).addTo(strato));
+ else for(const r of [...d].sort((a,b)=>m.s(a)[0]-m.s(b)[0])){const[i,C]=m.s(r),p=L.polyline(r[r.length-1],{renderer:cF,pane:'fiumi',color:C[i],weight:SP[Math.min(i,4)]}).addTo(strato);
+  p.on('click',()=>scegli(p,k==='ksn'?`<b>Asta di ordine ${r[0]}</b><br>Ripidità normalizzata: ${nf(r[4])}<br>Pendenza: ${nf(r[3],1)}%<br>Lunghezza: ${nf(r[2])} m<br>Territorio raccolto: ${nf(r[1],1)} km²`:`<b>${esc(r[5]||'Asta di ordine '+r[0])}</b><br>${r[5]?'Ordine '+r[0]+'<br>':''}Da ${nf(r[1])} a ${nf(r[2])} m di quota<br>Lunghezza: ${nf(r[3])} m<br>Pendenza: ${nf(r[4],1)}%`))}
+ ordina();
+}
+let griglia;map.on('click',e=>{if(modo!=='geologia')return;const g=window.IBLEI.geologia;if(!griglia){griglia=new Uint8Array(g.w*g.h);for(let i=0,p=0;i<g.r.length;i+=2){griglia.fill(g.r[i],p,p+g.r[i+1]);p+=g.r[i+1]}}
+ const m=L.CRS.EPSG3857.project(e.latlng),x=Math.floor((m.x-g.x0)/g.p),y=Math.floor((g.y0-m.y)/g.p),v=x>=0&&y>=0&&x<g.w&&y<g.h?griglia[y*g.w+x]:0;info(v?`<b>${g.u[v-1][0]}</b><br>In tutto ${nf(g.km[v-1])} km² dell'area`:'Qui siamo fuori dall\'area di studio.')});
+$('modi').innerHTML=Object.entries(M).map(([k,m])=>`<button data-k="${k}" aria-pressed="false">${m.b}</button>`).join('');$('modi').onclick=e=>e.target.dataset.k&&mostra(e.target.dataset.k);
+$('anno').innerHTML='<button data-a="0" aria-pressed="false">2009</button><button data-a="1" aria-pressed="true">Oggi</button>';$('anno').onclick=e=>{const a=e.target.dataset.a;if(a==null)return;anno=+a;[...$('anno').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));mostra('energia')};
+const ordina=()=>map.hasLayer(gte)&&gte.eachLayer(l=>modo==='energia'?l.bringToFront():l.bringToBack());
+J('strati').then(s=>{L.polyline(s.area,{pane:'faglie',renderer:cA,color:'#16303B',weight:1.6,dashArray:'2 6',interactive:false}).addTo(map);
+ for(const[n,e,P]of s.terrazzi)for(const q of P)L.polygon(q,{renderer:cF,pane:'fiumi',color:'#5B7F4E',weight:1,fillColor:'#8FB07F',fillOpacity:.55}).bindTooltip(`Terrazzo marino${n?' '+esc(n):''}${e?'<br>circa '+nf(e)+' mila anni':''}`,{sticky:true}).addTo(gte);
+ for(const[P]of s.conoidi)for(const q of P)L.polygon(q,{renderer:cF,pane:'fiumi',color:'#A6762B',weight:1,fillColor:'#E0B25F',fillOpacity:.6}).bindTooltip('Conoide: detriti portati dal fiume ai piedi della scarpata',{sticky:true}).addTo(gte);
+ const C=L.layerGroup().addTo(map),V=()=>{C.clearLayers();const z=map.getZoom();for(const[n,p]of s.citta)if(z>10||/Noto|Avola|Floridia|Sortino|Palazzolo|Canicattini|Cassibile/.test(n))L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<span class="citta">${esc(n)}</span>`,iconSize:[0,0]})}).addTo(C)};map.on('zoomend',V);V()});
+$('cte').onchange=e=>{e.target.checked?gte.addTo(map):gte.remove();ordina()};$('cfa').onchange=e=>e.target.checked?gfa.addTo(map):gfa.remove();
+J('faglie').then(F=>{for(const[,p]of F)L.polyline(p,{renderer:cA,pane:'faglie',color:'#fff',weight:3.4,opacity:.6,interactive:false}).addTo(gfa);for(const[u,p]of F)L.polyline(p,{renderer:cA,pane:'faglie',color:'#111',weight:1.5,dashArray:u?'5 5':null,interactive:false}).addTo(gfa);gfa.addTo(map);$('lfa').hidden=$('ffa').hidden=false}).catch(()=>{});
+mostra('ordine');const adatta=()=>map.fitBounds([[36.835,14.8],[37.19,15.34]],{animate:false});adatta();
+// evoluzione dell'altopiano
+{const bloc=$('bloc'),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;let fatto=false;
+const guasto=()=>{$('blo').hidden=$('nomi').hidden=true;bloc.querySelectorAll('.comandi,.modi,.conta').forEach(e=>e.hidden=true);$('ba').textContent='Oggi';const i=new Image;i.src='dati/evoluzione.webp';i.alt='Il rilievo degli Iblei visto da sud-est';bloc.querySelector('.scena').append(i);$('bl').textContent='Questo dispositivo non riesce a mostrare il modello 3D: ecco come appare oggi.'};
+const FASI=[[.0,'Il mare copre la costa. L\'interno è un altopiano basso e quasi liscio.'],[.13,'La terra sale, più in fretta a nord. I fiumi cominciano a scavare dalla foce.'],[.36,'L\'erosione risale i fiumi verso l\'interno, e nascono i canyon.'],[.66,'La costa continua a salire: affiorano uno dopo l\'altro i terrazzi più giovani.'],[.985,'Oggi: un altopiano inclinato, tagliato da canyon profondi.']];
+new IntersectionObserver(async(e,o)=>{if(fatto||!e.some(x=>x.isIntersecting))return;fatto=true;o.disconnect();
+ try{const[D]=await Promise.all([J('evoluzione'),new Promise((si,no)=>{const s=document.createElement('script');s.src='risorse/evoluzione.js';s.onload=si;s.onerror=no;document.head.append(s)})]);let fa=-1,gio=!fermo;
+  const E=window.EVO=await window.evoluzione(D,{tela:$('blo'),nomi:$('nomi'),guasto,ora:(t,c)=>{const a=Math.round(850*(1-t)/10)*10;$('ba').textContent=a?a+' mila anni fa':'Oggi';if(document.activeElement!==$('bt')||gio)$('bt').value=Math.round(t*1000);$('bt').setAttribute('aria-valuetext',$('ba').textContent);$('c1').textContent=nf(c.cava)+' m';$('c2').textContent=nf(c.anapo)+' m';const f=FASI.filter(x=>t>=x[0]).length-1;if(f!==fa){fa=f;$('bl').textContent=FASI[f][1]}}});
+  const va=b=>{gio=b;$('bb').textContent=b?'Ferma':'Avvia';E.gioca(b)};$('bb').onclick=()=>va(!gio);$('bt').oninput=e=>{if(gio)va(false);E.tempo(e.target.value/1000)};$('bz').onchange=e=>E.terrazzi(e.target.checked);
+  $('bv').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('bv').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));E.vista(v)};if(fermo)E.tempo(1);va(gio)}
+ catch(x){console.warn(x);guasto()}},{rootMargin:'600px'}).observe(bloc)}
+// profili
+const N={anapo:['Anapo','Il profilo è a gradini: tratti dolci e tratti ripidi si alternano, soprattutto nella parte alta, incassata nelle cave.'],cassibile:['Cassibile','Gli altri fiumi si addolciscono verso il mare, questo no: dal chilometro 22 al 30, a Cava Grande, la sua ripidità normalizzata è circa quattro volte quella a monte. È il tratto sollevato dalla faglia di Avola.'],asinaro:['Asinaro','Ripido nella parte alta, poi si distende verso la piana di Noto. Il gradino a 4 chilometri dalla sorgente c\'è sia nella carta sia nel modello del terreno.'],gioi:['Torrente Gioi','Il più regolare dei quattro: la ripidità resta intorno a 20 per quasi tutto il corso. Il bacino è anche il più eroso, con un integrale ipsometrico di 0,24.']};
+let F,cur;const seg=L.circleMarker([0,0],{radius:9,color:'#fff',weight:3,fillColor:'#B93A28',fillOpacity:1,interactive:false});
+const passi=(m,n)=>{const g=10**Math.floor(Math.log10(m/n)),s=[1,2,5,10].map(x=>x*g).find(x=>m/x<=n);return Array.from({length:Math.floor(m/s)+1},(_,i)=>i*s)};
+const W_=()=>Math.max(280,$('g1').parentNode.clientWidth-32);
+function linea(id,S,V,H,desc){const W=W_(),x0=56,x1=W-14,y0=H-34,y1=12,X=s=>x0+(x1-x0)*s/S.at(-1),mx=Math.max(...V),Y=v=>y0-(y0-y1)*v/mx;
+ $(id).setAttribute('viewBox',`0 0 ${W} ${H}`);$(id).setAttribute('aria-label',desc);const pt=V.map((v,i)=>X(S[i]).toFixed(1)+' '+Y(v).toFixed(1));
+ $(id).innerHTML=passi(mx,4).map(v=>`<path d="M${x0} ${Y(v)}H${x1}" stroke="#e4decf"/><text x="${x0-8}" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`).join('')+passi(S.at(-1)/1e3,W<600?4:7).map((v,i)=>`<text x="${X(v*1e3)}" y="${H-8}" text-anchor="middle">${nf(v)}${i?'':' km'}</text>`).join('')+`<path d="M${pt[0]}L${pt.join('L')}V${y0}H${x0}Z" fill="#17605C" opacity=".12"/><path d="M${pt.join('L')}" fill="none" stroke="#17605C" stroke-width="2.5" stroke-linejoin="round"/><g class="c" visibility="hidden"><path d="M0 ${y1}V${y0}" stroke="#16303B"/><circle r="6" fill="#B93A28" stroke="#fff" stroke-width="2"/></g>`;
+ return i=>{const c=$(id).querySelector('.c');c.setAttribute('visibility',i==null?'hidden':'visible');if(i!=null){c.setAttribute('transform',`translate(${X(S[i])},0)`);c.lastChild.setAttribute('cy',Y(V[i]))}}}
+let largo=0;new ResizeObserver(()=>{if(cur&&Math.abs(W_()-largo)>2){largo=W_();fiume(cur)}}).observe($('g1').parentNode);
+function fiume(k){cur=k;const f=F[k];[...$('fiumi').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));const a=linea('g1',f.s,f.h,300,`Profilo di ${N[k][0]}: da ${nf(f.h[0])} metri al mare in ${nf(f.lunghezza_km,1)} km`),b=linea('g2',f.s,f.k,220,`Ripidità normalizzata lungo ${N[k][0]}, massimo ${nf(Math.max(...f.k))}`);$('fd').textContent=N[k][1];
+ const rip='Passa sul grafico, o toccalo, per leggere i valori e vedere il punto sulla mappa.';$('lett').textContent=rip;seg.remove();
+ const mv=e=>{const id=e.currentTarget,r=id.getBoundingClientRect(),s=((e.clientX-r.left)/r.width*W_()-56)/(W_()-70)*f.s.at(-1);let i=f.s.findIndex(x=>x>=s);if(i<0)i=f.s.length-1;a(i);b(i);$('lett').innerHTML=`A <b>${nf(f.s[i]/1e3,1)} km</b> dalla sorgente: quota <b>${nf(f.h[i])} m</b>, ripidità <b>${nf(f.k[i])}</b>`;seg.setLatLng(f.xy[i]).addTo(map)};
+ for(const id of['g1','g2']){$(id).onpointermove=$(id).onpointerdown=mv}}
+J('fiumi').then(d=>{F=d;$('fiumi').innerHTML=Object.keys(N).map(k=>`<button data-f="${k}" aria-pressed="false">${N[k][0]}</button>`).join('');$('fiumi').onclick=e=>e.target.dataset.f&&fiume(e.target.dataset.f);fiume('cassibile');
+ $('tb').innerHTML='<thead><tr><th>Bacino</th><th>Area km²</th><th>Fiume km</th><th>Asimmetria</th><th>Integrale ipsom.</th><th>Ripidità massima</th></tr></thead><tbody>'+[...Object.keys(N),'alto_anapo'].map(k=>{const f=d[k];return`<tr><td>${N[k]?.[0]||'Alto Anapo'}</td><td>${nf(f.area_km2,1)}</td><td>${nf(f.lunghezza_km,1)}</td><td>${nf(f.AF)}</td><td>${nf(f.HI,2)}</td><td>${nf(Math.max(...f.k))}</td></tr>`}).join('')+'</tbody>'}).catch(()=>{$('fd').textContent='Non riesco a caricare i profili. Ricarica la pagina.'});
+// sezione del basculamento
+J('tilt').then(D=>{const ter=()=>{const W=Math.max(280,$('g4').parentNode.clientWidth-32),H=320,x0=56,x1=W-98,y0=H-34,y1=14,B=D.bianca,X=v=>x0+(x1-x0)*(v-40)/200,Y=v=>y0-(y0-y1)*v/170,S=$('g4'),Z=[['Augusta','#B93A28'],['Belvedere','#A67B1E'],['Floridia','#17605C']];
+ S.setAttribute('viewBox',`0 0 ${W} ${H}`);S.setAttribute('aria-label','Quota dello stesso terrazzo in tre zone: Augusta sempre più alta di Belvedere, e Belvedere di Floridia');
+ S.innerHTML=[0,50,100,150].map(v=>`<path d="M${x0} ${Y(v)}H${x1}" stroke="#e4decf"/><text x="${x0-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`).join('')+[60,100,150,200,240].map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${v}</text>`).join('')+Z.map(([n,c])=>`<path d="M${B.eta.map((e,i)=>X(e).toFixed(1)+' '+Y(B[n][i]).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2.5"/>`+B.eta.map((e,i)=>`<circle cx="${X(e)}" cy="${Y(B[n][i])}" r="5.5" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('')+`<text x="${x1+12}" y="${Y(B[n][5])+5+(n==='Augusta'?-3:n==='Belvedere'?4:0)}" style="fill:#16303B;font-weight:600">${n}</text>`).join('');
+ $('lett4').textContent='Passa sul grafico, o toccalo, per leggere i valori.';
+ S.onpointermove=S.onpointerdown=e=>{const x=(e.clientX-S.getBoundingClientRect().left)/S.getBoundingClientRect().width*W;let k=0;B.eta.forEach((v,i)=>{if(Math.abs(X(v)-x)<Math.abs(X(B.eta[k])-x))k=i});$('lett4').innerHTML=`<b>${B.eta[k]} mila anni</b>: Augusta ${B.Augusta[k]} m, Belvedere ${B.Belvedere[k]} m, Floridia ${B.Floridia[k]} m`}};
+const dis=()=>{const W=Math.max(280,$('g3').parentNode.clientWidth-32),H=340,x0=56,x1=W-14,y0=H-34,y1=12,mx=Math.max(...D.s.map(p=>p[0])),my=1000,X=v=>x0+(x1-x0)*v/mx,Y=v=>y0-(y0-y1)*v/my;
+ const S=$('g3');S.setAttribute('viewBox',`0 0 ${W} ${H}`);S.setAttribute('aria-label','Sezione da ovest-nord-ovest a est-sud-est: l\'altopiano scende di 23 metri per chilometro');
+ const f=-D.m[1]/D.m[0];
+ S.innerHTML=[0,250,500,750,1000].map(v=>`<path d="M${x0} ${Y(v)}H${x1}" stroke="#e4decf"/><text x="${x0-8}" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`).join('')+passi(mx,W<600?4:7).map((v,i)=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${v}${i?'':' km'}</text>`).join('')+D.s.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="#7f9097" fill-opacity=".75"/>`).join('')+`<path d="M${X(0)} ${Y(D.m[1])}L${X(Math.min(f,mx))} ${Y(Math.max(0,D.m[1]+D.m[0]*mx))}" stroke="#17605C" stroke-width="2.5"/>`;
+ const P=D.s.map(p=>[...p,'Altopiano']);$('lett3').textContent='Passa sul grafico, o toccalo, per leggere i valori.';
+ S.onpointermove=S.onpointerdown=e=>{const r=S.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,n=P.reduce((a,p)=>{const d=Math.hypot(X(p[0])-x,Y(p[1])-y);return d<a[0]?[d,p]:a},[1e9])[1];$('lett3').innerHTML=`${n[2]}: <b>${nf(n[1])} m</b>, a ${nf(n[0],1)} km dal bordo occidentale`}};
+ let l=0;new ResizeObserver(()=>{const w=$('g3').parentNode.clientWidth;if(Math.abs(w-l)>2){l=w;dis();ter()}}).observe($('g3').parentNode)}).catch(()=>{$('lett3').textContent='Non riesco a caricare il grafico. Ricarica la pagina.'});
+// rose: area dello spicchio proporzionale ai chilometri
+J('rose').then(R=>{const D=['nord','nord-est','est','sud-est','sud','sud-ovest','ovest','nord-ovest'];$('rose').innerHTML=[['tutte','Ordini 1, 2 e 3'],['1','Ordine 1'],['2','Ordine 2'],['3','Ordine 3'],['faglie','Faglie']].map(([k,n])=>{const r=R[k],mx=Math.max(...r.v),tot=r.v.reduce((a,b)=>a+b)/(k==='faglie'?2:1);const P=r.v.map((v,i)=>{const z=92*Math.sqrt(v/mx),q=g=>`${(110+z*Math.sin(g*Math.PI/180)).toFixed(1)} ${(112-z*Math.cos(g*Math.PI/180)).toFixed(1)}`;return`<path d="M110 112L${q(i*10)}A${z.toFixed(1)} ${z.toFixed(1)} 0 0 1 ${q(i*10+10)}Z" fill="${k==='faglie'?'#40565f':'#17605C'}" stroke="#fff"><title>${i*10}-${i*10+10}°: ${nf(v,1)} km</title></path>`}).join('');
+ return`<figure data-r="${k}"><svg viewBox="0 0 220 216" role="img" aria-label="${n}: direzioni"><circle cx="110" cy="112" r="92" fill="none" stroke="#DDD5C3"/><path d="M110 20V204M18 112H202" stroke="#DDD5C3"/>${P}<text x="110" y="15" text-anchor="middle" font-size="15" fill="#40565f">N</text></svg><figcaption><b>${n}</b><br>${nf(tot)} km<br>${r.m==null?'senza verso':'media '+r.m+'°, '+(r.m<112.5?'est':r.m<157.5?'sud-est':'sud')}</figcaption></figure>`}).join('');
+ J('faglie').catch(()=>document.querySelector('[data-r=faglie]').remove())});
+}
+</script>
+</body>
+</html>
