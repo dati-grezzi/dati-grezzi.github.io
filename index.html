@@ -168,6 +168,10 @@ p.sub + p.sub{margin-top:-24px}
 /* chi c'è dietro */
 .persona{display:grid;grid-template-columns:200px 1fr;gap:20px 44px;align-items:start}
 .persona figure img{width:200px;height:200px;border-radius:16px;object-fit:cover}
+.cv{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cv a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--petrolio);border-radius:8px;
+  font-size:15px;font-weight:500;line-height:1.3;color:var(--petrolio);text-decoration:none}
+.cv a:hover{background:var(--petrolio);color:#F4F0E6}
 .persona figcaption{font-family:var(--dati);font-size:12px;color:var(--grafite);margin-top:10px;line-height:1.5}
 .steps{list-style:none;margin-top:6px}
 .step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--bordo2)}
@@ -383,7 +387,7 @@ a:focus-visible{outline:2px solid var(--rosso);outline-offset:3px;border-radius:
       <figure>
         <img src="chi-sono/alfio-campo.jpg" width="351" height="351" loading="lazy" decoding="async"
              alt="Ritratto in tuta e casco da cantiere davanti alla lavagna di un impianto di perforazione.">
-        <figcaption>Alle spalle la lavagna del turno. Dati grezzi, letteralmente.</figcaption>
+        <figcaption>Alle spalle la lavagna del turno. Dati grezzi, letteralmente.<span class="cv"><a href="chi-sono/Alfio-Aldo-Petralia-CV-IT.pdf" download>Scarica il CV (PDF)</a><a href="chi-sono/Alfio-Aldo-Petralia-CV-EN.pdf" hreflang="en" lang="en" download>Download CV (PDF)</a></span></figcaption>
       </figure>
       <ol class="steps">
         <li class="step"><span class="num">2006 – 2009</span><div><h3>Geologia a Catania</h3>
